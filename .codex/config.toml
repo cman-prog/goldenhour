@@ -1,0 +1,13 @@
+# .codex/config.toml: project-level Codex config (Codex must trust the project to load it).
+# Key names drift between Codex releases. After installing, check them against the current
+# config reference, and run `codex features enable goals` if /goal is missing.
+
+model = "gpt-6.2-sol"                 # everyday default; override per session with /model or `codex -m`
+model_reasoning_effort = "medium"     # raise only with a reason, and log it
+plan_mode_reasoning_effort = "high"   # planning is where extra thinking pays off (verify this key name)
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[features]
+goals = true

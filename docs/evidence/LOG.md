@@ -24,3 +24,4 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 ## Entries
 
 <!-- Entries go below this line. Leave empty until the first real session. -->
+- 2026-12-03: Initial publication used the GitHub connector after local push authentication failed; local and remote hashes diverged, then local `main` was aligned to `origin/main` (`6c263c2a8c4f0efd82f8a2292e69d16d6eba9089`).

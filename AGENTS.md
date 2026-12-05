@@ -95,15 +95,27 @@ scripts/              pack-stats, check-log-integrity, source-watch
 - Use `/goal` only with the six-part contract: outcome, verification surface, constraints, boundaries, iteration policy, blocked stop condition.
 - Run the verification commands yourself and report actual output. Never claim a check passes unless you ran it in this session.
 - Mark uncertainty explicitly (`UNVERIFIED`, `ASSUMPTION`) in docs and code comments.
-- Skills: `$source-verifier` for rules and facts, `$synthetic-case-forge` for eval cases, `$privacy-safety-audit` for audits, `$evidence-logger` at the end of every session.
+- Skills: `@source-verifier` for rules and facts, `@synthetic-case-forge` for eval cases, `@privacy-safety-audit` for audits, `@evidence-logger` at the end of every session.
 - If blocked, stop and report what you tried, the evidence, and what input would unblock you. Do not paper over it.
 
 ## 10. Evidence protocol
 
 - `docs/evidence/LOG.md` is append-only and records only what actually happened.
-- `$evidence-logger` drafts the entry; the human confirms it. Model, effort and mode come from `/status` or the human, never from guesswork. Unknown means `UNKNOWN`.
+- `@evidence-logger` drafts the entry; the human confirms it. Model, effort and mode come from `/status` or the human, never from guesswork. Unknown means `UNKNOWN`.
 - Never fabricate, backfill or edit past entries. A correction is a new entry that references the old one.
 - Every entry references real commit SHAs once committed. `scripts/check-log-integrity` verifies this in CI.
+
+## 10a. Automatic session logging
+
+At the end of every task where you changed files or ran a verification command (not for pure Q&A):
+
+1. Without being asked, draft an evidence-log entry in the format in docs/evidence/LOG.md, following @evidence-logger.
+2. Fill fields only from evidence: the branch (`git branch --show-current`), `git status` and `git log`, commands you ran and their output, skills you actually invoked, and the mode in use (plan, goal, standard, review, exec).
+3. Take prompt id, model, reasoning effort and mode from a line in the user's message that starts with `META:`. If there is no META line and the values are not visible in the session context, write UNKNOWN. Never copy planned values from docs/CODEX_PLAYBOOK.md.
+4. Show the draft at the end of your reply under "Evidence log draft". Do not append to LOG.md until the user says "append".
+5. Add a one-line retro: what went wrong, was rejected, or was changed by hand.
+6. If files changed but nothing is committed, say so and list the uncommitted files.
+7. Never edit earlier entries. Corrections are new entries.
 
 ## 11. Definition of done
 

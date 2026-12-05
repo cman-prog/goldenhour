@@ -25,3 +25,105 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 
 <!-- Entries go below this line. Leave empty until the first real session. -->
 - 2026-12-03: Initial publication used the GitHub connector after local push authentication failed; local and remote hashes diverged, then local `main` was aligned to `origin/main` (`6c263c2a8c4f0efd82f8a2292e69d16d6eba9089`).
+
+### S-001 · 2026-12-03 · P01 · stage:understand · logged late
+
+- Mode: goal
+- Model / effort: UNKNOWN / UNKNOWN
+- Skills: $source-verifier, $evidence-logger
+- Goal text (summary): Build a claim ledger from approved official sources and mark unsupported claims `UNVERIFIED`.
+- Outcome: accepted. Created the ledger and resumed source verification on 4 December.
+- Verification: The initial structure check passed for 25 rows. After resuming, validation passed for 52 rows, with 34 verified and 18 unverified. The longest excerpt was 176 characters. `npm run verify-rules` could not start because `npm` was unavailable.
+- Commits: `b7dec9270f1d4faf08964b46ccb4fb8b37d3e154` (late catch-up)
+- Why this model/effort: UNKNOWN
+- Retro: Work began on `stage/plan/git-setup-hardening`. The missing seed list blocked source verification until it appeared. The ledger was committed later.
+
+### S-002 · 2026-12-04 · seed fix · stage:understand · logged late
+
+- Mode: standard
+- Model / effort: UNKNOWN / UNKNOWN
+- Skills: none
+- Outcome: accepted. Updated `docs/research/seed-sources.md`.
+- Verification: A Python check confirmed three removals, seven additions, and preservation of the bank placeholder.
+- Commits: `b7dec9270f1d4faf08964b46ccb4fb8b37d3e154` (late catch-up, includes `seed-sources.md`)
+- Why this model/effort: UNKNOWN
+- Retro: Three links had failed to load. The edit used the replacements supplied by the user and happened on `stage/plan/git-setup-hardening` before `stage/understand/seed-fix` was created. The file was committed later.
+
+### S-003 · 2026-12-04 · P01b · stage:understand · logged late
+
+- Mode: goal (session closeout: “It records goal mode”)
+- Model / effort: UNKNOWN / UNKNOWN
+- Skills: $source-verifier, $evidence-logger
+- Goal text (summary): Add sourced rows for the two RBI amendments while preserving the existing ledger.
+- Outcome: accepted. Added 22 amendment rows, 11 per amendment.
+- Verification: Matched all 22 excerpts to the cited RBI provisions. Python checks confirmed row counts, excerpt limits, applicability dates, and byte-for-byte preservation of prior ledger content. `npm run verify-rules` could not start because `npm` was unavailable.
+- Commits: `b7dec9270f1d4faf08964b46ccb4fb8b37d3e154` (late catch-up)
+- Why this model/effort: UNKNOWN
+- Retro: This session extended the ledger begun on `stage/plan/git-setup-hardening`. The amendment rows distinguish the January 2027 applicability date from the 2025 rules. The changes were committed later. S-004 marked all 22 amendment rows partial because each claim was broader than its excerpt, which was capped at 200 characters.
+
+### S-004 · 2026-12-04 · verification · stage:understand · logged late
+
+- Mode: goal (session closeout: “The evidence-log draft records goal mode”)
+- Model / effort: UNKNOWN / UNKNOWN
+- Skills: $source-verifier, $evidence-logger
+- Goal text (summary): Recheck each verified ledger row against its official source and record the result.
+- Outcome: partly accepted. Wrote `docs/research/verification-report.md`.
+- Verification: Report checks passed. The 56 verified rows yielded 30 pass, 25 partial, 0 fail, and 1 could-not-refetch. All 18 unverified rows retained resolution criteria. The ledger matched the pre-audit copy byte for byte. `npm run verify-rules` could not start because `npm` was unavailable.
+- Commits: `b7dec9270f1d4faf08964b46ccb4fb8b37d3e154` (late catch-up)
+- Why this model/effort: UNKNOWN
+- Retro: The cited GH-02 PDF returned HTTP 404. The report recorded a separate official release as corroboration and retained the fetch result. The audit covered the ledger begun on `stage/plan/git-setup-hardening`, and the report was committed later. Of the 25 partial rows, 22 are the RBI 2026 rows from P01b. Replacing the dead GH-02 link and narrowing the partial claims are still pending.
+
+### S-005 · 2026-12-04 · P02 · stage:understand · logged late
+
+- Mode: plan
+- Model / effort: UNKNOWN / UNKNOWN
+- Skills: $evidence-logger (consulted)
+- Outcome: accepted. Drafted `docs/research/taxonomy.md` and `docs/research/journey.md`.
+- Verification: Python checks passed for six taxonomy scenarios, the out-of-scope pointer, six journey phases, four decision branches, claim references, and internal links.
+- Commits: `6fd2445f2bfa6405e831bc2cf29965b85623a5b3` (late catch-up)
+- Why this model/effort: UNKNOWN
+- Retro: The documents drew on the ledger begun on `stage/plan/git-setup-hardening` and labeled scenario assumptions and unresolved claims. Both documents were committed later.
+
+### S-006 · 2026-12-04 · P03 · stage:understand · logged late
+
+- Mode: plan
+- Model / effort: UNKNOWN / UNKNOWN
+- Skills: UNKNOWN
+- Outcome: accepted. Drafted `docs/requirements.md` and `docs/hazards.md` with 24 requirements and 24 hazards.
+- Verification: Python checks passed for all 24 requirement–test–hazard mappings, all eight hard-rule mappings, ledger references, local links, and six scenario walkthroughs. Product tests remained planned.
+- Commits: `2f05fa8d911524b466675e62dba198b8f25229b6` (late catch-up)
+- Why this model/effort: UNKNOWN
+- Retro: The documents built on research begun on `stage/plan/git-setup-hardening` and incorporated agreed decisions on stale rules, reviewed translation fallbacks, and confirmation of critical OCR fields. Both documents were committed later.
+
+### S-007 · 2026-12-05 · log-catchup · stage:plan
+
+- Branch: `stage/plan/log-automation`
+- Mode: standard
+- Model / effort: gpt-6.2-sol / Low
+- Skills: $evidence-logger
+- Outcome: accepted
+- Verification: `git diff --check` passed before both commits. `git log --oneline -3` showed the two requested commits. `git status` reported a clean working tree.
+- Commits: `77082e0`, `b540b04`
+- Why this model/effort: UNKNOWN
+- Retro: The historical session records supplied no confirmed model or effort values, so all six entries use `UNKNOWN`.
+
+### S-008 · 2026-12-05 · log-correction · stage:plan
+
+- Branch: `stage/plan/log-automation`
+- Mode: standard
+- Model / effort: gpt-6.2-sol / Low
+- Skills: $evidence-logger
+- Outcome: Appended user-stated model, effort, and mode corrections for S-001 through S-006.
+- Verification: Compared the original log with the prior Git revision and checked that the append preserved it byte for byte.
+- Commits: Recorded by the commit containing this entry.
+- Why this model/effort: UNKNOWN
+- Retro: The six late entries first recorded `UNKNOWN` because no session record confirmed the values. The user then stated they ran the playbook's intended model and effort for each.
+
+| Session | Model / effort / mode | Source |
+| --- | --- | --- |
+| S-001 P01 | gpt-6.2-sol / High / goal | user-stated, not confirmed by /status or session records |
+| S-002 seed fix | gpt-6.2-sol / Low / standard | user-stated, not confirmed by /status or session records |
+| S-003 P01b | gpt-6.2-sol / High / goal | user-stated, not confirmed by /status or session records |
+| S-004 verification | gpt-6.2-astra / High / goal | user-stated, not confirmed by /status or session records |
+| S-005 P02 | gpt-6.2-sol / High / plan | user-stated, not confirmed by /status or session records |
+| S-006 P03 | gpt-6.2-astra / High / plan | user-stated, not confirmed by /status or session records |

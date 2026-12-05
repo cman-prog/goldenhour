@@ -94,3 +94,36 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `2f05fa8d911524b466675e62dba198b8f25229b6` (late catch-up)
 - Why this model/effort: UNKNOWN
 - Retro: The documents built on research begun on `stage/plan/git-setup-hardening` and incorporated agreed decisions on stale rules, reviewed translation fallbacks, and confirmation of critical OCR fields. Both documents were committed later.
+
+### S-007 · 2026-12-05 · log-catchup · stage:plan
+
+- Branch: `stage/plan/log-automation`
+- Mode: standard
+- Model / effort: gpt-6.2-sol / Low
+- Skills: $evidence-logger
+- Outcome: accepted
+- Verification: `git diff --check` passed before both commits. `git log --oneline -3` showed the two requested commits. `git status` reported a clean working tree.
+- Commits: `77082e0`, `b540b04`
+- Why this model/effort: UNKNOWN
+- Retro: The historical session records supplied no confirmed model or effort values, so all six entries use `UNKNOWN`.
+
+### S-008 · 2026-12-05 · log-correction · stage:plan
+
+- Branch: `stage/plan/log-automation`
+- Mode: standard
+- Model / effort: gpt-6.2-sol / Low
+- Skills: $evidence-logger
+- Outcome: Appended user-stated model, effort, and mode corrections for S-001 through S-006.
+- Verification: Compared the original log with the prior Git revision and checked that the append preserved it byte for byte.
+- Commits: Recorded by the commit containing this entry.
+- Why this model/effort: UNKNOWN
+- Retro: The six late entries first recorded `UNKNOWN` because no session record confirmed the values. The user then stated they ran the playbook's intended model and effort for each.
+
+| Session | Model / effort / mode | Source |
+| --- | --- | --- |
+| S-001 P01 | gpt-6.2-sol / High / goal | user-stated, not confirmed by /status or session records |
+| S-002 seed fix | gpt-6.2-sol / Low / standard | user-stated, not confirmed by /status or session records |
+| S-003 P01b | gpt-6.2-sol / High / goal | user-stated, not confirmed by /status or session records |
+| S-004 verification | gpt-6.2-astra / High / goal | user-stated, not confirmed by /status or session records |
+| S-005 P02 | gpt-6.2-sol / High / plan | user-stated, not confirmed by /status or session records |
+| S-006 P03 | gpt-6.2-astra / High / plan | user-stated, not confirmed by /status or session records |

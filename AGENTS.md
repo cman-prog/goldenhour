@@ -105,6 +105,18 @@ scripts/              pack-stats, check-log-integrity, source-watch
 - Never fabricate, backfill or edit past entries. A correction is a new entry that references the old one.
 - Every entry references real commit SHAs once committed. `scripts/check-log-integrity` verifies this in CI.
 
+## 10a. Automatic session logging
+
+At the end of every task where you changed files or ran a verification command (not for pure Q&A):
+
+1. Without being asked, draft an evidence-log entry in the format in docs/evidence/LOG.md, following $evidence-logger.
+2. Fill fields only from evidence: the branch (`git branch --show-current`), `git status` and `git log`, commands you ran and their output, skills you actually invoked, and the mode in use (plan, goal, standard, review, exec).
+3. Take prompt id, model, reasoning effort and mode from a line in the user's message that starts with `META:`. If there is no META line and the values are not visible in the session context, write UNKNOWN. Never copy planned values from docs/CODEX_PLAYBOOK.md.
+4. Show the draft at the end of your reply under "Evidence log draft". Do not append to LOG.md until the user says "append".
+5. Add a one-line retro: what went wrong, was rejected, or was changed by hand.
+6. If files changed but nothing is committed, say so and list the uncommitted files.
+7. Never edit earlier entries. Corrections are new entries.
+
 ## 11. Definition of done
 
 Acceptance criteria met and traced to FR/NFR · tests and evals pass · typecheck and lint clean · no hard-rule violation · docs updated · log entry confirmed · PR reviewed.

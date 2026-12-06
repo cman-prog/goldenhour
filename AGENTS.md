@@ -43,19 +43,19 @@ Use strict TypeScript, React, Vite and `vite-plugin-pwa`. Store cases locally wi
 
 ## 5. Commands
 
-> These are the target commands. P05 must update this section to match reality, and nothing may be described as passing until it has been run.
+Use Node.js 26 locally to match CI. From a fresh clone, run the scaffold checks in this order.
 
-```
-npm run dev            # local dev server
-npm run build          # production build (PWA)
-npm run typecheck
+```sh
+npm ci
+npx playwright install chromium
+npm run build
 npm run lint
-npm run test           # unit + component tests
-npm run test:eval      # extraction + safety evals over evals/cases, gated by evals/thresholds.json
-npm run test:e2e       # Playwright (360x640 viewport, throttled), includes axe-core and zero-network assertion
-npm run verify-rules   # every data/rules entry has source_url, verified_on, status
-npm run verify-pack    # verify an exported evidence-pack zip against its manifest
+npm run typecheck
+npm test
+npm run test:e2e
 ```
+
+CI adds `--with-deps` to the Chromium install for its Linux runner. The Playwright smoke test starts the production preview from the existing build. Use `npm run dev` for local development. Eval, rule verification and pack verification commands will be added with their features.
 
 ## 6. Repo layout
 

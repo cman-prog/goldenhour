@@ -127,3 +127,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 | S-004 verification | gpt-6.2-astra / High / goal | user-stated, not confirmed by /status or session records |
 | S-005 P02 | gpt-6.2-sol / High / plan | user-stated, not confirmed by /status or session records |
 | S-006 P03 | gpt-6.2-astra / High / plan | user-stated, not confirmed by /status or session records |
+
+### S-009 · 2026-12-06 · P04 · stage:plan
+
+- Branch: `stage/plan/architecture`
+- Mode: plan
+- Model / effort: gpt-6.2-astra / High (user-stated, not confirmed by `/status`)
+- Skills: $evidence-logger
+- Outcome: Architecture documents committed. Human acceptance pending.
+- Verification: `git diff --cached --check` passed. A document check confirmed seven complete ADRs, all local links in the 11 new documents resolved, and all 24 requirements mapped to their test IDs, types and hazards. Only section 4 of `AGENTS.md` changed. Runtime tests remain pending implementation.
+- Commits: `2119dc2`
+- Why this model/effort: Architecture and threat-model decisions affect safety and privacy.
+- Retro: Separating OCR asset preparation from worker startup allowed the design to support first-use offline recognition and a lightweight call screen. The draft first recorded mode `standard` and model `UNKNOWN` because no META line was sent.

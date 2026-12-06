@@ -139,3 +139,16 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `2119dc2`
 - Why this model/effort: Architecture and threat-model decisions affect safety and privacy.
 - Retro: Separating OCR asset preparation from worker startup allowed the design to support first-use offline recognition and a lightweight call screen. The draft first recorded mode `standard` and model `UNKNOWN` because no META line was sent.
+
+### S-010 · 2026-12-06 · P05 · stage:plan
+
+- Branch: `stage/plan/scaffold`
+- Mode: goal
+- Model / effort: gpt-6.2-sol / Medium (user-provided META)
+- Skills: None for P05, per META. Used `$evidence-logger` to prepare this draft.
+- Outcome: Scaffold and CI workflow committed. Human acceptance pending.
+- Verification: A fresh clone passed `npm ci`, `npx playwright install chromium`, `npm run build`, `npm run lint`, `npm run typecheck`, `npm test` (1 passed), and `npm run test:e2e` (1 passed). `npm run dev` started successfully. After the message change, `git diff --exit-code 2fde12e HEAD` confirmed identical files and `git status -sb` showed a clean tree.
+- Commits: `0d51fb2`
+- Why this model/effort: Scaffold with clear pass/fail checks and no deep design decisions, so the default Sol at Medium.
+- Retro: Playwright’s preview server could not bind to localhost in the sandbox. The same smoke command passed with approval to run outside it. npm reported four moderate advisories during installation.
+- Retro: The scaffold commit message was revised after the first commit; git diff --exit-code confirmed the files were identical. No other issues.

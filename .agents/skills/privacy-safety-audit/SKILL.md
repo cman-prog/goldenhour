@@ -1,6 +1,6 @@
 ---
 name: privacy-safety-audit
-description: Audit GoldenHour for privacy leaks and unsafe advice: data flows, storage, service-worker caches, exports, logs, third-party requests, CSP, dependencies, LLM-adapter prompt injection, and prohibited guidance in every language. Use for audits and before releases.
+description: Perform a requested or release-readiness audit of GoldenHour for privacy exposure and unsafe user guidance, examining data flows, storage, network egress, exports, logs, dependencies, and safety controls. Use for scoped privacy or safety audits. Do not invoke for routine feature implementation or isolated code review unless an audit is requested.
 ---
 
 # Privacy and safety audit

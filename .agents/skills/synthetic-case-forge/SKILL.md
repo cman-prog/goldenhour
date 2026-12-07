@@ -1,6 +1,6 @@
 ---
 name: synthetic-case-forge
-description: Generate synthetic Indian online-fraud cases (screenshot text, call transcripts, ground-truth labels) for evals. Use when creating or extending evals/cases or evals/seed. Never use real victims' data or real account identifiers.
+description: Create or expand synthetic Indian cyber-fraud and benign-control cases with ground-truth extraction labels for GoldenHour evals. Use when authoring or balancing eval fixtures. Do not use to summarize real incidents, verify reporting rules, or create production content.
 ---
 
 # Synthetic case forge

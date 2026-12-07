@@ -152,3 +152,27 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Why this model/effort: Scaffold with clear pass/fail checks and no deep design decisions, so the default Sol at Medium.
 - Retro: Playwright’s preview server could not bind to localhost in the sandbox. The same smoke command passed with approval to run outside it. npm reported four moderate advisories during installation.
 - Retro: The scaffold commit message was revised after the first commit; git diff --exit-code confirmed the files were identical. No other issues.
+
+### S-011 · 2026-12-06 · P05-review · stage:review
+
+- Branch: `stage/plan/scaffold` during review. PR #5 had already merged into `main`.
+- Mode: review, invoked as `@review`.
+- Model / effort: `gpt-6.2-sol / UNKNOWN`.
+- Skills: `review-agent` for the review and `@evidence-logger` for this draft.
+- Outcome: Accepted. One P2 finding in `tests/smoke.spec.ts`. The smoke test lacks the HR-3 assertion that the app makes zero network requests after load. The fix is planned for the next session.
+- Verification: Reviewed `git diff f21c54b..main` after PR #5 merged.
+- Commits: Reviewed merge commit `b500eed`.
+- Why this model/effort: `UNKNOWN`.
+- Retro: The earlier attempt returned “No findings” only because `git diff main...HEAD` was empty after the merge. Reviewing the merged range surfaced the missing assertion.
+
+### S-012 · 2026-12-06 · P05-fix · stage:review
+
+- Branch: `stage/review/scaffold-fixes`
+- Mode: standard
+- Model / effort: `gpt-6.2-sol / Medium` (user-provided META)
+- Skills: None for the fix. Used `$evidence-logger` to prepare this draft.
+- Outcome: Added Playwright assertions for zero cross-origin requests and zero requests during the two seconds after the app settles.
+- Verification: The deliberate external fetch caused Playwright to report `Error: cross-origin requests during the test`, `Expected: []`, `Received: ["https://example.invalid/"]`, and `1 failed`. The post-load assertion also failed on the same request. After reverting the fetch and rebuilding, `npm run lint`, `npm run typecheck`, `npm test` (1 passed), and `npm run test:e2e` (1 passed) all succeeded.
+- Commits: `0c809a5`
+- Why this model/effort: Small, well-defined test fix with a clear pass/fail check, so the default Sol at Medium was enough.
+- Retro: Fixed the P2 review finding from the post-merge review of the scaffold; verified the new test fails with a deliberate external request and passes after reverting.

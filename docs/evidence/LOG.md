@@ -188,3 +188,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `02895140f8d602b90646ed84c5591b99df680ace`
 - Why this model/effort: Repetitive, well-defined edits with clear checks, so Luna at High, as the playbook recommends for repeatable work.
 - Retro: The first pass reworded the evidence-logger description to allow appending without user confirmation; I caught it in the diff and had it fixed before committing.
+
+### S-014 · 2026-12-07 · P07 · stage:design
+
+- Branch: `stage/design/flows`
+- Mode: plan (user-provided META)
+- Model / effort: `gpt-6.2-sol / Medium` (user-provided META)
+- Skills: None for P07, per META. Used `$evidence-logger` to prepare this draft.
+- Outcome: Committed the first-hour flow and English catalogue, then specified visible placement for the language switch and both evidence input choices.
+- Verification: Parsed 121 unique English strings, checked referenced keys and local links, and confirmed that all strings fit the 12-word limit with sample placeholder values. Checked for embedded reporting destinations and excluded claims. Counted one tap from launch to the dialler in the written flow. `git diff --check` passed for the clarification, and `git status --short --branch` showed a clean tree after the commit. Device walkthroughs remain planned.
+- Commits: `b924ce13a06b7b2f42f4b4e67f8735c8fc461ab7`, `017e5758519e5ad7e7374c4472d7156784e7ed4d`
+- Why this model/effort: UX flow design with clear constraints and no safety-critical code, so the default Sol at Medium.
+- Retro: The first version left the language switch and the screenshot or pasted-text choice implicit; I asked for their placement to be stated and counted the taps.

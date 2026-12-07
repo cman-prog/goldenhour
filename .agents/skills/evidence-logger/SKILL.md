@@ -1,6 +1,6 @@
 ---
 name: evidence-logger
-description: Draft an Evidence Pack log entry for a finished Codex session: prompt id, stage, mode, model, effort, skills, outcome, commits, verification. Use at the end of every Codex session. Record only what actually happened; take model and effort from /status or the user.
+description: Draft a truthful session record for docs/evidence/LOG.md from observed Git state, commands, verification, and user-provided session metadata, then append it only after the user confirms. Use at the end of a work session or when asked to prepare an evidence-log entry. Do not use for ordinary commit messages, project documentation, or summaries unrelated to the evidence log.
 ---
 
 # Evidence logger

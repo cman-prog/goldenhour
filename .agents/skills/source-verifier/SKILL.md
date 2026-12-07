@@ -1,6 +1,6 @@
 ---
 name: source-verifier
-description: Verify India cyber-fraud facts (helpline numbers, portal URLs, reporting windows, bank/RBI procedure) against primary official sources and record them in data/rules with source URL, excerpt and verified date. Use whenever a rule, number, URL or deadline is added or changed. Not for UI code.
+description: Verify or update a factual India cyber-fraud reporting rule, such as a helpline, official portal, reporting window, or bank/RBI procedure, against a fetched primary official source and record its provenance in data/rules. Use for claim verification and rule maintenance. Do not use for general research summaries, UI changes, or synthetic test data.
 ---
 
 # Source verifier

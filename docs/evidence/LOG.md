@@ -176,3 +176,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `0c809a5`
 - Why this model/effort: Small, well-defined test fix with a clear pass/fail check, so the default Sol at Medium was enough.
 - Retro: Fixed the P2 review finding from the post-merge review of the scaffold; verified the new test fails with a deliberate external request and passes after reverting.
+
+### S-013 · 2026-12-07 · P06 · stage:plan
+
+- Branch: `stage/plan/skills`
+- Mode: standard
+- Model / effort: `gpt-6-luna / High` (user-provided META)
+- Skills: `$skill-creator` for the skill updates and `$evidence-logger` for this draft.
+- Outcome: Tightened four skill descriptions and added three should-trigger and three should-not-trigger examples per skill. Reviewed each description against its instructions.
+- Verification: `git log -5 --stat` showed all four description edits and all four new reference files in the commit. Each reference contained six prompts. `git diff --check HEAD^ HEAD` passed, and `git status --short --branch` showed a clean working tree. The prompts were reviewed as examples. Automatic skill selection was not tested.
+- Commits: `02895140f8d602b90646ed84c5591b99df680ace`
+- Why this model/effort: Repetitive, well-defined edits with clear checks, so Luna at High, as the playbook recommends for repeatable work.
+- Retro: The first pass reworded the evidence-logger description to allow appending without user confirmation; I caught it in the diff and had it fixed before committing.

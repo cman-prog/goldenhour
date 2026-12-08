@@ -200,3 +200,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `b924ce13a06b7b2f42f4b4e67f8735c8fc461ab7`, `017e5758519e5ad7e7374c4472d7156784e7ed4d`
 - Why this model/effort: UX flow design with clear constraints and no safety-critical code, so the default Sol at Medium.
 - Retro: The first version left the language switch and the screenshot or pasted-text choice implicit; I asked for their placement to be stated and counted the taps.
+
+### S-015 · 2026-12-08 · P08 · stage:design
+
+- Branch: `stage/design/i18n-drafts`
+- Mode: standard
+- Model / effort: `gpt-6-luna / High` (user-provided META)
+- Skills: None for P08, per META. Used `$evidence-logger` to prepare this draft.
+- Outcome: Committed Hindi and Kannada catalogue drafts, per-string native-review flags, and the 15-key review-first sheet.
+- Verification: Translations are machine drafts, unreviewed by a human. Key parity and placeholder checks passed with 0 mismatches. `git log -5 --stat` shows commit `fefb47e` includes the four requested files. `git status --short --branch` shows the worktree is clean.
+- Commits: `fefb47e6b41f7e15c32f50ac44066f84efb3d44c`
+- Why this model/effort: High-volume, repetitive translation with mechanical checks, so Luna at High.
+- Retro: No issues found in checks; native review is still pending.

@@ -1,0 +1,832 @@
+{
+  "hi": {
+    "common.back": {
+      "needs_native_review": true
+    },
+    "common.backToCase": {
+      "needs_native_review": true
+    },
+    "common.optional": {
+      "needs_native_review": true
+    },
+    "common.notProvided": {
+      "needs_native_review": true
+    },
+    "common.unknown": {
+      "needs_native_review": true
+    },
+    "common.cancel": {
+      "needs_native_review": true
+    },
+    "common.tryAgain": {
+      "needs_native_review": true
+    },
+    "common.notSaved": {
+      "needs_native_review": true
+    },
+    "common.englishFallback": {
+      "needs_native_review": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "common.verifiedOn": {
+      "needs_native_review": true
+    },
+    "common.reviewPending": {
+      "needs_native_review": true
+    },
+    "language.open": {
+      "needs_native_review": true
+    },
+    "language.title": {
+      "needs_native_review": true
+    },
+    "language.en": {
+      "needs_native_review": true
+    },
+    "language.hi": {
+      "needs_native_review": true
+    },
+    "language.kn": {
+      "needs_native_review": true
+    },
+    "language.apply": {
+      "needs_native_review": true
+    },
+    "call.title": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.dial": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.prepare": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.options": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.noDetailsNeeded": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.ruleUnavailable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.diallerFailed": {
+      "needs_native_review": true
+    },
+    "call.didNotConnect": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.internetNeeded": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.noRoute": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "prep.title": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "prep.name": {
+      "needs_native_review": true
+    },
+    "prep.mobile": {
+      "needs_native_review": true
+    },
+    "prep.address": {
+      "needs_native_review": true
+    },
+    "prep.transaction": {
+      "needs_native_review": true
+    },
+    "prep.editField": {
+      "needs_native_review": true
+    },
+    "prep.copyField": {
+      "needs_native_review": true
+    },
+    "prep.copiedField": {
+      "needs_native_review": true
+    },
+    "prep.copyFailed": {
+      "needs_native_review": true
+    },
+    "prep.saveDetail": {
+      "needs_native_review": true
+    },
+    "prep.temporary": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "report.title": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.portal": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.bankNow": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.bankRoute": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.bankUnavailable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.returnStatus": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.otherCybercrime": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "report.otherTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.otherUnavailable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.open": {
+      "needs_native_review": true
+    },
+    "case.title": {
+      "needs_native_review": true
+    },
+    "case.empty": {
+      "needs_native_review": true
+    },
+    "case.addEvidence": {
+      "needs_native_review": true
+    },
+    "case.reviewDetails": {
+      "needs_native_review": true
+    },
+    "case.openTracker": {
+      "needs_native_review": true
+    },
+    "case.openDrafts": {
+      "needs_native_review": true
+    },
+    "case.openExport": {
+      "needs_native_review": true
+    },
+    "case.storageUnavailable": {
+      "needs_native_review": true
+    },
+    "intake.title": {
+      "needs_native_review": true
+    },
+    "intake.screenshot": {
+      "needs_native_review": true
+    },
+    "intake.pastedText": {
+      "needs_native_review": true
+    },
+    "intake.chooseScreenshot": {
+      "needs_native_review": true
+    },
+    "intake.pasteLabel": {
+      "needs_native_review": true
+    },
+    "intake.useText": {
+      "needs_native_review": true
+    },
+    "intake.empty": {
+      "needs_native_review": true
+    },
+    "intake.emptyText": {
+      "needs_native_review": true
+    },
+    "intake.localSave": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.sharedProfile": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "intake.processing": {
+      "needs_native_review": true
+    },
+    "intake.cancelReading": {
+      "needs_native_review": true
+    },
+    "intake.unreadable": {
+      "needs_native_review": true
+    },
+    "intake.ocrUnavailable": {
+      "needs_native_review": true
+    },
+    "intake.interrupted": {
+      "needs_native_review": true
+    },
+    "intake.saveFailed": {
+      "needs_native_review": true
+    },
+    "review.title": {
+      "needs_native_review": true
+    },
+    "review.reference": {
+      "needs_native_review": true
+    },
+    "review.amount": {
+      "needs_native_review": true
+    },
+    "review.dateTime": {
+      "needs_native_review": true
+    },
+    "review.recipientUpi": {
+      "needs_native_review": true
+    },
+    "review.recipientAccount": {
+      "needs_native_review": true
+    },
+    "review.recipientIfsc": {
+      "needs_native_review": true
+    },
+    "review.phone": {
+      "needs_native_review": true
+    },
+    "review.link": {
+      "needs_native_review": true
+    },
+    "review.phrase": {
+      "needs_native_review": true
+    },
+    "review.source": {
+      "needs_native_review": true
+    },
+    "review.noCandidate": {
+      "needs_native_review": true
+    },
+    "review.sourceUnavailable": {
+      "needs_native_review": true
+    },
+    "review.lowConfidence": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.unconfirmed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.editValue": {
+      "needs_native_review": true
+    },
+    "review.keepUnknown": {
+      "needs_native_review": true
+    },
+    "review.confirm": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.more": {
+      "needs_native_review": true
+    },
+    "review.finished": {
+      "needs_native_review": true
+    },
+    "review.initiator": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "review.initiatedUnderPressure": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "review.unrecognised": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "review.initiatorUnknown": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.conflict": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.title": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.empty": {
+      "needs_native_review": true
+    },
+    "tracker.add": {
+      "needs_native_review": true
+    },
+    "tracker.edit": {
+      "needs_native_review": true
+    },
+    "tracker.channel": {
+      "needs_native_review": true
+    },
+    "tracker.helpline": {
+      "needs_native_review": true
+    },
+    "tracker.portal": {
+      "needs_native_review": true
+    },
+    "tracker.bank": {
+      "needs_native_review": true
+    },
+    "tracker.reportedState": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.reached": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.notConnected": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.portalFiled": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.bankNotified": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.unconfirmed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.contactTime": {
+      "needs_native_review": true
+    },
+    "tracker.smsReference": {
+      "needs_native_review": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "tracker.portalReference": {
+      "needs_native_review": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "tracker.bankReference": {
+      "needs_native_review": true
+    },
+    "tracker.smsMissing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.save": {
+      "needs_native_review": true
+    },
+    "tracker.saved": {
+      "needs_native_review": true
+    },
+    "tracker.followUp": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "tracker.useSms": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.checkStatus": {
+      "needs_native_review": true
+    }
+  },
+  "kn": {
+    "common.back": {
+      "needs_native_review": true
+    },
+    "common.backToCase": {
+      "needs_native_review": true
+    },
+    "common.optional": {
+      "needs_native_review": true
+    },
+    "common.notProvided": {
+      "needs_native_review": true
+    },
+    "common.unknown": {
+      "needs_native_review": true
+    },
+    "common.cancel": {
+      "needs_native_review": true
+    },
+    "common.tryAgain": {
+      "needs_native_review": true
+    },
+    "common.notSaved": {
+      "needs_native_review": true
+    },
+    "common.englishFallback": {
+      "needs_native_review": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "common.verifiedOn": {
+      "needs_native_review": true
+    },
+    "common.reviewPending": {
+      "needs_native_review": true
+    },
+    "language.open": {
+      "needs_native_review": true
+    },
+    "language.title": {
+      "needs_native_review": true
+    },
+    "language.en": {
+      "needs_native_review": true
+    },
+    "language.hi": {
+      "needs_native_review": true
+    },
+    "language.kn": {
+      "needs_native_review": true
+    },
+    "language.apply": {
+      "needs_native_review": true
+    },
+    "call.title": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.dial": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.prepare": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.options": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.noDetailsNeeded": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.ruleUnavailable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.diallerFailed": {
+      "needs_native_review": true
+    },
+    "call.didNotConnect": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.internetNeeded": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.noRoute": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "prep.title": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "prep.name": {
+      "needs_native_review": true
+    },
+    "prep.mobile": {
+      "needs_native_review": true
+    },
+    "prep.address": {
+      "needs_native_review": true
+    },
+    "prep.transaction": {
+      "needs_native_review": true
+    },
+    "prep.editField": {
+      "needs_native_review": true
+    },
+    "prep.copyField": {
+      "needs_native_review": true
+    },
+    "prep.copiedField": {
+      "needs_native_review": true
+    },
+    "prep.copyFailed": {
+      "needs_native_review": true
+    },
+    "prep.saveDetail": {
+      "needs_native_review": true
+    },
+    "prep.temporary": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "report.title": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.portal": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.bankNow": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.bankRoute": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.bankUnavailable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.returnStatus": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.otherCybercrime": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "report.otherTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "report.otherUnavailable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.open": {
+      "needs_native_review": true
+    },
+    "case.title": {
+      "needs_native_review": true
+    },
+    "case.empty": {
+      "needs_native_review": true
+    },
+    "case.addEvidence": {
+      "needs_native_review": true
+    },
+    "case.reviewDetails": {
+      "needs_native_review": true
+    },
+    "case.openTracker": {
+      "needs_native_review": true
+    },
+    "case.openDrafts": {
+      "needs_native_review": true
+    },
+    "case.openExport": {
+      "needs_native_review": true
+    },
+    "case.storageUnavailable": {
+      "needs_native_review": true
+    },
+    "intake.title": {
+      "needs_native_review": true
+    },
+    "intake.screenshot": {
+      "needs_native_review": true
+    },
+    "intake.pastedText": {
+      "needs_native_review": true
+    },
+    "intake.chooseScreenshot": {
+      "needs_native_review": true
+    },
+    "intake.pasteLabel": {
+      "needs_native_review": true
+    },
+    "intake.useText": {
+      "needs_native_review": true
+    },
+    "intake.empty": {
+      "needs_native_review": true
+    },
+    "intake.emptyText": {
+      "needs_native_review": true
+    },
+    "intake.localSave": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.sharedProfile": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "intake.processing": {
+      "needs_native_review": true
+    },
+    "intake.cancelReading": {
+      "needs_native_review": true
+    },
+    "intake.unreadable": {
+      "needs_native_review": true
+    },
+    "intake.ocrUnavailable": {
+      "needs_native_review": true
+    },
+    "intake.interrupted": {
+      "needs_native_review": true
+    },
+    "intake.saveFailed": {
+      "needs_native_review": true
+    },
+    "review.title": {
+      "needs_native_review": true
+    },
+    "review.reference": {
+      "needs_native_review": true
+    },
+    "review.amount": {
+      "needs_native_review": true
+    },
+    "review.dateTime": {
+      "needs_native_review": true
+    },
+    "review.recipientUpi": {
+      "needs_native_review": true
+    },
+    "review.recipientAccount": {
+      "needs_native_review": true
+    },
+    "review.recipientIfsc": {
+      "needs_native_review": true
+    },
+    "review.phone": {
+      "needs_native_review": true
+    },
+    "review.link": {
+      "needs_native_review": true
+    },
+    "review.phrase": {
+      "needs_native_review": true
+    },
+    "review.source": {
+      "needs_native_review": true
+    },
+    "review.noCandidate": {
+      "needs_native_review": true
+    },
+    "review.sourceUnavailable": {
+      "needs_native_review": true
+    },
+    "review.lowConfidence": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.unconfirmed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.editValue": {
+      "needs_native_review": true
+    },
+    "review.keepUnknown": {
+      "needs_native_review": true
+    },
+    "review.confirm": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.more": {
+      "needs_native_review": true
+    },
+    "review.finished": {
+      "needs_native_review": true
+    },
+    "review.initiator": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "review.initiatedUnderPressure": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "review.unrecognised": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "review.initiatorUnknown": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.conflict": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.title": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.empty": {
+      "needs_native_review": true
+    },
+    "tracker.add": {
+      "needs_native_review": true
+    },
+    "tracker.edit": {
+      "needs_native_review": true
+    },
+    "tracker.channel": {
+      "needs_native_review": true
+    },
+    "tracker.helpline": {
+      "needs_native_review": true
+    },
+    "tracker.portal": {
+      "needs_native_review": true
+    },
+    "tracker.bank": {
+      "needs_native_review": true
+    },
+    "tracker.reportedState": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.reached": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.notConnected": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.portalFiled": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.bankNotified": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.unconfirmed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.contactTime": {
+      "needs_native_review": true
+    },
+    "tracker.smsReference": {
+      "needs_native_review": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "tracker.portalReference": {
+      "needs_native_review": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "tracker.bankReference": {
+      "needs_native_review": true
+    },
+    "tracker.smsMissing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.save": {
+      "needs_native_review": true
+    },
+    "tracker.saved": {
+      "needs_native_review": true
+    },
+    "tracker.followUp": {
+      "needs_native_review": true,
+      "safety_critical": true,
+      "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
+    },
+    "tracker.useSms": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "tracker.checkStatus": {
+      "needs_native_review": true
+    }
+  }
+}

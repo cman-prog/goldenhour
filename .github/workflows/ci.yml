@@ -19,5 +19,6 @@ jobs:
       - run: npm run build
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run verify-rules
       - run: npm test
       - run: npm run test:e2e

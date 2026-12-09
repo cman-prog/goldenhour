@@ -20,5 +20,5 @@ export default defineConfig({
       },
     }),
   ],
-  test: { include: ['tests/**/*.test.tsx'] },
+  test: { include: ['tests/**/*.test.{ts,tsx}'] },
 });

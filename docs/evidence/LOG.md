@@ -212,3 +212,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `fefb47e6b41f7e15c32f50ac44066f84efb3d44c`
 - Why this model/effort: High-volume, repetitive translation with mechanical checks, so Luna at High.
 - Retro: No issues found in checks; native review is still pending.
+
+### S-016 · 2026-12-08 · P09 · stage:build
+
+- Branch: `stage/build/rules`
+- Mode: goal
+- Model / effort: `gpt-6.2-sol / High` (user-provided META)
+- Skills: `$source-verifier` for the rules work and `$evidence-logger` for this draft.
+- Outcome: Implemented the typed rules loader, shared schema, local verifier, and CI check. Imported 74 rows from the existing ledger and verification report, with 30 verified and 44 unverified.
+- Verification: Removing `source_url` from GH-01 made `npm run verify-rules` exit 1 with `data/rules/reporting.json [GH-01]: missing source_url`. The file was restored byte for byte, and verification then passed. Lint, typecheck, build, 29 unit tests, and one Playwright smoke test passed. `git diff --cached --check` passed before commit. `git status --short --branch` showed a clean working tree afterward. After the commit, the user ran `npm run verify-rules`, `npm run lint`, `npm run typecheck`, `npm test`, and `npm run test:e2e` locally. The pasted output shows all checks passed, with 74 rules validated, 29 unit tests passed, and one Playwright smoke test passed.
+- Commits: `82507f76a26413061efc7bf44edc72f2cf26f3ca`
+- Why this model/effort: Rules logic decides what the app may claim, so High effort.
+- Retro: The first lint run caught undeclared Node globals in the verifier. Explicit imports resolved the errors.

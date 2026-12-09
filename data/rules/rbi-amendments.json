@@ -1,0 +1,414 @@
+[
+  {
+    "id": "GH-15e",
+    "value": {
+      "kind": "text",
+      "text": "The 2026 commercial-bank amendment applies to electronic banking transactions undertaken on or after 1 January 2027."
+    },
+    "applies_to": {
+      "description": "The 2026 commercial-bank amendment applies to electronic banking transactions undertaken on or after 1 January 2027.",
+      "institution": "commercial-bank",
+      "transaction_type": "electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "electronic banking transactions undertaken by customers of a bank on or after January 1, 2027.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_from": "2027-01-01"
+  },
+  {
+    "id": "GH-15f",
+    "value": {
+      "kind": "text",
+      "text": "The 2026 payments-bank amendment applies to electronic banking transactions undertaken on or after 1 January 2027."
+    },
+    "applies_to": {
+      "description": "The 2026 payments-bank amendment applies to electronic banking transactions undertaken on or after 1 January 2027.",
+      "institution": "payments-bank",
+      "transaction_type": "electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "electronic banking transactions undertaken by customers of a bank on or after January 1, 2027.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_from": "2027-01-01"
+  },
+  {
+    "id": "GH-28CB-01",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-01. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "coercion or duress",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-02",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-02. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "also lodge",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-03",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-03. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "mobile application",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-04",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-04. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "date and time",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-05",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-05. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "reversal",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-06",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-06. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "five calendar days",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-07",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-07. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "eligible for compensation",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-08",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-08. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "45 calendar days",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-09",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-09. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "shadow reversal",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-10",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-10. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "1930",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28CB-11",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28CB-11. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13543",
+    "source_excerpt": "one year",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-01",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-01. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "coercion or duress",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-02",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-02. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "also lodge",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-03",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-03. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "mobile application",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-04",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-04. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "date and time",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-05",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-05. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "reversal",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-06",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-06. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "five calendar days",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-07",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-07. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "eligible for compensation",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-08",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-08. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "45 calendar days",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-09",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-09. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "value dated",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-10",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-10. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "1930",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-28PB-11",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-28PB-11. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "fraudulent-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13545",
+    "source_excerpt": "one year",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_from": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  }
+]

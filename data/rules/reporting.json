@@ -1,0 +1,817 @@
+[
+  {
+    "id": "GH-01",
+    "value": {
+      "kind": "phone",
+      "number": "1930"
+    },
+    "applies_to": {
+      "description": "Call 1930 to report financial cyber fraud in India."
+    },
+    "source_url": "https://cybercrime.gov.in/",
+    "source_excerpt": "Any victim of financial cyber fraud can dial helpline number 1930",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-01a",
+    "value": {
+      "kind": "text",
+      "text": "I4C says the national helpline operates in all states and union territories."
+    },
+    "applies_to": {
+      "description": "I4C says the national helpline operates in all states and union territories."
+    },
+    "source_url": "https://i4c.mha.gov.in/ncrp.aspx",
+    "source_excerpt": "1930 National Helpline number is running in all States/UTs.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-02",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-02. See the claim ledger."
+    },
+    "source_url": "https://www.mha.gov.in/MHA1/Par2017/pdfs/par2022-pdfs/RS06042022/3908.pdf#page=1",
+    "source_excerpt": "Helpline number „1930‟ (earlier „155260‟) for immediate reporting of financial frauds",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "could-not-refetch",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-03",
+    "value": {
+      "kind": "text",
+      "text": "For an unauthorised electronic banking transaction, notify the commercial bank as early as possible after the transaction."
+    },
+    "applies_to": {
+      "description": "For an unauthorised electronic banking transaction, notify the commercial bank as early as possible after the transaction.",
+      "institution": "commercial-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "source_excerpt": "notify their bank of any unauthorised electronic banking transaction at the earliest after the occurrence of such transaction",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-03a",
+    "value": {
+      "kind": "text",
+      "text": "For an unauthorised electronic banking transaction, notify the payments bank as early as possible after the transaction."
+    },
+    "applies_to": {
+      "description": "For an unauthorised electronic banking transaction, notify the payments bank as early as possible after the transaction.",
+      "institution": "payments-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13089",
+    "source_excerpt": "notify their PB of any unauthorised electronic banking transaction at the earliest after the occurrence of such transaction",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-03b",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-03b. See the claim ledger.",
+      "institution": "commercial-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "source_excerpt": "24x7 access through multiple channels (at a minimum, via website, phone banking, SMS, e-mail, IVR, a dedicated toll-free helpline, reporting to home branch, etc.)",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_to": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-03c",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-03c. See the claim ledger.",
+      "institution": "payments-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13089",
+    "source_excerpt": "24x7 access through multiple channels (at a minimum, via website, phone banking, SMS, e-mail, IVR, a dedicated toll-free helpline, reporting to home branch, etc.)",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "effective_to": "2027-01-01",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-04",
+    "value": {
+      "kind": "url",
+      "url": "https://cybercrime.gov.in/"
+    },
+    "applies_to": {
+      "description": "The official National Cyber Crime Reporting Portal is https://cybercrime.gov.in/."
+    },
+    "source_url": "https://i4c.mha.gov.in/ncrp.aspx",
+    "source_excerpt": "Website: https://cybercrime.gov.in/",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-05",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-05. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain a current I4C/MHA hours statement that explicitly applies nationwide, or published hours from each relevant state or union territory. GH-05a records the narrower official evidence."
+  },
+  {
+    "id": "GH-05a",
+    "value": {
+      "kind": "text",
+      "text": "Ernakulam Rural Cyber Police states that the helpline is available 24 hours a day."
+    },
+    "applies_to": {
+      "description": "Ernakulam Rural Cyber Police states that the helpline is available 24 hours a day.",
+      "condition": "ernakulam-rural"
+    },
+    "source_url": "https://ps.keralapolice.gov.in/ernakulamruralcyber-ps/notifications/National-Cyber-Crime-Reporting-Helpline-No-1930-3338",
+    "source_excerpt": "The helpline number 1930 is available 24 hours a day.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-06",
+    "value": {
+      "kind": "text",
+      "text": "A victim of financial cyber fraud can report online at NCRP as an alternative to calling 1930."
+    },
+    "applies_to": {
+      "description": "A victim of financial cyber fraud can report online at NCRP as an alternative to calling 1930."
+    },
+    "source_url": "https://i4c.mha.gov.in/ncrp.aspx",
+    "source_excerpt": "Complaints can be reported through helpline number 1930 or on National Cybercrime Reporting Portal.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-07",
+    "value": {
+      "kind": "text",
+      "text": "The NCRP FAQ lists online financial fraud under Report Other Cybercrimes."
+    },
+    "applies_to": {
+      "description": "The NCRP FAQ lists online financial fraud under Report Other Cybercrimes."
+    },
+    "source_url": "https://cybercrime.gov.in/faq",
+    "source_excerpt": "Report Other Cybercrimes – Under this option, you can report complaints pertaining to cybercrimes such as mobile crimes, online and social media crimes, online financial frauds",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-07a",
+    "value": {
+      "kind": "text",
+      "text": "The current public NCRP home page offers Register a Complaint."
+    },
+    "applies_to": {
+      "description": "The current public NCRP home page offers Register a Complaint."
+    },
+    "source_url": "https://cybercrime.gov.in/",
+    "source_excerpt": "Register a Complaint",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-07b",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-07b. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain the current NCRP filing guide or dated screenshots of the official category choices by payment or fraud type."
+  },
+  {
+    "id": "GH-08",
+    "value": {
+      "kind": "text",
+      "text": "The NCRP FAQ directs mobile and online/social media cybercrimes to Report Other Cybercrimes."
+    },
+    "applies_to": {
+      "description": "The NCRP FAQ directs mobile and online/social media cybercrimes to Report Other Cybercrimes."
+    },
+    "source_url": "https://cybercrime.gov.in/faq",
+    "source_excerpt": "Report Other Cybercrimes – Under this option, you can report complaints pertaining to cybercrimes such as mobile crimes, online and social media crimes",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-08a",
+    "value": {
+      "kind": "text",
+      "text": "The NCRP FAQ lists a separate Report Crime related to Women/ Child option for the specific types of sexual abuse content it describes."
+    },
+    "applies_to": {
+      "description": "The NCRP FAQ lists a separate Report Crime related to Women/ Child option for the specific types of sexual abuse content it describes.",
+      "condition": "qualifying-women-child-content"
+    },
+    "source_url": "https://cybercrime.gov.in/faq",
+    "source_excerpt": "Report Crime related to Women/ Child",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-09",
+    "value": {
+      "kind": "window",
+      "amount": 24,
+      "unit": "hours",
+      "starts_after": "sms-acknowledgement"
+    },
+    "applies_to": {
+      "description": "After calling 1930, I4C says to complete the formal NCRP complaint within 24 hours using the acknowledgement number received by SMS.",
+      "condition": "helpline-report-with-sms"
+    },
+    "source_url": "https://i4c.mha.gov.in/FAQ.aspx",
+    "source_excerpt": "within 24 hrs using the acknowledgement number received on SMS.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-10",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-10. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain an I4C/MHA advisory explicitly defining the duration, start and applicability. GH-02 supports immediate reporting."
+  },
+  {
+    "id": "GH-11",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-11. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Add the bank’s own fraud-response or card-blocking page to the seed list. Match account/card actions to the payment method."
+  },
+  {
+    "id": "GH-11a",
+    "value": {
+      "kind": "text",
+      "text": "For covered unauthorised transactions, the commercial bank must take immediate steps to prevent further unauthorised transactions in the account after a report."
+    },
+    "applies_to": {
+      "description": "For covered unauthorised transactions, the commercial bank must take immediate steps to prevent further unauthorised transactions in the account after a report.",
+      "institution": "commercial-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "source_excerpt": "take immediate steps to prevent further unauthorised transactions in the account",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-12",
+    "value": {
+      "kind": "text",
+      "text": "For a covered commercial bank, its home page must provide a direct route to report unauthorised electronic transactions."
+    },
+    "applies_to": {
+      "description": "For a covered commercial bank, its home page must provide a direct route to report unauthorised electronic transactions.",
+      "institution": "commercial-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "source_excerpt": "specific option to report unauthorised electronic transactions shall be provided by the bank on home page of its website",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-12a",
+    "value": {
+      "kind": "text",
+      "text": "For a payments bank, its home page must provide a direct route to report unauthorised electronic transactions."
+    },
+    "applies_to": {
+      "description": "For a payments bank, its home page must provide a direct route to report unauthorised electronic transactions.",
+      "institution": "payments-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13089",
+    "source_excerpt": "specific option to report unauthorised electronic transactions shall be provided by the PB on home page of its website",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-12b",
+    "value": {
+      "kind": "text",
+      "text": "NPCI’s complaint register directs fraudulent, unidentified or unauthorised transaction complaints to the customer’s own bank."
+    },
+    "applies_to": {
+      "description": "NPCI’s complaint register directs fraudulent, unidentified or unauthorised transaction complaints to the customer’s own bank.",
+      "condition": "npci-other-product-complaint"
+    },
+    "source_url": "https://www.npci.org.in/complaint-register",
+    "source_excerpt": "Complaints with respect to fraudulent/unidentified/unauthorised transactions to be raised with your respective bank for redressal.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-12c",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-12c. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Add the relevant bank’s public fraud-reporting page and dispute instructions to the seed list."
+  },
+  {
+    "id": "GH-13",
+    "value": {
+      "kind": "text",
+      "text": "For a UPI payment to a fake seller, NPCI MyUPI’s FAQ says to select Fraudulent Transaction when raising a complaint on MyUPI."
+    },
+    "applies_to": {
+      "description": "For a UPI payment to a fake seller, NPCI MyUPI’s FAQ says to select Fraudulent Transaction when raising a complaint on MyUPI.",
+      "condition": "myupi-fake-seller-payment"
+    },
+    "source_url": "https://www.upihelp.npci.org.in/",
+    "source_excerpt": "Select \"Fraudulent Transaction\" as the issue type when raising a complaint on this portal.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-13a",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-13a. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain the bank’s own instructions that specifically address scam-induced payments and distinguish consent, coercion and compromised credentials as applicable."
+  },
+  {
+    "id": "GH-14",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-14. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Add the bank’s official instructions and payment-specific form. Check which fields are mandatory or conditional."
+  },
+  {
+    "id": "GH-15",
+    "value": {
+      "kind": "text",
+      "text": "For the commercial-bank directions applicable before the amendments, the three-working-day third-party breach threshold is measured from receipt of the bank’s communication about the unauthorised transaction."
+    },
+    "applies_to": {
+      "description": "For the commercial-bank directions applicable before the amendments, the three-working-day third-party breach threshold is measured from receipt of the bank’s communication about the unauthorised transaction.",
+      "condition": "qualifying-third-party-breach",
+      "institution": "commercial-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "source_excerpt": "within three working days of receiving the communication from the bank regarding the unauthorised transaction.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-15a",
+    "value": {
+      "kind": "text",
+      "text": "For the payments-bank directions applicable before the amendments, the three-working-day third-party breach threshold is measured from receipt of the payments bank’s communication about the unauthorised transaction."
+    },
+    "applies_to": {
+      "description": "For the payments-bank directions applicable before the amendments, the three-working-day third-party breach threshold is measured from receipt of the payments bank’s communication about the unauthorised transaction.",
+      "condition": "qualifying-third-party-breach",
+      "institution": "payments-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13089",
+    "source_excerpt": "within three working days of receiving the communication from the PB regarding the unauthorised transaction.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-15b",
+    "value": {
+      "kind": "text",
+      "text": "For the commercial-bank thresholds in Table 2, count working days using the customer’s home branch schedule and exclude the day the communication arrived."
+    },
+    "applies_to": {
+      "description": "For the commercial-bank thresholds in Table 2, count working days using the customer’s home branch schedule and exclude the day the communication arrived.",
+      "condition": "qualifying-table-2-threshold",
+      "institution": "commercial-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "source_excerpt": "as per the working schedule of the home branch of the customer excluding the date of receiving the communication",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-15c",
+    "value": {
+      "kind": "text",
+      "text": "For the payments-bank thresholds in Table 2, count working days using the customer’s home branch schedule and exclude the day the communication arrived."
+    },
+    "applies_to": {
+      "description": "For the payments-bank thresholds in Table 2, count working days using the customer’s home branch schedule and exclude the day the communication arrived.",
+      "condition": "qualifying-table-2-threshold",
+      "institution": "payments-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13089",
+    "source_excerpt": "as per the working schedule of the home branch of the customer excluding the date of receiving the communication",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-15d",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-15d. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain the bank’s applicable terms and dispute instructions, including the starting event and how days are counted."
+  },
+  {
+    "id": "GH-16",
+    "value": {
+      "kind": "text",
+      "text": "For an unauthorised transaction report to a covered commercial bank, the acknowledgement should be immediate and include a registered complaint number."
+    },
+    "applies_to": {
+      "description": "For an unauthorised transaction report to a covered commercial bank, the acknowledgement should be immediate and include a registered complaint number.",
+      "institution": "commercial-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140",
+    "source_excerpt": "immediate response (including auto response) is sent to the customers acknowledging the complaint along with the registered complaint number.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-16a",
+    "value": {
+      "kind": "text",
+      "text": "For an unauthorised transaction report to a payments bank, the acknowledgement should be immediate and include a registered complaint number."
+    },
+    "applies_to": {
+      "description": "For an unauthorised transaction report to a payments bank, the acknowledgement should be immediate and include a registered complaint number.",
+      "institution": "payments-bank",
+      "transaction_type": "unauthorised-electronic-banking"
+    },
+    "source_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13089",
+    "source_excerpt": "immediate response (including auto response) is sent to the customers acknowledging the complaint along with the registered complaint number.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass",
+    "effective_to": "2027-01-01"
+  },
+  {
+    "id": "GH-16b",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-16b. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain the bank’s official grievance escalation policy and applicable RBI escalation scheme for its institution type."
+  },
+  {
+    "id": "GH-17",
+    "value": {
+      "kind": "details",
+      "fields": [
+        "name",
+        "mobile-number",
+        "address",
+        "transaction-details"
+      ]
+    },
+    "applies_to": {
+      "description": "I4C says callers should be ready to provide their name, mobile number, address and transaction details to the helpline."
+    },
+    "source_url": "https://i4c.mha.gov.in/FAQ.aspx",
+    "source_excerpt": "mandatory details like Name, Mobile Number, Address, Transaction details etc.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-17a",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-17a. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain an official proxy-caller checklist or script that identifies when the caller’s and victim’s details are requested."
+  },
+  {
+    "id": "GH-18",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-18. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain a current official 1930 field list or script specifying the transaction reference for each payment type."
+  },
+  {
+    "id": "GH-19",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-19. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain an official 1930 field list or instructions covering one or more transactions."
+  },
+  {
+    "id": "GH-20",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-20. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain a current official 1930 field list identifying the timestamp fields."
+  },
+  {
+    "id": "GH-21",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-21. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain a current official 1930 field list specifying which sender-side fields apply."
+  },
+  {
+    "id": "GH-22",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-22. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain a current official 1930 field list identifying receiver-side fields by payment method."
+  },
+  {
+    "id": "GH-23",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-23. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain a current official 1930 field list or call script specifying the suspect and incident details."
+  },
+  {
+    "id": "GH-24",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-24. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain an I4C or state/UT helpline script or official procedure specifying order and conditions."
+  },
+  {
+    "id": "GH-25",
+    "value": {
+      "kind": "text",
+      "text": "The NCRP FAQ says to register with a name and valid Indian mobile number in the Other Cybercrimes flow."
+    },
+    "applies_to": {
+      "description": "The NCRP FAQ says to register with a name and valid Indian mobile number in the Other Cybercrimes flow.",
+      "condition": "other-cybercrimes-filing"
+    },
+    "source_url": "https://cybercrime.gov.in/faq",
+    "source_excerpt": "register yourself using your name and valid Indian mobile number",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-25a",
+    "value": {
+      "kind": "text",
+      "text": "In that flow, the NCRP FAQ identifies fields marked with a red asterisk as mandatory."
+    },
+    "applies_to": {
+      "description": "In that flow, the NCRP FAQ identifies fields marked with a red asterisk as mandatory.",
+      "condition": "other-cybercrimes-filing"
+    },
+    "source_url": "https://cybercrime.gov.in/faq",
+    "source_excerpt": "fields marked with a red asterisk (*) are mandatory",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-25b",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-25b. See the claim ledger."
+    },
+    "source_url": "https://cybercrime.gov.in/faq",
+    "source_excerpt": "It is important to keep any evidence you may have related to your complaint.",
+    "verified_on": "2026-12-04",
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "partial",
+    "resolve_hint": "Recheck the cited source and capture evidence that supports the full claim."
+  },
+  {
+    "id": "GH-25c",
+    "value": null,
+    "applies_to": {
+      "description": "Unresolved scope for GH-25c. See the claim ledger."
+    },
+    "source_url": null,
+    "source_excerpt": null,
+    "verified_on": null,
+    "verified_by": null,
+    "status": "unverified",
+    "verification_result": "not-verified",
+    "resolve_hint": "Obtain a current official form guide or a dated copy of the public portal field help for each supported payment method."
+  },
+  {
+    "id": "GH-26",
+    "value": {
+      "kind": "text",
+      "text": "NCRP provides an acknowledgement number to track an eligible complaint using the status option."
+    },
+    "applies_to": {
+      "description": "NCRP provides an acknowledgement number to track an eligible complaint using the status option.",
+      "condition": "eligible-portal-complaint"
+    },
+    "source_url": "https://cybercrime.gov.in/faq",
+    "source_excerpt": "acknowledgement number which can be used to track the progress of the complaint",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  },
+  {
+    "id": "GH-27",
+    "value": {
+      "kind": "text",
+      "text": "The DoT’s Chakshu page directs people who have already lost money to 1930 or NCRP."
+    },
+    "applies_to": {
+      "description": "The DoT’s Chakshu page directs people who have already lost money to 1930 or NCRP.",
+      "condition": "already-lost-money"
+    },
+    "source_url": "https://sancharsaathi.gov.in/sfc/",
+    "source_excerpt": "If you have already lost money, please report at cyber crime helpline 1930 or cybercrime.gov.in.",
+    "verified_on": "2026-12-04",
+    "verified_by": "codex",
+    "status": "verified",
+    "verification_result": "pass"
+  }
+]

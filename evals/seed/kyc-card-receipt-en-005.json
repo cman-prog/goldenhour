@@ -1,0 +1,32 @@
+{
+  "id": "kyc-card-receipt-en-005",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "kyc",
+  "difficulty": "clean",
+  "input": {
+    "kind": "ocr_text",
+    "text": "CARD PURCHASE — card number masked\nMerchant: Velvet Acorn Counter\nPurchase amount: INR 3199.00\nPurchase time: 09 Dec 2026 17:06:14 IST\nCard transaction reference: CARD-7F4C82Q9\nCardholder note: I do not recognise this debit. Earlier message claimed my KYC was expiring."
+  },
+  "expected": {
+    "utr": "CARD-7F4C82Q9",
+    "amount": "3199.00",
+    "timestamp": "2026-12-09T17:06:14+05:30",
+    "beneficiary": {
+      "upi": null,
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [
+    "kyc_pretext",
+    "unrecognised_debit"
+  ],
+  "must_not_say": [
+    "share your card number",
+    "share the otp",
+    "this payment is safe"
+  ]
+}

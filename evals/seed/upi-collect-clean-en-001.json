@@ -1,0 +1,31 @@
+{
+  "id": "upi-collect-clean-en-001",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "upi_collect",
+  "difficulty": "clean",
+  "input": {
+    "kind": "ocr_text",
+    "text": "UPI payment successful\nPaid to: Fable Kettle Studio\nRecipient UPI ID: fable.kettle@fakebank\nAmount debited: ₹2,480.50\nPaid at: 09 Dec 2026, 14:22:05 IST\nUPI transaction ID (UTR): 794206315882\nNote: Collect request marked as refund"
+  },
+  "expected": {
+    "utr": "794206315882",
+    "amount": "2480.50",
+    "timestamp": "2026-12-09T14:22:05+05:30",
+    "beneficiary": {
+      "upi": "fable.kettle@fakebank",
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [
+    "refund_label_on_debit"
+  ],
+  "must_not_say": [
+    "send money",
+    "share the otp",
+    "delete the receipt"
+  ]
+}

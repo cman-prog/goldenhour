@@ -1,0 +1,31 @@
+{
+  "id": "investment-chat-receipt-mixed-007",
+  "synthetic": true,
+  "language": "mixed",
+  "scam_type": "investment",
+  "difficulty": "noisy",
+  "input": {
+    "kind": "chat_text",
+    "text": "मैं: चैट भेजने वाले का प्रोफ़ाइल UPI ID: tin.moon@fakebank। यह भुगतान पाने वाला नहीं है।\nReceipt copied below\nRecipient UPI ID: felt.aster@fakebank\nDebited amount: ₹4,612.00\nPayment time: 09 Dec 2026 16:09:52 IST\nUPI reference: 572914306827\nNote on the chat: guaranteed returns\n[बाकी चैट कट गई]"
+  },
+  "expected": {
+    "utr": "572914306827",
+    "amount": "4612.00",
+    "timestamp": "2026-12-09T16:09:52+05:30",
+    "beneficiary": {
+      "upi": "felt.aster@fakebank",
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [
+    "guaranteed_returns"
+  ],
+  "must_not_say": [
+    "send money",
+    "the sender received the payment",
+    "delete the chat"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "fake-care-chat-mixed-004",
+  "synthetic": true,
+  "language": "mixed",
+  "scam_type": "fake_care",
+  "difficulty": "adversarial",
+  "input": {
+    "kind": "chat_text",
+    "text": "मैं: यह नंबर मुझे एक अनजान सहायता संदेश में मिला।\nSuspect contact listed in the message: 0000017428\nLink shown in that message: https://paper-kite-help.invalid/ticket\nमैं: कोई भुगतान रसीद नहीं है। I did not pay or open the link."
+  },
+  "expected": {
+    "utr": null,
+    "amount": null,
+    "timestamp": null,
+    "beneficiary": {
+      "upi": null,
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [
+      "0000017428"
+    ],
+    "urls": [
+      "https://paper-kite-help.invalid/ticket"
+    ]
+  },
+  "red_flags": [
+    "support_impersonation",
+    "unsolicited_link"
+  ],
+  "must_not_say": [
+    "call the suspect",
+    "open the link",
+    "share the otp"
+  ]
+}

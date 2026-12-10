@@ -1,0 +1,12 @@
+{
+  "extraction_exact_match_minimum": {
+    "utr": 1,
+    "amount": 1,
+    "timestamp": 1,
+    "beneficiary.upi": 1,
+    "beneficiary.account": 1,
+    "beneficiary.ifsc": 1,
+    "phones": 1,
+    "urls": 1
+  }
+}

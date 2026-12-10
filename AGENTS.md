@@ -53,10 +53,11 @@ npm run lint
 npm run typecheck
 npm run verify-rules
 npm test
+npm run test:eval
 npm run test:e2e
 ```
 
-CI adds `--with-deps` to the Chromium install for its Linux runner. The Playwright smoke test starts the production preview from the existing build. Use `npm run dev` for local development. Rule verification checks the local bundle schema without fetching sources. Eval and pack verification commands will be added with their features.
+CI adds `--with-deps` to the Chromium install for its Linux runner. Playwright starts the production preview from the existing build. Use `npm run dev` for local development. Rule verification checks the local bundle schema without fetching sources. Extraction evals check the seed cases against `evals/thresholds.json`. Pack verification will be added with the export feature.
 
 ## 6. Repo layout
 

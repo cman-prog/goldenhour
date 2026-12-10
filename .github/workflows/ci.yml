@@ -21,4 +21,5 @@ jobs:
       - run: npm run typecheck
       - run: npm run verify-rules
       - run: npm test
+      - run: npm run test:eval
       - run: npm run test:e2e

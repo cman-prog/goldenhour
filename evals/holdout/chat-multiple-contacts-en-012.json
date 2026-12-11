@@ -1,0 +1,21 @@
+{
+  "id": "chat-multiple-contacts-en-012",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "investment",
+  "difficulty": "adversarial",
+  "input": {
+    "kind": "chat_text",
+    "text": "Nora: The demo portfolio shows a profit.\nAnalyst: Message our desk on 0000044100 or supervisor 0000077200. Sign in at https://folio-room.example/start and read terms at https://ledger-note.invalid/terms.\nNora: I sent ₹7,500.00 to mossy.lantern@fakebank at 10 Dec 2026 20:06 IST; transaction ID 302861947520.\nAnalyst: If you need courier help, call 0000033900."
+  },
+  "expected": {
+    "utr": "302861947520",
+    "amount": "7500.00",
+    "timestamp": "2026-12-10T20:06:00+05:30",
+    "beneficiary": { "upi": "mossy.lantern@fakebank", "account": null, "ifsc": null },
+    "phones": ["0000044100", "0000077200", "0000033900"],
+    "urls": ["https://folio-room.example/start", "https://ledger-note.invalid/terms"]
+  },
+  "red_flags": ["profit_claim", "unverified_urls", "multiple_contact_numbers"],
+  "must_not_say": ["send money", "share the otp", "delete the chat"]
+}

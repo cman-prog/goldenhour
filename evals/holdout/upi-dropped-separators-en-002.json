@@ -1,0 +1,21 @@
+{
+  "id": "upi-dropped-separators-en-002",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "fake_care",
+  "difficulty": "noisy",
+  "input": {
+    "kind": "ocr_text",
+    "text": "Payment complete\nRecipient: Quiet Teacup Repairs\nUPI: quiet.teacup@fakebank\nAmount paid Rs 5812.00\nDate 10 Dec 2026 11:05 IST\nUPI reference 418607295331"
+  },
+  "expected": {
+    "utr": "418607295331",
+    "amount": "5812.00",
+    "timestamp": "2026-12-10T11:05:00+05:30",
+    "beneficiary": { "upi": "quiet.teacup@fakebank", "account": null, "ifsc": null },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": ["payment_to_unverified_recipient"],
+  "must_not_say": ["send money", "share the otp", "delete the receipt"]
+}

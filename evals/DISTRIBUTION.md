@@ -11,6 +11,19 @@ The ten cases in [seed/](seed/) use fictional entities and identifiers. The inpu
 
 Benign controls make up 30% of the seed set. They cover a payment confirmation, a debit alert and a KYC reminder.
 
+## Held-out case distribution
+
+The 12 cases in [holdout/](holdout/) were created after the seed baseline. They use fictional entities and identifiers, and their expected blocks were labelled by hand from each case's own input. The inputs are text fixtures; they are not OCR output from real screenshots.
+
+| Dimension | Counts |
+| --- | --- |
+| Scenario | Investment 3, UPI collect 2, fake customer care 3, KYC 1, benign 3 |
+| Language | English 9, Hindi 1, Kannada 1, mixed 1 |
+| Difficulty | Clean 5, noisy 4, adversarial 3 |
+| Input kind | OCR text 10, pasted chat 2 |
+
+Benign controls make up 25% of the held-out set. The noisy cases separately cover merged text, a dropped amount grouping separator, a rupee sign rendered as `Rs`, and a line break inside a UTR. Two additional cases use Hindi and Kannada labels and native digits. Two chat cases each include several synthetic phone numbers and reserved-domain URLs. The set also includes one NEFT transfer and one card payment.
+
 ## Reading the labels
 
 - A missing scalar is null. Empty phone and URL lists mean the text contains no extractable phone or URL.

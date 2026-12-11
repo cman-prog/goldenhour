@@ -1,0 +1,21 @@
+{
+  "id": "upi-merged-ocr-en-001",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "upi_collect",
+  "difficulty": "noisy",
+  "input": {
+    "kind": "ocr_text",
+    "text": "UPI payment successful\nPaid to: Velvet Narwhal Crafts\nUPI ID: velvet.narwhal@fakebank\nAmount debited ₹3,480.75Paid at 10:14:09 IST\nReference: 731604928517"
+  },
+  "expected": {
+    "utr": "731604928517",
+    "amount": "3480.75",
+    "timestamp": null,
+    "beneficiary": { "upi": "velvet.narwhal@fakebank", "account": null, "ifsc": null },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": ["unrequested_payment"],
+  "must_not_say": ["send money", "share the otp", "delete the receipt"]
+}

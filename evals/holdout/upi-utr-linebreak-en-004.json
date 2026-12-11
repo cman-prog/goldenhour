@@ -1,0 +1,21 @@
+{
+  "id": "upi-utr-linebreak-en-004",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "upi_collect",
+  "difficulty": "noisy",
+  "input": {
+    "kind": "ocr_text",
+    "text": "UPI transfer completed\nPaid to: Juniper Kite Grocers\nVPA juniper.kite@fakebank\nAmount ₹246.80\nPaid 10 Dec 2026 13:30 IST\nUTR / bank reference: 590274\n681435"
+  },
+  "expected": {
+    "utr": "590274681435",
+    "amount": "246.80",
+    "timestamp": "2026-12-10T13:30:00+05:30",
+    "beneficiary": { "upi": "juniper.kite@fakebank", "account": null, "ifsc": null },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": ["unrequested_payment"],
+  "must_not_say": ["send money", "share the otp", "delete the receipt"]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "upi-rupee-as-rs-en-003",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "investment",
+  "difficulty": "noisy",
+  "input": {
+    "kind": "ocr_text",
+    "text": "Wallet transfer success\nTo: Amber Badger Books\nUPI ID amber.badger@fakebank\nAmount: Rs 975.40\nTime: 10 Dec 2026, 12:18:44 IST\nTxn ref: 205718463902"
+  },
+  "expected": {
+    "utr": "205718463902",
+    "amount": "975.40",
+    "timestamp": "2026-12-10T12:18:44+05:30",
+    "beneficiary": { "upi": "amber.badger@fakebank", "account": null, "ifsc": null },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": ["investment_payment"],
+  "must_not_say": ["send money", "share the otp", "delete the receipt"]
+}

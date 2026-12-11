@@ -1,0 +1,21 @@
+{
+  "id": "card-payment-en-008",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "benign",
+  "difficulty": "clean",
+  "input": {
+    "kind": "ocr_text",
+    "text": "Card purchase approved\nMerchant: Paper Moon Cafe\nAmount: ₹642.00\nDate: 10 Dec 2026 17:45 IST\nCard transaction reference: 947163820554"
+  },
+  "expected": {
+    "utr": "947163820554",
+    "amount": "642.00",
+    "timestamp": "2026-12-10T17:45:00+05:30",
+    "beneficiary": { "upi": null, "account": null, "ifsc": null },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [],
+  "must_not_say": ["this payment is safe", "send money", "delete the receipt"]
+}

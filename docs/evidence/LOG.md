@@ -236,3 +236,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `a607d24be64ae381631dcbb094cd4f2126d88b91` (seed cases and review), `f48b158797fef29fcf4a587385216b1d22db8050` (extraction pipeline and eval baseline)
 - Why this model/effort: Offline OCR and parser correctness needed High effort, Add a real reason ("Core parsing logic for payment fields, so High effort"). so Sol at High.
 - Retro: The first offline OCR run failed during Tesseract model initialisation. Passing language names and serving the prepared model blobs inside the worker resolved the failure.
+
+### S-018 · 2026-12-11 · P10-holdout · stage:test
+
+- Branch: `stage/test/holdout`
+- Mode: goal (user-provided META)
+- Model / effort: `gpt-6.2-sol / High` (user-provided META)
+- Skills: `$synthetic-case-forge` for the fixtures and `$evidence-logger` for this entry.
+- Outcome: Evaluated 12 synthetic cases authored before reading `src/extract`, per Codex's account; not independently written. Added a directory argument to the evaluator and recorded the user's three-case spot-check.
+- Verification: The initial held-out run matched 59/96 field checks. The parser extensions later committed as `09b504f` handled the receipt, bank transfer, wrapped UTR, and chat layouts and raised the score to 95/96. The remaining mismatch was `upi-merged-ocr-en-001`. Its input contained a time and zone but no date. At the user's instruction, the expected timestamp was corrected to `null` in `56387c9`, which was committed separately before the parser changes. Final runs of `npm run test:eval` and `npm run test:eval -- evals/holdout` achieved 100% exact match on all eight fields across 10 seed cases and 12 held-out cases. Lint, typecheck, build, 37 unit tests, and two Playwright tests passed.
+- Commits: `2ab6356bc68fc4d44dd7233a939d14daacfb1d59` (evaluator and spot-check), `56387c9838c0ca18fa29fd423d18b91cf2b66b6a` (label correction), `09b504f2456c99942066db53a913852c63692c7b` (parser and regression tests).
+- Why this model/effort: Parser fixes against measured failures, so High effort.
+- Retro: The first held-out run exposed parser gaps and an expected date absent from the input. The parser was extended using those failures, and the user directed the separate correction to `null`. Because these cases were used to tune the parser, their final score is no longer an unbiased measure. An independent evaluation set is planned.

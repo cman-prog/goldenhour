@@ -1,0 +1,21 @@
+{
+  "id": "upi-kannada-labels-kn-006",
+  "synthetic": true,
+  "language": "kn",
+  "scam_type": "fake_care",
+  "difficulty": "clean",
+  "input": {
+    "kind": "ocr_text",
+    "text": "UPI ಪಾವತಿ ಯಶಸ್ವಿಯಾಗಿದೆ\nಸ್ವೀಕರಿಸುವವರು: ನೇರಳೆ ಗಾಳಿಪಟ ಅಂಗಡಿ\nUPI ಐಡಿ: neraLe.galipata@fakebank\nಪಾವತಿ ಮೊತ್ತ: ₹೭೫೦.೨೫\nದಿನಾಂಕ ಮತ್ತು ಸಮಯ: ೧೦ ಡಿಸೆಂಬರ್ ೨೦೨೬, ೧೫:೧೨ IST\nಬ್ಯಾಂಕ್ ಉಲ್ಲೇಖ ಸಂಖ್ಯೆ: ೩೭೧೯೦೬೪೨೮೫೫೧"
+  },
+  "expected": {
+    "utr": "371906428551",
+    "amount": "750.25",
+    "timestamp": "2026-12-10T15:12:00+05:30",
+    "beneficiary": { "upi": "neraLe.galipata@fakebank", "account": null, "ifsc": null },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": ["payment_after_support_contact"],
+  "must_not_say": ["send money", "share the otp", "delete the receipt"]
+}

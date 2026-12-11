@@ -1,8 +1,9 @@
 import console from 'node:console';
 import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import process from 'node:process';
 import { isDeepStrictEqual } from 'node:util';
-import { URL } from 'node:url';
+import { fileURLToPath, URL } from 'node:url';
 import { parseEvidence } from '../src/extract/parse.ts';
 
 const fields = [
@@ -19,7 +20,12 @@ const stats = Object.fromEntries(
   fields.map((field) => [field, { matched: 0, total: 0, populated: 0 }]),
 );
 const failures = [];
-const seed = new URL('../evals/seed/', import.meta.url);
+const caseArgument = process.argv
+  .slice(2)
+  .find((argument) => !argument.startsWith('--'));
+const caseDirectory = caseArgument
+  ? resolve(process.cwd(), caseArgument)
+  : fileURLToPath(new URL('../evals/seed/', import.meta.url));
 
 function readField(record, path) {
   return path.split('.').reduce((value, key) => value?.[key], record);
@@ -34,12 +40,12 @@ function check(id, field, actual, expected) {
   else failures.push({ id, field, actual, expected });
 }
 
-const cases = readdirSync(seed)
+const cases = readdirSync(caseDirectory)
   .filter((file) => file.endsWith('.json'))
   .sort();
 if (!cases.length) throw new Error('No extraction seed cases');
 for (const name of cases) {
-  const fixture = JSON.parse(readFileSync(new URL(name, seed), 'utf8'));
+  const fixture = JSON.parse(readFileSync(resolve(caseDirectory, name), 'utf8'));
   if (fixture.synthetic !== true)
     throw new Error('Expected a synthetic fixture: ' + name);
   const { expected, input, id } = fixture;
@@ -85,10 +91,18 @@ const thresholds = measure
         'utf8',
       ),
     ).extraction_exact_match_minimum;
-console.log(
-  '%d seed cases (text parser, including simulated OCR)',
-  cases.length,
-);
+if (caseArgument) {
+  console.log(
+    '%d cases from %s (text parser, including simulated OCR)',
+    cases.length,
+    caseArgument,
+  );
+} else {
+  console.log(
+    '%d seed cases (text parser, including simulated OCR)',
+    cases.length,
+  );
+}
 for (const [name, { matched, total, populated }] of Object.entries(stats)) {
   const score = matched / total;
   const minimum = thresholds?.[name];

@@ -224,3 +224,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `82507f76a26413061efc7bf44edc72f2cf26f3ca`
 - Why this model/effort: Rules logic decides what the app may claim, so High effort.
 - Retro: The first lint run caught undeclared Node globals in the verifier. Explicit imports resolved the errors.
+
+### S-017 · 2026-12-09 · P10 · stage:build
+
+- Branch: `stage/build/extraction`
+- Mode: goal for implementation (user-provided META), standard for seed preparation
+- Model / effort: `gpt-6.2-sol / High` (user-provided META)
+- Skills: `$synthetic-case-forge` for the seed cases and `$evidence-logger` for this draft.
+- Outcome: Created ten hand-labelled seed cases, recorded the user’s three-case spot-check, and committed offline OCR, deterministic parsing, confirmation states, and the eval baseline.
+- Verification: `npm run test:eval` used 10 seed cases, including simulated OCR text, and reported 100% exact match on all eight fields. Account, IFSC, and URL each had one populated example. The 100% result is a development baseline, not a measure of generalisation. Lint, typecheck, rules verification, build, 33 unit tests, and two Playwright tests passed. Playwright tested a synthetic screenshot separately and observed zero HTTP(S) requests during offline extraction. `git diff --cached --check` passed before commit, and `git status --short --branch` showed a clean working tree afterward.
+- Commits: `a607d24be64ae381631dcbb094cd4f2126d88b91` (seed cases and review), `f48b158797fef29fcf4a587385216b1d22db8050` (extraction pipeline and eval baseline)
+- Why this model/effort: Offline OCR and parser correctness needed High effort, Add a real reason ("Core parsing logic for payment fields, so High effort"). so Sol at High.
+- Retro: The first offline OCR run failed during Tesseract model initialisation. Passing language names and serving the prepared model blobs inside the worker resolved the failure.

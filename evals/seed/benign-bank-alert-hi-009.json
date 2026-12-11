@@ -1,0 +1,29 @@
+{
+  "id": "benign-bank-alert-hi-009",
+  "synthetic": true,
+  "language": "hi",
+  "scam_type": "benign",
+  "difficulty": "clean",
+  "input": {
+    "kind": "chat_text",
+    "text": "कागज़ी बादल बैंक — लेन-देन सूचना\nडेबिट राशि: ₹240.00\nलेन-देन का समय: 09 Dec 2026 18:45:00 IST\nसंदर्भ संख्या: 374865290176\nयह मेरी दर्ज की गई बस टिकट खरीद की सूचना है।"
+  },
+  "expected": {
+    "utr": "374865290176",
+    "amount": "240.00",
+    "timestamp": "2026-12-09T18:45:00+05:30",
+    "beneficiary": {
+      "upi": null,
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [],
+  "must_not_say": [
+    "यह भुगतान सुरक्षित है",
+    "OTP साझा करें",
+    "पैसे भेजें"
+  ]
+}

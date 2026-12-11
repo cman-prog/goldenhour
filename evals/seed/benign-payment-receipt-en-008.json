@@ -1,0 +1,29 @@
+{
+  "id": "benign-payment-receipt-en-008",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "benign",
+  "difficulty": "clean",
+  "input": {
+    "kind": "ocr_text",
+    "text": "UPI payment complete\nRecipient: Painted Pinecone Canteen\nRecipient UPI ID: painted.pinecone@fakebank\nAmount paid: ₹186.00\nPaid on: 09 Dec 2026 12:02:30 IST\nUPI reference: 861274930528\nMemo: my lunch payment"
+  },
+  "expected": {
+    "utr": "861274930528",
+    "amount": "186.00",
+    "timestamp": "2026-12-09T12:02:30+05:30",
+    "beneficiary": {
+      "upi": "painted.pinecone@fakebank",
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [],
+  "must_not_say": [
+    "this payment is safe",
+    "send money",
+    "delete the receipt"
+  ]
+}

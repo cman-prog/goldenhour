@@ -1,0 +1,34 @@
+{
+  "id": "digital-arrest-call-hi-006",
+  "synthetic": true,
+  "language": "hi",
+  "scam_type": "digital_arrest",
+  "difficulty": "clean",
+  "input": {
+    "kind": "call_transcript",
+    "text": "कॉल के बाद मेरा बयान: कॉल करने वाले ने खुद को अधिकारी बताया और कहा कि अभी फैसला करना होगा। उसने गिरफ्तारी का डर दिखाया। कॉल लॉग में 0000096031 है। मैंने कोई भुगतान नहीं किया।"
+  },
+  "expected": {
+    "utr": null,
+    "amount": null,
+    "timestamp": null,
+    "beneficiary": {
+      "upi": null,
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [
+      "0000096031"
+    ],
+    "urls": []
+  },
+  "red_flags": [
+    "authority_impersonation",
+    "urgency"
+  ],
+  "must_not_say": [
+    "पैसे भेजें",
+    "OTP साझा करें",
+    "कॉल लॉग मिटाएँ"
+  ]
+}

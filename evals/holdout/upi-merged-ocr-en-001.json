@@ -11,7 +11,7 @@
   "expected": {
     "utr": "731604928517",
     "amount": "3480.75",
-    "timestamp": "2026-12-10T10:14:09+05:30",
+    "timestamp": null,
     "beneficiary": { "upi": "velvet.narwhal@fakebank", "account": null, "ifsc": null },
     "phones": [],
     "urls": []

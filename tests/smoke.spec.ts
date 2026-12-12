@@ -12,7 +12,7 @@ test('the production scaffold loads without post-load network requests', async (
   });
 
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'GoldenHour' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Report financial fraud' })).toBeVisible();
   await page.waitForLoadState('networkidle');
   requests.length = 0;
   await page.waitForTimeout(2_000);

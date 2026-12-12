@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         app: fileURLToPath(new URL('./index.html', import.meta.url)),
+        prepare: fileURLToPath(new URL('./prepare.html', import.meta.url)),
         extraction: fileURLToPath(new URL('./src/extract/index.ts', import.meta.url)),
       },
       preserveEntrySignatures: 'exports-only',
@@ -26,8 +27,9 @@ export default defineConfig({
         display: 'standalone',
       },
       workbox: {
-        globPatterns: [],
-        navigateFallback: null,
+        globPatterns: ['**/*.{html,js,css,webmanifest}'],
+        globIgnores: ['**/worker.min-*.js', '**/tesseract-core-*.js'],
+        navigateFallback: 'index.html',
       },
     }),
   ],

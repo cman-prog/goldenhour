@@ -1,0 +1,157 @@
+:root {
+  font:
+    1rem/1.5 system-ui,
+    'Noto Sans Devanagari',
+    'Noto Sans Kannada',
+    sans-serif;
+  color: #13231e;
+  background: #f7faf8;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+.brand {
+  margin: 0;
+  font-weight: 700;
+}
+h1 {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  margin: 0.65rem 0 1rem;
+}
+h2 {
+  font-size: 1.2rem;
+}
+h3 {
+  font-size: 1rem;
+}
+p {
+  margin: 0.75rem 0;
+}
+small {
+  display: block;
+  margin: 0.15rem 0 0.4rem;
+  color: #32463d;
+}
+.control {
+  margin: 0.4rem 0;
+}
+.action,
+summary,
+.choice {
+  min-height: 48px;
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border: 2px solid #365447;
+  border-radius: 0.3rem;
+  background: #fff;
+  color: #13231e;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.action {
+  width: 100%;
+}
+.action.primary {
+  background: #123e32;
+  color: white;
+  font-weight: 700;
+}
+.action:disabled {
+  background: #e4ece8;
+  color: #3d5148;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #8b3800;
+  outline-offset: 3px;
+}
+fieldset {
+  padding: 0.25rem;
+  margin: 0.5rem 0;
+  border: 0;
+}
+.methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.choice {
+  gap: 0.5rem;
+}
+.choice:has(:checked) {
+  border-color: #123e32;
+  background: #dfeee6;
+}
+input:not([type='radio']):not([type='file']),
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0.35rem 0;
+  padding: 0.5rem;
+  border: 2px solid #365447;
+  border-radius: 0.3rem;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+.groups {
+  list-style: none;
+  padding: 0;
+}
+.groups li,
+.transaction {
+  border-top: 1px solid #a1b4a9;
+  padding: 0.5rem 0;
+}
+.notice {
+  border-inline-start: 4px solid #365447;
+  padding-inline-start: 0.6rem;
+}
+.value {
+  font-weight: 700;
+}
+details {
+  margin: 0.6rem 0;
+}
+details img {
+  display: block;
+  margin: 0.5rem 0;
+  max-width: 100%;
+  height: auto;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.source-image {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+}
+.source-image img {
+  margin: 0;
+}
+.source-span {
+  position: absolute;
+  outline: 2px solid #8b3800;
+  pointer-events: none;
+}
+mark {
+  color: #13231e;
+  background: #ffe194;
+}

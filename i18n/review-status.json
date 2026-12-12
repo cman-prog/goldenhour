@@ -1,5 +1,17 @@
 {
   "hi": {
+    "intake.prepare": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.preparing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.prepared": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "common.back": {
       "needs_native_review": true
     },
@@ -415,6 +427,18 @@
     }
   },
   "kn": {
+    "intake.prepare": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.preparing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.prepared": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "common.back": {
       "needs_native_review": true
     },

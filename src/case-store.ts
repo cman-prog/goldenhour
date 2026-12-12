@@ -28,6 +28,7 @@ export interface Decision {
   field: string;
   value: string | null;
   decidedAt: string;
+  revision?: number;
 }
 
 export interface Snapshot {
@@ -148,7 +149,24 @@ export async function saveDecision(
       field,
       value,
       decidedAt: new Date().toISOString(),
+      revision: expected.revision + 1,
     });
     return advance(expected);
   });
+}
+
+export function latestDecision(
+  decisions: Decision[],
+  originalId: string,
+  field: string,
+): Decision | undefined {
+  return decisions.reduce<Decision | undefined>((latest, decision) => {
+    if (decision.originalId !== originalId || decision.field !== field)
+      return latest;
+    if (!latest) return decision;
+    const order = (decision.revision ?? 0) - (latest.revision ?? 0);
+    return order > 0 || (order === 0 && decision.decidedAt > latest.decidedAt)
+      ? decision
+      : latest;
+  }, undefined);
 }

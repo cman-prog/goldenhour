@@ -57,7 +57,24 @@ test('one tap to dial and offline screenshot review with persistence', async ({
       { once: true },
     );
   });
+  const failedCall = page.getByRole('button', { name: 'Call did not connect' });
+  await expect(failedCall).toHaveCount(0);
+  await expect(
+    page.getByRole('button', { name: 'Language', exact: true }),
+  ).toBeInViewport();
+  await expect(page.locator('.primary')).toHaveCount(1);
   await dial.tap();
+  await expect(failedCall).toBeVisible();
+  await failedCall.click();
+  await expect(
+    page.getByRole('heading', { name: 'Reporting options' }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('The portal needs internet access.'),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(dial).toBeInViewport();
+
   await expect(page.locator('html')).toHaveAttribute(
     'data-test-dial',
     'tel:' + number,
@@ -85,7 +102,6 @@ test('one tap to dial and offline screenshot review with persistence', async ({
   await expect(page.getByText('Synthetic Violet Kite')).toBeVisible();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
 
-  await page.getByRole('button', { name: 'Open case' }).click();
   await page.getByRole('button', { name: 'Add evidence' }).click();
   await expect(
     page.getByRole('radio', { name: 'Screenshot', exact: true }),
@@ -117,29 +133,80 @@ test('one tap to dial and offline screenshot review with persistence', async ({
     buffer: Buffer.from(png, 'base64'),
   });
   await expect(
-    page.getByRole('heading', { name: 'Transaction reference' }),
-  ).toBeVisible({ timeout: 45_000 });
+    page.getByRole('heading', { name: 'Review evidence' }),
+  ).toBeVisible({ timeout: 45000 });
+  const row = (name: string) =>
+    page.getByRole('article', { name, exact: true });
+  const reference = row('Transaction reference');
+  const amount = row('Amount');
+  const unconfirmed = 'Needs confirmation';
   await expect(
-    page.getByText('Needs confirmation', { exact: true }),
+    page.getByText('0 of 4 confirmed', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByRole('img', { name: 'View original' })).toBeVisible();
+  for (const name of [
+    'Transaction reference',
+    'Amount',
+    'Transaction date and time',
+    'Recipient UPI ID',
+  ]) {
+    await expect(
+      row(name).getByText(unconfirmed, { exact: true }),
+    ).toBeVisible();
+  }
+  await expect(page.getByText('Confirmed', { exact: true })).toHaveCount(0);
   await expect(
-    page.getByRole('textbox', { name: 'Correct this detail' }),
-  ).toHaveValue('863297415026');
-  await page.getByRole('button', { name: 'Confirm detail' }).click();
-  await expect(
-    page.getByRole('heading', { name: 'Amount', exact: true }),
+    reference.getByRole('img', { name: 'View original' }),
   ).toBeVisible();
+  await reference
+    .getByRole('button', { name: 'Edit Transaction reference' })
+    .click();
+  await reference
+    .getByRole('textbox', { name: 'Edit Transaction reference' })
+    .fill('863297415027');
+  await expect(reference.getByText(unconfirmed, { exact: true })).toBeVisible();
+  await page.evaluate(() => {
+    const add = IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add = function (...args) {
+      if (this.name === 'decisions') {
+        IDBObjectStore.prototype.add = add;
+        throw new DOMException('Synthetic save failure', 'QuotaExceededError');
+      }
+      return add.apply(this, args);
+    };
+  });
+  await reference
+    .getByRole('button', { name: 'Confirm Transaction reference' })
+    .click();
   await expect(
-    page.getByText('Needs confirmation', { exact: true }),
+    page.getByText('Your changes are not saved.', { exact: true }),
   ).toBeVisible();
+  await expect(reference.getByText(unconfirmed, { exact: true })).toBeVisible();
+  await expect(
+    reference.getByRole('textbox', { name: 'Edit Transaction reference' }),
+  ).toHaveValue('863297415027');
+  await reference
+    .getByRole('button', { name: 'Confirm Transaction reference' })
+    .click();
+  await expect(reference.getByText('Confirmed', { exact: true })).toBeVisible();
+  await expect(
+    reference.getByText('863297415027', { exact: true }),
+  ).toBeVisible();
+  await expect(amount.getByText(unconfirmed, { exact: true })).toBeVisible();
+  await expect(
+    page.getByText('1 of 4 confirmed', { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator('.primary')).toHaveAccessibleName(
+    'Back to Call-Ready',
+  );
+  await page.getByRole('button', { name: 'Back to Call-Ready' }).click();
+  await expect(dial).toBeVisible();
 
   expect(requests, 'requests during the offline case flow').toEqual([]);
   // A reload starts a new preparation session while keeping the saved confirmation.
   await page.reload();
   requests.length = 0;
   await page.getByRole('button', { name: 'Prepare for the call' }).click();
-  await expect(page.getByText('863297415026', { exact: true })).toBeVisible();
+  await expect(page.getByText('863297415027', { exact: true })).toBeVisible();
   await expect(page.getByText('Synthetic Violet Kite')).toHaveCount(0);
   await expect(
     page.getByRole('button', { name: 'Copy Transaction reference' }),
@@ -154,7 +221,11 @@ test('one tap to dial and offline screenshot review with persistence', async ({
   await expect(
     page.getByRole('heading', { name: 'Amount', exact: true }),
   ).toBeVisible();
-  await expect(page.getByRole('img', { name: 'View original' })).toBeVisible();
+  await expect(reference.getByText('Confirmed', { exact: true })).toBeVisible();
+  await expect(amount.getByText(unconfirmed, { exact: true })).toBeVisible();
+  await expect(
+    amount.getByRole('img', { name: 'View original' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Back to case' }).click();
   await page.getByRole('button', { name: 'Add evidence' }).click();
   await page.getByRole('radio', { name: 'Pasted text', exact: true }).check();
@@ -162,12 +233,15 @@ test('one tap to dial and offline screenshot review with persistence', async ({
     .getByRole('textbox', { name: 'Paste the relevant text' })
     .fill('UTR: 619348172504');
   await page.getByRole('button', { name: 'Use pasted text' }).click();
+  const pasted = page
+    .locator('.evidence-card')
+    .filter({ has: page.getByRole('heading', { name: 'Pasted text' }) });
+  const pastedReference = pasted.getByRole('article', {
+    name: 'Transaction reference',
+  });
+  await expect(pastedReference.locator('mark')).toHaveText('619348172504');
   await expect(
-    page.getByRole('textbox', { name: 'Correct this detail' }),
-  ).toHaveValue('619348172504');
-  await expect(page.locator('mark')).toHaveText('619348172504');
-  await expect(
-    page.getByText('Needs confirmation', { exact: true }),
+    pastedReference.getByText(unconfirmed, { exact: true }),
   ).toBeVisible();
   expect(requests, 'requests after the offline reload').toEqual([]);
 
@@ -184,7 +258,7 @@ test('one tap to dial and offline screenshot review with persistence', async ({
     await expect(
       blocked.getByRole('link', { name: 'Call ' + number }),
     ).toBeInViewport();
-    await blocked.getByRole('button', { name: 'Open case' }).click();
+    await blocked.getByRole('button', { name: 'Add evidence' }).click();
     await expect(
       blocked.getByText('Case storage is unavailable.'),
     ).toBeVisible();

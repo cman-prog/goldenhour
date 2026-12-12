@@ -8,6 +8,7 @@ import type { MessageKey } from './messages';
 
 export interface ReviewField {
   id: string;
+  group: number | 'contacts';
   label: MessageKey;
   options: Candidate[];
   value: string | null;
@@ -15,7 +16,7 @@ export interface ReviewField {
 }
 
 export function reviewFields(extraction: Extraction): ReviewField[] {
-  const details = (tx: Transaction, prefix: string) => {
+  const details = (tx: Transaction, prefix: string, group: number) => {
     const fields: [MessageKey, Field][] = [
       ['review.reference', tx.utr],
       ['review.amount', tx.amount],
@@ -26,6 +27,7 @@ export function reviewFields(extraction: Extraction): ReviewField[] {
     ];
     return fields.map(([label, field]) => ({
       id: prefix + label,
+      group,
       label,
       options: field.candidates,
       value: field.value,
@@ -35,6 +37,7 @@ export function reviewFields(extraction: Extraction): ReviewField[] {
   const contacts = (items: Candidate[], label: MessageKey) =>
     items.map((item, index) => ({
       id: label + index,
+      group: 'contacts' as const,
       label,
       options: [item],
       value: item.value,
@@ -42,9 +45,22 @@ export function reviewFields(extraction: Extraction): ReviewField[] {
     }));
   return [
     ...(extraction.transactions.length
-      ? extraction.transactions.flatMap((tx, index) => details(tx, index + ':'))
-      : details(extraction, '')),
+      ? extraction.transactions.flatMap((tx, index) =>
+          details(tx, index + ':', index + 1),
+        )
+      : details(extraction, '', 1)),
     ...contacts(extraction.phones, 'review.phone'),
     ...contacts(extraction.urls, 'review.link'),
   ];
+}
+
+export function reviewStatus(
+  field: ReviewField,
+  decision?: { value: string | null },
+): MessageKey {
+  if (decision)
+    return decision.value === null ? 'common.unknown' : 'review.confirmed';
+  return field.options.length || field.value !== null
+    ? 'review.unconfirmed'
+    : 'common.unknown';
 }

@@ -127,7 +127,8 @@ textarea {
 details {
   margin: 0.6rem 0;
 }
-details img {
+details img,
+.source-image img {
   display: block;
   margin: 0.5rem 0;
   max-width: 100%;
@@ -154,4 +155,65 @@ pre {
 mark {
   color: #13231e;
   background: #ffe194;
+}
+
+.launch-tools {
+  border-block: 1px solid #a1b4a9;
+  margin-block: 1rem 0.5rem;
+  padding-block: 0.35rem;
+}
+.launch-utility,
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+}
+.action.quiet {
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.evidence-card {
+  background: #fff;
+  border: 1px solid #a1b4a9;
+  border-radius: 0.5rem;
+  margin-block: 1rem;
+  padding: 0.75rem;
+}
+.evidence-card h2,
+.review-group > h3 {
+  margin-block: 0 0.5rem;
+}
+.review-group + .review-group {
+  margin-block-start: 1.25rem;
+}
+.review-row {
+  border-block-start: 1px solid #a1b4a9;
+  padding-block: 0.6rem;
+  scroll-margin-top: 7rem;
+}
+.review-row h4 {
+  margin-block: 0 0.35rem;
+}
+.review-status {
+  background: #e4ece8;
+  color: #13231e;
+  border-radius: 0.3rem;
+  margin-block: 0 0.5rem;
+  padding: 0.25rem 0.5rem;
+  width: fit-content;
+}
+.review-status.confirmed {
+  background: #d3ebdb;
+}
+.review-return {
+  top: 0;
+  z-index: 1;
+  position: sticky;
+  background: #f7faf8;
+  padding-block: 0.3rem;
+}
+html {
+  scroll-padding-top: 6rem;
 }

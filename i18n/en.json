@@ -122,5 +122,15 @@
   "tracker.checkStatus": "Check portal status",
   "intake.prepare": "Prepare offline screenshot reading",
   "intake.preparing": "Preparing screenshot reading…",
-  "intake.prepared": "Screenshot reading is ready offline."
+  "intake.prepared": "Screenshot reading is ready offline.",
+  "call.backToReady": "Back to Call-Ready",
+  "case.savedEvidence": "Saved evidence",
+  "review.listTitle": "Review evidence",
+  "review.confirmed": "Confirmed",
+  "review.progress": "{confirmed} of {total} confirmed",
+  "review.confirmField": "Confirm {field}",
+  "review.editField": "Edit {field}",
+  "review.unknownField": "Leave {field} unknown",
+  "review.transactionGroup": "Transaction {number}",
+  "review.contactsGroup": "Contacts from evidence"
 }

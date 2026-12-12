@@ -1,8 +1,16 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import {
   addOriginal,
   CaseConflict,
   emptyCase,
+  latestDecision,
   loadCase,
   saveDecision,
   saveReading,
@@ -15,7 +23,7 @@ import {
   prepareScreenshotExtractor,
 } from './extract/screenshots';
 import { message, type Locale, type MessageKey, type Values } from './messages';
-import { reviewFields } from './review-fields';
+import { reviewFields, reviewStatus, type ReviewField } from './review-fields';
 import { resolveRule } from './rules';
 import './app.css';
 
@@ -49,10 +57,12 @@ export function CallAction({
   locale,
   rule,
   primary = true,
+  onDial,
 }: {
   locale: Locale;
   rule: ReturnType<typeof resolveRule>;
   primary?: boolean;
+  onDial?: () => void;
 }) {
   if (rule.kind !== 'verified' || rule.value?.kind !== 'phone') return null;
   const number = rule.value.number;
@@ -63,6 +73,7 @@ export function CallAction({
         className={primary ? 'action primary' : 'action'}
         lang={label.lang}
         href={'tel:' + number}
+        onClick={onDial}
       >
         {label.text}
       </a>
@@ -73,25 +84,17 @@ export function CallAction({
   );
 }
 
-function OriginalSource({
+const SourceContext = createContext({ source: '', failed: false });
+
+function OriginalEvidence({
   original,
-  span,
-  describe,
-  unavailable,
-  alt,
+  children,
 }: {
   original: Original;
-  span?: SourceSpan;
-  describe: ReactNode;
-  unavailable: ReactNode;
-  alt: string;
+  children: ReactNode;
 }) {
   const [source, setSource] = useState('');
   const [failed, setFailed] = useState(false);
-  const [dimensions, setDimensions] = useState<{
-    width: number;
-    height: number;
-  }>();
   useEffect(() => {
     let current = true;
     if (original.kind === 'text') {
@@ -113,47 +116,84 @@ function OriginalSource({
     return () => URL.revokeObjectURL(url);
   }, [original]);
   return (
-    <details open>
-      <summary>{describe}</summary>
-      {failed ? (
-        <p>{unavailable}</p>
-      ) : original.kind === 'image' ? (
-        source && (
-          <div className="source-image">
-            <img
-              src={source}
-              alt={alt}
-              onError={() => setFailed(true)}
-              onLoad={(event) => {
-                const { naturalWidth: width, naturalHeight: height } =
-                  event.currentTarget;
-                if (width && height) setDimensions({ width, height });
+    <SourceContext.Provider value={{ source, failed }}>
+      {children}
+    </SourceContext.Provider>
+  );
+}
+
+function OriginalSource({
+  original,
+  span,
+  describe,
+  unavailable,
+  alt,
+}: {
+  original: Original;
+  span?: SourceSpan;
+  describe: ReactNode;
+  unavailable: ReactNode;
+  alt: string;
+}) {
+  const { source, failed } = useContext(SourceContext);
+  const [imageFailed, setImageFailed] = useState(false);
+  const [dimensions, setDimensions] = useState<{
+    width: number;
+    height: number;
+  }>();
+  const [expanded, setExpanded] = useState(false);
+  const from = span?.kind === 'text' ? Math.max(0, span.start - 40) : 0;
+  const to = span?.kind === 'text' ? Math.min(source.length, span.end + 40) : 0;
+  if (failed || imageFailed) return <p>{unavailable}</p>;
+  return (
+    <>
+      {original.kind === 'image' && source && span?.kind === 'image' && (
+        <div className="source-image">
+          <img
+            src={source}
+            alt={alt}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            onLoad={(event) => {
+              const { naturalWidth: width, naturalHeight: height } =
+                event.currentTarget;
+              if (width && height) setDimensions({ width, height });
+            }}
+          />
+          {dimensions && (
+            <span
+              aria-hidden="true"
+              className="source-span"
+              style={{
+                left: (span.x / dimensions.width) * 100 + '%',
+                top: (span.y / dimensions.height) * 100 + '%',
+                width: (span.width / dimensions.width) * 100 + '%',
+                height: (span.height / dimensions.height) * 100 + '%',
               }}
             />
-            {dimensions && span?.kind === 'image' && (
-              <span
-                aria-hidden="true"
-                className="source-span"
-                style={{
-                  insetInlineStart: (span.x / dimensions.width) * 100 + '%',
-                  top: (span.y / dimensions.height) * 100 + '%',
-                  width: (span.width / dimensions.width) * 100 + '%',
-                  height: (span.height / dimensions.height) * 100 + '%',
-                }}
-              />
-            )}
-          </div>
-        )
-      ) : span?.kind === 'text' ? (
-        <pre dir="auto">
-          {source.slice(0, span.start)}
-          <mark>{source.slice(span.start, span.end)}</mark>
-          {source.slice(span.end)}
-        </pre>
-      ) : (
-        <pre dir="auto">{source}</pre>
+          )}
+        </div>
       )}
-    </details>
+      {original.kind === 'text' && source && span?.kind === 'text' && (
+        <pre dir="auto">
+          {from > 0 && '…'}
+          {source.slice(from, span.start)}
+          <mark>{source.slice(span.start, span.end)}</mark>
+          {source.slice(span.end, to)}
+          {to < source.length && '…'}
+        </pre>
+      )}
+      <details onToggle={(event) => setExpanded(event.currentTarget.open)}>
+        <summary>{describe}</summary>
+        {expanded &&
+          source &&
+          (original.kind === 'image' ? (
+            <img src={source} alt={alt} onError={() => setImageFailed(true)} />
+          ) : (
+            <pre dir="auto">{source}</pre>
+          ))}
+      </details>
+    </>
   );
 }
 
@@ -183,7 +223,8 @@ export function App({
   const [activeOriginal, setActiveOriginal] = useState('');
   const [reading, setReading] = useState(false);
   const [writing, setWriting] = useState(false);
-  const [correction, setCorrection] = useState<string>();
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [dialActivated, setDialActivated] = useState(false);
   const [online, setOnline] = useState(
     () => typeof navigator === 'undefined' || navigator.onLine,
   );
@@ -241,16 +282,8 @@ export function App({
   const alternate = rules('GH-06', context).kind === 'verified';
   const other = rules('GH-08', context).kind === 'verified';
   const prep = rules('GH-17', context);
-  const recent = stored.originals.find((item) => item.id === activeOriginal);
-  const results = stored.readings.find(
-    (item) => item.originalId === activeOriginal,
-  );
-  const fields = results ? reviewFields(results.extraction) : [];
   const decided = (id: string, field: string) =>
-    stored.decisions.find(
-      (item) => item.originalId === id && item.field === field,
-    );
-  const next = fields.find((field) => !decided(activeOriginal, field.id));
+    latestDecision(stored.decisions, id, field);
   const msg = (key: MessageKey, values?: Values) =>
     message(locale, key, values);
   const text = (key: MessageKey, values?: Values) => {
@@ -268,7 +301,7 @@ export function App({
   const go = (destination: Screen) => {
     job.current?.abort();
     setNotice(undefined);
-    setCorrection(undefined);
+    setDrafts({});
     setScreen(destination);
   };
   const button = (
@@ -277,11 +310,18 @@ export function App({
     primary = false,
     values?: Values,
     disabled = false,
+    emphasis: 'standard' | 'quiet' = 'standard',
   ) => (
     <div className="control">
       <button
         type="button"
-        className={primary ? 'action primary' : 'action'}
+        className={
+          primary
+            ? 'action primary'
+            : emphasis === 'quiet'
+              ? 'action quiet'
+              : 'action'
+        }
         lang={msg(key).lang}
         onClick={action}
         disabled={disabled}
@@ -292,7 +332,12 @@ export function App({
     </div>
   );
   const dialAction = (primary = true) => (
-    <CallAction locale={locale} rule={call} primary={primary} />
+    <CallAction
+      locale={locale}
+      rule={call}
+      primary={primary}
+      onDial={() => setDialActivated(true)}
+    />
   );
   const provenance = (rule: ReturnType<typeof resolveRule>) =>
     rule.kind === 'verified' && (
@@ -371,7 +416,7 @@ export function App({
       failure = 'common.notSaved';
       setStored(await saveReading(record, input.id, extraction));
       if (!controller.signal.aborted) {
-        setCorrection(undefined);
+        setDrafts({});
         setScreen('review');
       }
     } catch (error) {
@@ -390,22 +435,244 @@ export function App({
     }
   }
 
-  async function decide(value: string | null) {
-    if (!next || !stored.record || busy.current) return;
+  const rowId = (originalId: string, field: string) =>
+    'review-' + originalId + '-' + field;
+
+  function closeDraft(id: string) {
+    setDrafts((previous) => {
+      const next = { ...previous };
+      delete next[id];
+      return next;
+    });
+  }
+
+  async function decide(
+    originalId: string,
+    field: string,
+    value: string | null,
+  ) {
+    if (!stored.record || busy.current) return;
     busy.current = true;
     setWriting(true);
     setNotice(undefined);
+    const id = rowId(originalId, field);
     try {
-      setStored(
-        await saveDecision(stored.record, activeOriginal, next.id, value),
-      );
-      setCorrection(undefined);
+      setStored(await saveDecision(stored.record, originalId, field, value));
+      closeDraft(id);
     } catch (error) {
       await handleConflict(error, 'common.notSaved');
     } finally {
       busy.current = false;
       setWriting(false);
+      document.getElementById(id)?.focus();
     }
+  }
+
+  function reviewRow(original: Original, field: ReviewField) {
+    const id = rowId(original.id, field.id);
+    const decision = decided(original.id, field.id);
+    const status = reviewStatus(field, decision);
+    const value = decision ? decision.value : field.value;
+    const draft = drafts[id];
+    const selectedSpan =
+      field.options.find((item) => item.value === (draft ?? value))
+        ?.sourceSpan ?? field.options[0]?.sourceSpan;
+    const values = { field: msg(field.label).text };
+    const confirmValue = (draft ?? value)?.trim();
+    return (
+      <article className="review-row" aria-labelledby={id} key={id}>
+        <h4 id={id} tabIndex={-1}>
+          {copy(field.label)}
+        </h4>
+        <p
+          className={
+            'review-status' +
+            (status === 'review.confirmed' ? ' confirmed' : '')
+          }
+          role="status"
+        >
+          {copy(status)}
+        </p>
+        {value && (
+          <p className="value" dir="auto">
+            {value}
+          </p>
+        )}
+        {field.low && status === 'review.unconfirmed' && (
+          <p>{copy('review.lowConfidence')}</p>
+        )}
+        {status === 'review.unconfirmed' &&
+          value === null &&
+          [...new Set(field.options.map((item) => item.value))].map(
+            (option) => (
+              <button
+                type="button"
+                className="action"
+                key={option}
+                dir="auto"
+                disabled={writing}
+                onClick={() =>
+                  setDrafts((previous) => ({ ...previous, [id]: option }))
+                }
+              >
+                {option}
+              </button>
+            ),
+          )}
+        {draft !== undefined && (
+          <>
+            <label>
+              {text('review.editField', values)}
+              <input
+                autoFocus
+                type="text"
+                autoComplete="off"
+                lang={msg('review.editField').lang}
+                value={draft}
+                onChange={(event) => {
+                  const entered = event.target.value;
+                  setDrafts((previous) => ({ ...previous, [id]: entered }));
+                }}
+              />
+            </label>
+            {fallback('review.editField')}
+          </>
+        )}
+        <OriginalSource
+          original={original}
+          span={selectedSpan}
+          unavailable={copy('review.sourceUnavailable')}
+          describe={copy('review.source')}
+          alt={msg('review.source').text}
+        />
+        <div className="row-actions">
+          {confirmValue &&
+            (draft !== undefined || status === 'review.unconfirmed') &&
+            button(
+              'review.confirmField',
+              () => void decide(original.id, field.id, confirmValue),
+              false,
+              values,
+              writing,
+            )}
+          {draft === undefined
+            ? button(
+                'review.editField',
+                () =>
+                  setDrafts((previous) => ({ ...previous, [id]: value ?? '' })),
+                false,
+                values,
+                writing,
+                'quiet',
+              )
+            : button(
+                'common.cancel',
+                () => {
+                  closeDraft(id);
+                  document.getElementById(id)?.focus();
+                },
+                false,
+                undefined,
+                writing,
+                'quiet',
+              )}
+          {(status !== 'common.unknown' || draft !== undefined) &&
+            button(
+              'review.unknownField',
+              () => void decide(original.id, field.id, null),
+              false,
+              values,
+              writing,
+              'quiet',
+            )}
+        </div>
+      </article>
+    );
+  }
+
+  function evidenceReview() {
+    const originals = [...stored.originals].sort(
+      (a, b) =>
+        Number(b.id === activeOriginal) - Number(a.id === activeOriginal),
+    );
+    const sources = originals.flatMap((original) => {
+      const result = stored.readings.find(
+        (row) => row.originalId === original.id,
+      );
+      return result
+        ? [{ original, fields: reviewFields(result.extraction) }]
+        : [];
+    });
+    let confirmed = 0;
+    let total = 0;
+    for (const { original, fields } of sources) {
+      for (const field of fields) {
+        const decision = decided(original.id, field.id);
+        if (decision?.value != null) confirmed++;
+        if (
+          decision?.value != null ||
+          field.options.length ||
+          field.value !== null
+        )
+          total++;
+      }
+    }
+    return (
+      <>
+        <div className="review-return">
+          {button('call.backToReady', () => go('call'), true)}
+        </div>
+        {total > 0 && (
+          <p className="review-progress" role="status">
+            {copy('review.progress', {
+              confirmed: String(confirmed),
+              total: String(total),
+            })}
+          </p>
+        )}
+        {sources.length ? (
+          sources.map(({ original, fields }) => (
+            <OriginalEvidence original={original} key={original.id}>
+              <section className="evidence-card">
+                <h2>
+                  {copy(
+                    original.kind === 'image'
+                      ? 'intake.screenshot'
+                      : 'intake.pastedText',
+                  )}
+                </h2>
+                {[...new Set(fields.map((field) => field.group))].map(
+                  (group) => (
+                    <section className="review-group" key={group}>
+                      <h3>
+                        {group === 'contacts'
+                          ? copy('review.contactsGroup')
+                          : copy('review.transactionGroup', {
+                              number: String(group),
+                            })}
+                      </h3>
+                      {fields
+                        .filter((field) => field.group === group)
+                        .map((field) => reviewRow(original, field))}
+                    </section>
+                  ),
+                )}
+              </section>
+            </OriginalEvidence>
+          ))
+        ) : (
+          <p>{copy('review.finished')}</p>
+        )}
+        {button(
+          'common.backToCase',
+          () => go('case'),
+          false,
+          undefined,
+          false,
+          'quiet',
+        )}
+      </>
+    );
   }
 
   const report = (outOfScope = false, fromLaunch = false) => (
@@ -462,7 +729,7 @@ export function App({
     other: 'report.otherTitle',
     case: 'case.title',
     intake: 'intake.title',
-    review: 'review.title',
+    review: 'review.listTitle',
   };
   const titleValues =
     screen === 'edit' ? { field: msg(contact).text } : undefined;
@@ -487,27 +754,59 @@ export function App({
           {dial ? (
             <>
               {dialAction()}
-              {button('language.open', () => {
-                setLanguageDraft(locale);
-                go('language');
-              })}
               <p>{copy('call.noDetailsNeeded')}</p>
               {provenance(call)}
-              {prep.kind === 'verified' &&
-                prep.value?.kind === 'details' &&
-                button('call.prepare', () => go('prep'))}
-              {button('call.options', () => go('report'))}
-              {button('call.didNotConnect', () => go('report'))}
-              {button('case.open', () => go('case'))}
+              <section className="launch-tools">
+                {button('case.addEvidence', () => {
+                  setMode('image');
+                  go(storage === 'ready' ? 'intake' : 'case');
+                })}
+                {prep.kind === 'verified' &&
+                  prep.value?.kind === 'details' &&
+                  button('call.prepare', () => go('prep'))}
+              </section>
+              <div className="launch-utility">
+                {button(
+                  'call.options',
+                  () => go('report'),
+                  false,
+                  undefined,
+                  false,
+                  'quiet',
+                )}
+                {dialActivated &&
+                  button(
+                    'call.didNotConnect',
+                    () => go('report'),
+                    false,
+                    undefined,
+                    false,
+                    'quiet',
+                  )}
+                {stored.originals.length > 0 &&
+                  button(
+                    'case.savedEvidence',
+                    () => go('case'),
+                    false,
+                    undefined,
+                    false,
+                    'quiet',
+                  )}
+              </div>
             </>
           ) : (
-            <>
-              {report(false, true)}
-              {button('language.open', () => {
-                setLanguageDraft(locale);
-                go('language');
-              })}
-            </>
+            report(false, true)
+          )}
+          {button(
+            'language.open',
+            () => {
+              setLanguageDraft(locale);
+              go('language');
+            },
+            false,
+            undefined,
+            false,
+            'quiet',
           )}
         </>
       )}
@@ -839,97 +1138,7 @@ export function App({
         </>
       )}
 
-      {screen === 'review' && (
-        <>
-          {next ? (
-            <>
-              <h2 aria-live="polite">{copy(next.label)}</h2>
-              {next.options.length || next.value ? (
-                <p>{copy('review.unconfirmed')}</p>
-              ) : (
-                <p>{copy('review.noCandidate')}</p>
-              )}
-              {next.low && <p>{copy('review.lowConfidence')}</p>}
-              {next.value && (
-                <p className="value" dir="auto">
-                  {next.value}
-                </p>
-              )}
-              {!next.value &&
-                [...new Set(next.options.map((option) => option.value))].map(
-                  (option) => (
-                    <button
-                      type="button"
-                      className="action"
-                      key={option}
-                      dir="auto"
-                      onClick={() => setCorrection(option)}
-                    >
-                      {option}
-                    </button>
-                  ),
-                )}
-              <label>
-                {text('review.editValue')}
-                <input
-                  lang={msg('review.editValue').lang}
-                  type="text"
-                  autoComplete="off"
-                  value={correction ?? next.value ?? ''}
-                  onChange={(event) => setCorrection(event.target.value)}
-                />
-              </label>
-              {fallback('review.editValue')}
-              {recent ? (
-                <OriginalSource
-                  key={recent.id}
-                  original={recent}
-                  span={
-                    next.options.find(
-                      (item) => item.value === (correction ?? next.value),
-                    )?.sourceSpan ?? next.options[0]?.sourceSpan
-                  }
-                  unavailable={copy('review.sourceUnavailable')}
-                  describe={copy('review.source')}
-                  alt={msg('review.source').text}
-                />
-              ) : (
-                <p>{copy('review.sourceUnavailable')}</p>
-              )}
-              {(correction ?? next.value)?.trim()
-                ? button(
-                    'review.confirm',
-                    () => void decide((correction ?? next.value)!.trim()),
-                    true,
-                    undefined,
-                    writing,
-                  )
-                : button(
-                    'review.more',
-                    () => void decide(null),
-                    true,
-                    undefined,
-                    writing,
-                  )}
-              {(correction ?? next.value)?.trim() &&
-                button(
-                  'review.keepUnknown',
-                  () => void decide(null),
-                  false,
-                  undefined,
-                  writing,
-                )}
-            </>
-          ) : (
-            <>
-              <p>{copy('review.finished')}</p>
-              {button('call.prepare', () => go('prep'), true)}
-            </>
-          )}
-          {button('common.backToCase', () => go('case'))}
-          {backToCall()}
-        </>
-      )}
+      {screen === 'review' && evidenceReview()}
     </main>
   );
 }

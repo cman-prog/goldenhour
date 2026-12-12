@@ -23,7 +23,12 @@ import {
   prepareScreenshotExtractor,
 } from './extract/screenshots';
 import { message, type Locale, type MessageKey, type Values } from './messages';
-import { reviewFields, reviewStatus, type ReviewField } from './review-fields';
+import {
+  reviewFields,
+  reviewStatus,
+  reviewSummary,
+  type ReviewField,
+} from './review-fields';
 import { resolveRule } from './rules';
 import './app.css';
 
@@ -53,16 +58,65 @@ const indianDate = () => {
     .join('-');
 };
 
+const iconPaths = {
+  phone:
+    'M7 3H4a1,1 0 0 0-1,1c0,9.4 7.6,17 17,17a1,1 0 0 0 1,-1v-3l-5,-2-2,2a13,13 0 0 1-7,-7l2,-2-2,-5Z',
+  evidence:
+    'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 14h8m-4-4v8',
+  prepare:
+    'M9 6H6a2 2 0 0 0-2 2v12h16V8a2 2 0 0 0-2-2h-3M9 4h6v4H9ZM8 13l2 2 5-5M8 17h8',
+  confirmed: 'M5 12l4 4L19 6',
+  pending: 'M12 6v6l4 2M12 2a10,10 0 1 0 0,20 10,10 0 0 0 0,-20Z',
+  unknown: 'M5 12h14',
+  saved: 'M4 7h16v13H4ZM3 4h18v3H3Zm6 7h6',
+};
+type IconName = keyof typeof iconPaths;
+
+function Icon({ name }: { name: IconName }) {
+  return (
+    <svg
+      className="ui-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={iconPaths[name]} />
+    </svg>
+  );
+}
+
+function StatusChip({
+  tone,
+  children,
+}: {
+  tone: 'confirmed' | 'pending' | 'unknown' | 'saved';
+  children: ReactNode;
+}) {
+  return (
+    <span className={'status-chip status-' + tone}>
+      <Icon name={tone} />
+      {children}
+    </span>
+  );
+}
+
 export function CallAction({
   locale,
   rule,
   primary = true,
   onDial,
+  hero = false,
 }: {
   locale: Locale;
   rule: ReturnType<typeof resolveRule>;
   primary?: boolean;
   onDial?: () => void;
+  hero?: boolean;
 }) {
   if (rule.kind !== 'verified' || rule.value?.kind !== 'phone') return null;
   const number = rule.value.number;
@@ -70,11 +124,18 @@ export function CallAction({
   return (
     <>
       <a
-        className={primary ? 'action primary' : 'action'}
+        className={
+          hero
+            ? 'action primary call-hero-action'
+            : primary
+              ? 'action primary'
+              : 'action'
+        }
         lang={label.lang}
         href={'tel:' + number}
         onClick={onDial}
       >
+        {hero && <Icon name="phone" />}
         {label.text}
       </a>
       {label.fallback && (
@@ -311,6 +372,8 @@ export function App({
     values?: Values,
     disabled = false,
     emphasis: 'standard' | 'quiet' = 'standard',
+    icon?: IconName,
+    descriptionId?: string,
   ) => (
     <div className="control">
       <button
@@ -320,28 +383,33 @@ export function App({
             ? 'action primary'
             : emphasis === 'quiet'
               ? 'action quiet'
-              : 'action'
+              : icon
+                ? 'action launch-card'
+                : 'action'
         }
         lang={msg(key).lang}
         onClick={action}
         disabled={disabled}
+        aria-describedby={descriptionId}
       >
+        {icon && <Icon name={icon} />}
         {text(key, values)}
       </button>
       {fallback(key)}
     </div>
   );
-  const dialAction = (primary = true) => (
+  const dialAction = (primary = true, hero = false) => (
     <CallAction
       locale={locale}
       rule={call}
       primary={primary}
+      hero={hero}
       onDial={() => setDialActivated(true)}
     />
   );
   const provenance = (rule: ReturnType<typeof resolveRule>) =>
     rule.kind === 'verified' && (
-      <p>
+      <p className="provenance">
         {copy('common.verifiedOn', { verifiedDate: rule.verifiedOn })}
         {rule.reviewPending && <> · {copy('common.reviewPending')}</>}
       </p>
@@ -484,20 +552,25 @@ export function App({
         <h4 id={id} tabIndex={-1}>
           {copy(field.label)}
         </h4>
-        <p
-          className={
-            'review-status' +
-            (status === 'review.confirmed' ? ' confirmed' : '')
-          }
-          role="status"
-        >
-          {copy(status)}
-        </p>
         {value && (
           <p className="value" dir="auto">
             {value}
           </p>
         )}
+        <div className="review-status" role="status">
+          <StatusChip
+            tone={
+              status === 'review.confirmed'
+                ? 'confirmed'
+                : status === 'review.unconfirmed'
+                  ? 'pending'
+                  : 'unknown'
+            }
+          >
+            {text(status)}
+          </StatusChip>
+          {fallback(status)}
+        </div>
         {field.low && status === 'review.unconfirmed' && (
           <p>{copy('review.lowConfidence')}</p>
         )}
@@ -603,20 +676,18 @@ export function App({
         ? [{ original, fields: reviewFields(result.extraction) }]
         : [];
     });
-    let confirmed = 0;
-    let total = 0;
-    for (const { original, fields } of sources) {
-      for (const field of fields) {
-        const decision = decided(original.id, field.id);
-        if (decision?.value != null) confirmed++;
-        if (
-          decision?.value != null ||
-          field.options.length ||
-          field.value !== null
-        )
-          total++;
-      }
-    }
+    const { confirmed, total } = sources.reduce(
+      (aggregate, { original, fields }) => {
+        const counts = reviewSummary(fields, (field) =>
+          decided(original.id, field),
+        );
+        return {
+          confirmed: aggregate.confirmed + counts.confirmed,
+          total: aggregate.total + counts.total,
+        };
+      },
+      { confirmed: 0, total: 0 },
+    );
     return (
       <>
         <div className="review-return">
@@ -734,10 +805,124 @@ export function App({
   const titleValues =
     screen === 'edit' ? { field: msg(contact).text } : undefined;
 
+  const addEvidence = (fromLaunch: boolean) =>
+    button(
+      'case.addEvidence',
+      () => {
+        setMode('image');
+        go(fromLaunch && storage !== 'ready' ? 'case' : 'intake');
+      },
+      !fromLaunch,
+      undefined,
+      !fromLaunch && storage !== 'ready',
+      'standard',
+      fromLaunch ? 'evidence' : undefined,
+    );
+
+  function caseItem(original: Original) {
+    const result = stored.readings.find(
+      (row) => row.originalId === original.id,
+    );
+    const summary =
+      result &&
+      reviewSummary(reviewFields(result.extraction), (field) =>
+        decided(original.id, field),
+      );
+    const label =
+      original.kind === 'image' ? 'intake.screenshot' : 'intake.pastedText';
+    const status = !summary
+      ? 'case.notRead'
+      : !summary.total
+        ? 'case.noDetails'
+        : summary.pending
+          ? 'case.needsReview'
+          : 'case.reviewed';
+    const tone = !summary
+      ? 'saved'
+      : !summary.total
+        ? 'unknown'
+        : summary.pending
+          ? 'pending'
+          : 'confirmed';
+    const captionId = 'caption-' + original.id;
+    const date = new Date(original.importedAt);
+    return (
+      <section
+        className="case-item"
+        key={original.id}
+        aria-labelledby={captionId}
+      >
+        <div id={captionId}>
+          <h2>{copy(label)}</h2>
+          {Number.isFinite(date.getTime()) && (
+            <time dateTime={original.importedAt}>
+              {new Intl.DateTimeFormat(locale, {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+              }).format(date)}
+            </time>
+          )}
+        </div>
+        <div className="case-status">
+          <StatusChip tone={tone}>{text(status)}</StatusChip>
+          {fallback(status)}
+        </div>
+        {summary && summary.total > 0 && (
+          <p className="case-progress">
+            {copy('review.progress', {
+              confirmed: String(summary.confirmed),
+              total: String(summary.total),
+            })}
+          </p>
+        )}
+        {result
+          ? button(
+              'case.reviewDetails',
+              () => {
+                setActiveOriginal(original.id);
+                go('review');
+              },
+              false,
+              undefined,
+              false,
+              'quiet',
+              undefined,
+              captionId,
+            )
+          : button(
+              'common.tryAgain',
+              () => {
+                setMode(original.kind);
+                setScreen('intake');
+                void ingest(original, true);
+              },
+              false,
+              undefined,
+              writing || reading,
+              'quiet',
+              undefined,
+              captionId,
+            )}
+      </section>
+    );
+  }
+
   return (
     <main>
-      <header>
+      <header className="screen-header">
         <p className="brand">GoldenHour</p>
+        {screen === 'call' &&
+          button(
+            'language.open',
+            () => {
+              setLanguageDraft(locale);
+              go('language');
+            },
+            false,
+            undefined,
+            false,
+            'quiet',
+          )}
       </header>
       <h1 ref={heading} tabIndex={-1} lang={msg(titles[screen]).lang}>
         {text(titles[screen], titleValues)}
@@ -753,18 +938,25 @@ export function App({
         <>
           {dial ? (
             <>
-              {dialAction()}
-              <p>{copy('call.noDetailsNeeded')}</p>
-              {provenance(call)}
-              <section className="launch-tools">
-                {button('case.addEvidence', () => {
-                  setMode('image');
-                  go(storage === 'ready' ? 'intake' : 'case');
-                })}
+              <div className="call-hero">
+                {dialAction(true, true)}
+                <p>{copy('call.noDetailsNeeded')}</p>
+                {provenance(call)}
+              </div>
+              <div className="launch-tools">
+                {addEvidence(true)}
                 {prep.kind === 'verified' &&
                   prep.value?.kind === 'details' &&
-                  button('call.prepare', () => go('prep'))}
-              </section>
+                  button(
+                    'call.prepare',
+                    () => go('prep'),
+                    false,
+                    undefined,
+                    false,
+                    'standard',
+                    'prepare',
+                  )}
+              </div>
               <div className="launch-utility">
                 {button(
                   'call.options',
@@ -796,17 +988,6 @@ export function App({
             </>
           ) : (
             report(false, true)
-          )}
-          {button(
-            'language.open',
-            () => {
-              setLanguageDraft(locale);
-              go('language');
-            },
-            false,
-            undefined,
-            false,
-            'quiet',
           )}
         </>
       )}
@@ -968,44 +1149,20 @@ export function App({
             </>
           ) : (
             <>
-              {stored.originals.length === 0 && <p>{copy('case.empty')}</p>}
-              {button(
-                'case.addEvidence',
-                () => {
-                  setMode('image');
-                  go('intake');
-                },
-                true,
-                undefined,
-                storage !== 'ready',
+              {storage === 'ready' && stored.originals.length === 0 ? (
+                <div className="case-empty">
+                  <Icon name="saved" />
+                  <p>{copy('case.empty')}</p>
+                  {addEvidence(false)}
+                </div>
+              ) : (
+                <>
+                  {addEvidence(false)}
+                  <div className="case-list">
+                    {stored.originals.map(caseItem)}
+                  </div>
+                </>
               )}
-              {stored.originals.map((original) => (
-                <section className="transaction" key={original.id}>
-                  <p>
-                    {copy(
-                      original.kind === 'image'
-                        ? 'intake.screenshot'
-                        : 'intake.pastedText',
-                    )}
-                  </p>
-                  {stored.readings.some((row) => row.originalId === original.id)
-                    ? button('case.reviewDetails', () => {
-                        setActiveOriginal(original.id);
-                        go('review');
-                      })
-                    : button(
-                        'common.tryAgain',
-                        () => {
-                          setMode(original.kind);
-                          setScreen('intake');
-                          void ingest(original, true);
-                        },
-                        false,
-                        undefined,
-                        writing || reading,
-                      )}
-                </section>
-              ))}
               {backToCall()}
             </>
           )}

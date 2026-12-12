@@ -31,7 +31,8 @@ test('launches with a dial link whose accessible name and target use the same re
   );
   expect(ids).toContain('GH-01');
   expect(markup).toContain('Report financial fraud');
-  expect(markup).toContain('href="tel:' + number + '">Call ' + number + '</a>');
+  expect(markup).toContain('href="tel:' + number + '">');
+  expect(markup).toContain('</svg>Call ' + number + '</a>');
   expect(markup).toContain('You can call without filling in details here.');
   expect(markup).not.toContain('<input');
   expect(markup).toContain('Add evidence');

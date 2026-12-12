@@ -132,5 +132,9 @@
   "review.editField": "Edit {field}",
   "review.unknownField": "Leave {field} unknown",
   "review.transactionGroup": "Transaction {number}",
-  "review.contactsGroup": "Contacts from evidence"
+  "review.contactsGroup": "Contacts from evidence",
+  "case.notRead": "Not yet read",
+  "case.needsReview": "Needs review",
+  "case.noDetails": "No details found",
+  "case.reviewed": "Reviewed"
 }

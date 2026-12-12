@@ -64,3 +64,21 @@ export function reviewStatus(
     ? 'review.unconfirmed'
     : 'common.unknown';
 }
+
+export function reviewSummary(
+  fields: ReviewField[],
+  getDecision: (fieldId: string) => { value: string | null } | undefined,
+) {
+  let confirmed = 0;
+  let total = 0;
+  let pending = false;
+  for (const field of fields) {
+    const decision = getDecision(field.id);
+    const status = reviewStatus(field, decision);
+    if (status === 'review.confirmed') confirmed++;
+    if (status === 'review.unconfirmed') pending = true;
+    if (decision?.value != null || field.options.length || field.value !== null)
+      total++;
+  }
+  return { confirmed, total, pending };
+}

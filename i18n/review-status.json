@@ -1,5 +1,21 @@
 {
   "hi": {
+    "case.notRead": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.needsReview": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.noDetails": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.reviewed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "call.backToReady": {
       "needs_native_review": true,
       "safety_critical": true
@@ -468,6 +484,22 @@
     }
   },
   "kn": {
+    "case.notRead": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.needsReview": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.noDetails": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.reviewed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "call.backToReady": {
       "needs_native_review": true,
       "safety_critical": true

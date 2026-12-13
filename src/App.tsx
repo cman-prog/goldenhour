@@ -30,6 +30,7 @@ import {
   type ReviewField,
 } from './review-fields';
 import { resolveRule } from './rules';
+import { HeroArt, HomeGuidance, HomeIcon } from './home';
 import './app.css';
 
 type Screen =
@@ -746,7 +747,7 @@ export function App({
     );
   }
 
-  const report = (outOfScope = false, fromLaunch = false) => (
+  const report = (outOfScope = false) => (
     <>
       {!dial && !outOfScope && <p>{copy('call.ruleUnavailable')}</p>}
       {onlineRoute && (outOfScope ? other : alternate) ? (
@@ -786,8 +787,7 @@ export function App({
       {!outOfScope &&
         other &&
         button('report.otherCybercrime', () => go('other'))}
-      {!fromLaunch &&
-        button('common.back', () => go(outOfScope ? 'report' : 'call'))}
+      {button('common.back', () => go(outOfScope ? 'report' : 'call'))}
     </>
   );
 
@@ -805,18 +805,16 @@ export function App({
   const titleValues =
     screen === 'edit' ? { field: msg(contact).text } : undefined;
 
-  const addEvidence = (fromLaunch: boolean) =>
+  const addEvidence = () =>
     button(
       'case.addEvidence',
       () => {
         setMode('image');
-        go(fromLaunch && storage !== 'ready' ? 'case' : 'intake');
+        go('intake');
       },
-      !fromLaunch,
+      true,
       undefined,
-      !fromLaunch && storage !== 'ready',
-      'standard',
-      fromLaunch ? 'evidence' : undefined,
+      storage !== 'ready',
     );
 
   function caseItem(original: Original) {
@@ -907,10 +905,39 @@ export function App({
     );
   }
 
+  const summary =
+    screen === 'call'
+      ? stored.readings.reduce(
+          (aggregate, reading) => {
+            const counts = reviewSummary(
+              reviewFields(reading.extraction),
+              (fieldId) => decided(reading.originalId, fieldId),
+            );
+            return {
+              confirmed: aggregate.confirmed + counts.confirmed,
+              total: aggregate.total + counts.total,
+              pending: aggregate.pending || counts.pending,
+            };
+          },
+          { confirmed: 0, total: 0, pending: false },
+        )
+      : { confirmed: 0, total: 0, pending: false };
+  const openIntake = (kind: Original['kind']) => {
+    setMode(kind);
+    go(storage === 'ready' ? 'intake' : 'case');
+  };
+
   return (
-    <main>
+    <main className={screen === 'call' ? 'home-page' : undefined}>
       <header className="screen-header">
-        <p className="brand">GoldenHour</p>
+        <p className="brand">
+          {screen === 'call' && (
+            <span className="home-brand-mark">
+              <HomeIcon name="brand" />
+            </span>
+          )}
+          GoldenHour
+        </p>
         {screen === 'call' &&
           button(
             'language.open',
@@ -924,10 +951,14 @@ export function App({
             'quiet',
           )}
       </header>
-      <h1 ref={heading} tabIndex={-1} lang={msg(titles[screen]).lang}>
-        {text(titles[screen], titleValues)}
-      </h1>
-      {fallback(titles[screen])}
+      {!(screen === 'call' && dial) && (
+        <>
+          <h1 ref={heading} tabIndex={-1} lang={msg(titles[screen]).lang}>
+            {text(titles[screen], titleValues)}
+          </h1>
+          {fallback(titles[screen])}
+        </>
+      )}
       {notice && (
         <p className="notice" role="status">
           {copy(notice.key, notice.values)}
@@ -937,44 +968,132 @@ export function App({
       {screen === 'call' && (
         <>
           {dial ? (
-            <>
-              <div className="call-hero">
-                {dialAction(true, true)}
-                <p>{copy('call.noDetailsNeeded')}</p>
+            <section className="home-hero">
+              <HeroArt />
+              <div className="home-hero-copy">
+                <p className="home-eyebrow">{copy('home.start')}</p>
+                <h1 ref={heading} tabIndex={-1} lang={msg('call.title').lang}>
+                  {text('call.title')}
+                </h1>
+                {fallback('call.title')}
+                <p className="home-reassure">
+                  {copy('home.reassure')} {copy('call.noDetailsNeeded')}
+                </p>
+                <div className="home-call-frame">{dialAction(true, true)}</div>
                 {provenance(call)}
-              </div>
-              <div className="launch-tools">
-                {addEvidence(true)}
-                {prep.kind === 'verified' &&
-                  prep.value?.kind === 'details' &&
-                  button(
-                    'call.prepare',
-                    () => go('prep'),
-                    false,
-                    undefined,
-                    false,
-                    'standard',
-                    'prepare',
-                  )}
-              </div>
-              <div className="launch-utility">
-                {button(
-                  'call.options',
-                  () => go('report'),
-                  false,
-                  undefined,
-                  false,
-                  'quiet',
+                {call.kind === 'verified' && (
+                  <div className="home-source">
+                    <a
+                      href={call.sourceUrl}
+                      lang={msg('home.officialSource').lang}
+                      rel="noreferrer"
+                    >
+                      {text('home.officialSource')}
+                    </a>
+                    {fallback('home.officialSource')}
+                  </div>
                 )}
-                {dialActivated &&
-                  button(
-                    'call.didNotConnect',
-                    () => go('report'),
-                    false,
-                    undefined,
-                    false,
-                    'quiet',
-                  )}
+              </div>
+            </section>
+          ) : (
+            <section className="home-panel">
+              <p>{copy('call.ruleUnavailable')}</p>
+              {call.kind === 'source-link' && (
+                <div className="home-source">
+                  <a
+                    href={call.href}
+                    lang={msg('home.officialSource').lang}
+                    rel="noreferrer"
+                  >
+                    {text('home.officialSource')}
+                  </a>
+                  {fallback('home.officialSource')}
+                </div>
+              )}
+              {button('common.backToCase', () => go('case'), true)}
+            </section>
+          )}
+          <p className="home-trust">
+            <HomeIcon name="lock" />
+            {copy('home.trust')}
+          </p>
+          <div className="home-layout">
+            <HomeGuidance
+              locale={locale}
+              rules={rules}
+              context={context}
+              call={call}
+            />
+            <div className="home-case-stack">
+              <section className="home-panel" aria-labelledby="home-case-title">
+                <h2 id="home-case-title">{copy('case.title')}</h2>
+                {storage === 'unavailable' ? (
+                  <p>{copy('case.storageUnavailable')}</p>
+                ) : stored.originals.length === 0 ? (
+                  <p>{copy('case.empty')}</p>
+                ) : summary.total > 0 ? (
+                  <div className="home-case-progress">
+                    <svg
+                      className="home-ring"
+                      viewBox="0 0 72 72"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle
+                        cx="36"
+                        cy="36"
+                        r="29"
+                        fill="none"
+                        stroke="var(--home-track)"
+                        strokeWidth="7"
+                      />
+                      {summary.confirmed > 0 && (
+                        <circle
+                          cx="36"
+                          cy="36"
+                          r="29"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="7"
+                          pathLength="100"
+                          strokeDasharray={
+                            (100 * summary.confirmed) / summary.total + ' 100'
+                          }
+                          strokeLinecap="round"
+                          transform="rotate(-90 36 36)"
+                        />
+                      )}
+                      <text x="36" y="42" textAnchor="middle">
+                        {summary.confirmed} / {summary.total}
+                      </text>
+                    </svg>
+                    <div>
+                      <p className="home-count">
+                        {copy('home.progress', {
+                          confirmed: String(summary.confirmed),
+                          total: String(summary.total),
+                        })}
+                      </p>
+                      {summary.pending && (
+                        <span className="home-attention">
+                          <HomeIcon name="attention" />
+                          {copy('case.needsReview')}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <p>
+                    {copy(
+                      stored.readings.length ? 'case.noDetails' : 'home.unread',
+                    )}
+                  </p>
+                )}
+                {stored.readings.length > 0 &&
+                  button('review.listTitle', () => {
+                    setActiveOriginal('');
+                    go('review');
+                  })}
                 {stored.originals.length > 0 &&
                   button(
                     'case.savedEvidence',
@@ -984,11 +1103,62 @@ export function App({
                     false,
                     'quiet',
                   )}
-              </div>
-            </>
-          ) : (
-            report(false, true)
-          )}
+              </section>
+              <section
+                className="home-panel home-evidence"
+                aria-labelledby="home-evidence-title"
+              >
+                <h2 id="home-evidence-title">
+                  <span className="home-tile">
+                    <Icon name="evidence" />
+                  </span>
+                  {copy('case.addEvidence')}
+                </h2>
+                <div className="home-evidence-choices">
+                  {button('intake.screenshot', () => openIntake('image'))}
+                  {button('intake.pastedText', () => openIntake('text'))}
+                </div>
+              </section>
+            </div>
+          </div>
+          <div className="launch-utility home-utility">
+            {dial &&
+              prep.kind === 'verified' &&
+              prep.value?.kind === 'details' &&
+              button(
+                'call.prepare',
+                () => go('prep'),
+                false,
+                undefined,
+                false,
+                'quiet',
+              )}
+            {button(
+              'call.options',
+              () => go('report'),
+              false,
+              undefined,
+              false,
+              'quiet',
+            )}
+            {dial &&
+              dialActivated &&
+              button(
+                'call.didNotConnect',
+                () => go('report'),
+                false,
+                undefined,
+                false,
+                'quiet',
+              )}
+          </div>
+          <HomeGuidance
+            locale={locale}
+            rules={rules}
+            context={context}
+            call={call}
+            footer
+          />
         </>
       )}
 
@@ -1153,11 +1323,11 @@ export function App({
                 <div className="case-empty">
                   <Icon name="saved" />
                   <p>{copy('case.empty')}</p>
-                  {addEvidence(false)}
+                  {addEvidence()}
                 </div>
               ) : (
                 <>
-                  {addEvidence(false)}
+                  {addEvidence()}
                   <div className="case-list">
                     {stored.originals.map(caseItem)}
                   </div>

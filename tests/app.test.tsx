@@ -1,6 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 import { App, CallAction } from '../src/App';
+import { HomeGuidance } from '../src/home';
+import { createRuleLoader, resolveRule } from '../src/rules';
 import en from '../i18n/en.json';
 import hi from '../i18n/hi.json';
 import kn from '../i18n/kn.json';
@@ -123,4 +125,86 @@ test('the latest decision is scoped to the original and field and can revoke a c
   expect(
     latestDecision([unknown, confirm], 'receipt', 'review.amount'),
   ).toBeUndefined();
+});
+
+test('home next steps use loader values and sources, with a reference only for unverified guidance', () => {
+  const row = {
+    applies_to: { description: 'Synthetic test scope' },
+    source_excerpt: 'Synthetic test source',
+    verified_on: '2026-12-01',
+    verified_by: 'codex',
+    status: 'verified',
+    verification_result: 'pass',
+  };
+  const rules = createRuleLoader({
+    'reporting.json': [
+      {
+        ...row,
+        id: 'GH-03',
+        source_url: 'https://bank.example/rule',
+        value: { kind: 'text', text: 'Synthetic bank instruction' },
+      },
+      {
+        ...row,
+        id: 'GH-09',
+        source_url: 'https://portal.example/rule',
+        value: {
+          kind: 'window',
+          amount: 17,
+          unit: 'hours',
+          starts_after: 'sms-acknowledgement',
+        },
+      },
+      {
+        ...row,
+        id: 'GH-26',
+        source_url: 'https://tracking.example/reference',
+        status: 'unverified',
+        verification_result: 'partial',
+        value: null,
+        verified_by: null,
+        resolve_hint: 'Withheld tracking instruction',
+      },
+    ],
+  });
+  const props = {
+    locale: 'en' as const,
+    context: { asOf: '2026-12-13' },
+    call: phone,
+    rules,
+  };
+  const guidance = renderToStaticMarkup(<HomeGuidance {...props} />);
+  expect(guidance).toContain('Synthetic bank instruction');
+  expect(guidance).toContain('https://bank.example/rule');
+  expect(guidance).toContain('17 hours');
+  expect(guidance).toContain('https://portal.example/rule');
+  const references = renderToStaticMarkup(<HomeGuidance {...props} footer />);
+  expect(references).toContain('https://tracking.example/reference');
+  expect(guidance + references).not.toContain('Withheld tracking instruction');
+});
+
+test('the live home has source references for conditional rules without case context', () => {
+  const context = { asOf: '2026-12-13' };
+  const guidance = renderToStaticMarkup(
+    <HomeGuidance
+      locale='en'
+      rules={resolveRule}
+      context={context}
+      call={resolveRule('GH-01', context)}
+    />,
+  );
+  const bank = resolveRule('GH-03', {
+    ...context,
+    includeSourceForInapplicable: true,
+  });
+  const portal = resolveRule('GH-09', {
+    ...context,
+    includeSourceForInapplicable: true,
+  });
+  if (bank.kind !== 'source-link' || portal.kind !== 'source-link')
+    throw new Error('Expected source-only guidance');
+  expect(guidance).toContain(bank.href);
+  expect(guidance).toContain(portal.href);
+  expect(guidance).not.toContain('within');
+  expect(guidance).not.toContain('<details');
 });

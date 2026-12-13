@@ -118,7 +118,6 @@
   "tracker.save": "Save update",
   "tracker.saved": "Update saved.",
   "tracker.followUp": "Complete the portal complaint within {followUpWindow}.",
-  "tracker.useSms": "Use your SMS acknowledgement number.",
   "tracker.checkStatus": "Check portal status",
   "intake.prepare": "Prepare offline screenshot reading",
   "intake.preparing": "Preparing screenshot reading…",
@@ -148,6 +147,7 @@
   "home.disclaimer": "Not legal advice. Documents are drafts.",
   "home.sources": "Sources",
   "home.progress": "{confirmed} of {total} details confirmed",
+  "home.loading": "Loading saved evidence…",
   "home.unread": "Evidence saved. No details to review yet.",
   "home.portalWindow": "Complete the portal complaint within {followUpWindow} of the acknowledgement SMS."
 }

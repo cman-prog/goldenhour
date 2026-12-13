@@ -48,6 +48,10 @@
       "needs_native_review": true,
       "safety_critical": true
     },
+    "home.loading": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "home.unread": {
       "needs_native_review": true,
       "safety_critical": true
@@ -526,10 +530,6 @@
       "needs_native_review": true,
       "safety_critical": true,
       "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
-    },
-    "tracker.useSms": {
-      "needs_native_review": true,
-      "safety_critical": true
     },
     "tracker.checkStatus": {
       "needs_native_review": true
@@ -584,6 +584,10 @@
       "needs_native_review": true,
       "safety_critical": true
     },
+    "home.loading": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "home.unread": {
       "needs_native_review": true,
       "safety_critical": true
@@ -1062,10 +1066,6 @@
       "needs_native_review": true,
       "safety_critical": true,
       "review_note": "Please confirm natural register and preferred terminology with a fluent reviewer."
-    },
-    "tracker.useSms": {
-      "needs_native_review": true,
-      "safety_critical": true
     },
     "tracker.checkStatus": {
       "needs_native_review": true

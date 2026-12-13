@@ -119,8 +119,7 @@ function GuidanceCard({
                 locale={locale}
                 id="home.portalWindow"
                 values={{ followUpWindow: localized }}
-              />{" "}
-              <HomeCopy locale={locale} id="tracker.useSms" />
+              />
             </p>
           )}
         </details>
@@ -161,7 +160,7 @@ export function HomeGuidance({
   };
   const tracking: Source = {
     title: "home.trackTitle",
-    rule: rules("GH-26", referenceContext),
+    rule: rules("GH-26", footer ? referenceContext : context),
   };
   if (footer)
     return (
@@ -191,9 +190,7 @@ export function HomeGuidance({
       </h2>
       <GuidanceCard locale={locale} source={bank} icon="bank" />
       <GuidanceCard locale={locale} source={portal} icon="portal" />
-      {tracking.rule.kind === "verified" && (
-        <GuidanceCard locale={locale} source={tracking} icon="portal" />
-      )}
+      <GuidanceCard locale={locale} source={tracking} icon="portal" />
     </section>
   );
 }

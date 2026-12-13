@@ -11,6 +11,8 @@ export interface RuleContext {
   readonly institution?: Institution;
   readonly transactionTypes?: readonly TransactionType[];
   readonly conditions?: readonly string[];
+  /** Allow an official reference when context cannot establish applicability. */
+  readonly includeSourceForInapplicable?: boolean;
 }
 
 export type RuleResolution =
@@ -36,11 +38,18 @@ export function createRuleLoader(files: Readonly<Record<string, unknown>>) {
       return { kind: 'unavailable' };
     }
 
+    const sourceOnly = (): RuleResolution =>
+      rule.source_url && rule.verification_result !== 'fail'
+        ? { kind: 'source-link', href: rule.source_url }
+        : { kind: 'unavailable' };
+    const inapplicable = (): RuleResolution =>
+      context.includeSourceForInapplicable ? sourceOnly() : { kind: 'unavailable' };
+
     const { institution, transaction_type, condition } = rule.applies_to;
     if ((institution && context.institution !== institution)
       || (transaction_type && !context.transactionTypes?.includes(transaction_type))
       || (condition && !context.conditions?.includes(condition))) {
-      return { kind: 'unavailable' };
+      return inapplicable();
     }
 
     if (rule.effective_from || rule.effective_to) {
@@ -48,17 +57,14 @@ export function createRuleLoader(files: Readonly<Record<string, unknown>>) {
       if (!isCalendarDate(transactionDate) || transactionDate > context.asOf
         || (rule.effective_from && transactionDate < rule.effective_from)
         || (rule.effective_to && transactionDate >= rule.effective_to)) {
-        return { kind: 'unavailable' };
+        return inapplicable();
       }
     }
 
     if (rule.status === 'unverified') {
       // A failed source is never an actionable fallback. A partial or unfetched
       // primary source can be shown as a reference, never as a reporting route.
-      if (rule.source_url && rule.verification_result !== 'fail') {
-        return { kind: 'source-link', href: rule.source_url };
-      }
-      return { kind: 'unavailable' };
+      return sourceOnly();
     }
 
     return {

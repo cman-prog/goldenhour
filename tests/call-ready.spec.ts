@@ -103,7 +103,7 @@ test('one tap to dial and offline screenshot review with persistence', async ({
   await expect(page.getByText('Synthetic Violet Kite')).toBeVisible();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
 
-  await page.getByRole('button', { name: 'Add evidence' }).click();
+  await page.getByRole('button', { name: 'Screenshot', exact: true }).click();
   await expect(
     page.getByRole('radio', { name: 'Screenshot', exact: true }),
   ).toBeInViewport();
@@ -239,7 +239,9 @@ test('one tap to dial and offline screenshot review with persistence', async ({
     await expect(
       blocked.getByRole('link', { name: 'Call ' + number }),
     ).toBeInViewport();
-    await blocked.getByRole('button', { name: 'Add evidence' }).click();
+    await blocked
+      .getByRole('button', { name: 'Screenshot', exact: true })
+      .click();
     await expect(
       blocked.getByText('Case storage is unavailable.'),
     ).toBeVisible();

@@ -136,5 +136,18 @@
   "case.notRead": "Not yet read",
   "case.needsReview": "Needs review",
   "case.noDetails": "No details found",
-  "case.reviewed": "Reviewed"
+  "case.reviewed": "Reviewed",
+  "home.start": "Start here",
+  "home.reassure": "Take it one step at a time.",
+  "home.next": "Other steps to take",
+  "home.officialSource": "Official source",
+  "home.bankTitle": "Bank reporting",
+  "home.portalTitle": "Portal complaint",
+  "home.trackTitle": "Complaint tracking",
+  "home.trust": "Evidence stays in this browser. No uploads or account.",
+  "home.disclaimer": "Not legal advice. Documents are drafts.",
+  "home.sources": "Sources",
+  "home.progress": "{confirmed} of {total} details confirmed",
+  "home.unread": "Evidence saved. No details to review yet.",
+  "home.portalWindow": "Complete the portal complaint within {followUpWindow} of the acknowledgement SMS."
 }

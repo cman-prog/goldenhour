@@ -1,5 +1,57 @@
 {
   "hi": {
+    "home.start": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.reassure": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.next": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.officialSource": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.bankTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.portalTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.trackTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.trust": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.disclaimer": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.sources": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.progress": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.portalWindow": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.unread": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "case.notRead": {
       "needs_native_review": true,
       "safety_critical": true
@@ -484,6 +536,58 @@
     }
   },
   "kn": {
+    "home.start": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.reassure": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.next": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.officialSource": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.bankTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.portalTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.trackTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.trust": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.disclaimer": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.sources": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.progress": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.portalWindow": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "home.unread": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "case.notRead": {
       "needs_native_review": true,
       "safety_critical": true

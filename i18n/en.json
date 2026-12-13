@@ -119,5 +119,22 @@
   "tracker.saved": "Update saved.",
   "tracker.followUp": "Complete the portal complaint within {followUpWindow}.",
   "tracker.useSms": "Use your SMS acknowledgement number.",
-  "tracker.checkStatus": "Check portal status"
+  "tracker.checkStatus": "Check portal status",
+  "intake.prepare": "Prepare offline screenshot reading",
+  "intake.preparing": "Preparing screenshot reading…",
+  "intake.prepared": "Screenshot reading is ready offline.",
+  "call.backToReady": "Back to Call-Ready",
+  "case.savedEvidence": "Saved evidence",
+  "review.listTitle": "Review evidence",
+  "review.confirmed": "Confirmed",
+  "review.progress": "{confirmed} of {total} confirmed",
+  "review.confirmField": "Confirm {field}",
+  "review.editField": "Edit {field}",
+  "review.unknownField": "Leave {field} unknown",
+  "review.transactionGroup": "Transaction {number}",
+  "review.contactsGroup": "Contacts from evidence",
+  "case.notRead": "Not yet read",
+  "case.needsReview": "Needs review",
+  "case.noDetails": "No details found",
+  "case.reviewed": "Reviewed"
 }

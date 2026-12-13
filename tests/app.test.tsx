@@ -1,7 +1,126 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
-import { App } from '../src/App';
+import { App, CallAction } from '../src/App';
+import en from '../i18n/en.json';
+import hi from '../i18n/hi.json';
+import kn from '../i18n/kn.json';
+import { message } from '../src/messages';
+import { latestDecision } from '../src/case-store';
+import { reviewFields, reviewStatus } from '../src/review-fields';
+import { extractText } from '../src/extract';
+import type { RuleResolution } from '../src/rules';
 
-test('the scaffold renders its heading', () => {
-  expect(renderToStaticMarkup(<App />)).toContain('<h1>GoldenHour</h1>');
+const number = '0000012345';
+const phone: RuleResolution = {
+  kind: 'verified',
+  value: { kind: 'phone', number },
+  sourceUrl: 'https://rule.example',
+  verifiedOn: '2026-12-01',
+  reviewPending: false,
+};
+
+test('launches with a dial link whose accessible name and target use the same resolved rule', () => {
+  const ids: string[] = [];
+  const markup = renderToStaticMarkup(
+    <App
+      rules={(id) => {
+        ids.push(id);
+        return id === 'GH-01' ? phone : { kind: 'unavailable' };
+      }}
+    />,
+  );
+  expect(ids).toContain('GH-01');
+  expect(markup).toContain('Report financial fraud');
+  expect(markup).toContain('href="tel:' + number + '">');
+  expect(markup).toContain('</svg>Call ' + number + '</a>');
+  expect(markup).toContain('You can call without filling in details here.');
+  expect(markup).not.toContain('<input');
+  expect(markup).toContain('Add evidence');
+  expect(markup).toContain('Other reporting options');
+  expect(markup).not.toContain('Call did not connect');
+  expect(markup).not.toContain('Open case');
+});
+
+test('an unavailable or source-only phone rule exposes no dial control', () => {
+  const markup = renderToStaticMarkup(
+    <App
+      rules={(id) =>
+        id === 'GH-01'
+          ? { kind: 'source-link', href: 'https://rule.example' }
+          : { kind: 'unavailable' }
+      }
+    />,
+  );
+  expect(markup).toContain('The verified helpline number is unavailable.');
+  expect(markup).toContain('Back to case');
+  expect(markup).not.toContain('tel:');
+});
+
+test.each(['hi', 'kn'] as const)(
+  'pending %s call translations use English while other controls can stay local',
+  (locale) => {
+    const markup = renderToStaticMarkup(
+      <CallAction locale={locale} rule={phone} />,
+    );
+    expect(markup).toContain(
+      'lang="en" href="tel:' + number + '">Call ' + number + '</a>',
+    );
+    expect(markup).toContain(message(locale, 'common.englishFallback').text);
+    expect(message(locale, 'language.open')).toMatchObject({
+      lang: locale,
+      fallback: false,
+    });
+  },
+);
+
+test('all translations preserve the canonical catalogue keys and placeholders', () => {
+  const placeholders = (value: string) =>
+    (value.match(/\{\w+\}/g) ?? []).sort();
+  for (const catalogue of [hi, kn]) {
+    expect(Object.keys(catalogue).sort()).toEqual(Object.keys(en).sort());
+    for (const key of Object.keys(en) as (keyof typeof en)[]) {
+      expect(placeholders(catalogue[key]), key).toEqual(placeholders(en[key]));
+    }
+  }
+});
+
+test('a recognized payment value has no confirmed status before its own recorded decision', () => {
+  const fields = reviewFields(
+    extractText('UTR: 863297415026\nAmount paid: INR 720.50'),
+  );
+  const reference = fields.find((field) => field.label === 'review.reference')!;
+  const amount = fields.find((field) => field.label === 'review.amount')!;
+  expect(reviewStatus(reference)).toBe('review.unconfirmed');
+  expect(reviewStatus(amount)).toBe('review.unconfirmed');
+  expect(reviewStatus(reference, { value: reference.value })).toBe(
+    'review.confirmed',
+  );
+  expect(reviewStatus(amount)).toBe('review.unconfirmed');
+  expect(reviewStatus(reference, { value: null })).toBe('common.unknown');
+});
+
+test('the latest decision is scoped to the original and field and can revoke a confirmation', () => {
+  const entry = {
+    id: 'decision',
+    caseId: 'case',
+    originalId: 'receipt',
+    field: 'review.reference',
+    decidedAt: '2026-12-12T00:00:00Z',
+  };
+  const confirm = {
+    ...entry,
+    id: 'confirm',
+    value: '863297415026',
+    revision: 5,
+  };
+  const unknown = { ...entry, id: 'unknown', value: null, revision: 6 };
+  expect(
+    latestDecision([unknown, confirm], 'receipt', 'review.reference'),
+  ).toEqual(unknown);
+  expect(
+    latestDecision([unknown, confirm], 'other', 'review.reference'),
+  ).toBeUndefined();
+  expect(
+    latestDecision([unknown, confirm], 'receipt', 'review.amount'),
+  ).toBeUndefined();
 });

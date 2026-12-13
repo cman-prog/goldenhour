@@ -119,5 +119,22 @@
   "tracker.saved": "ನವೀಕರಣ ಉಳಿಸಲಾಗಿದೆ.",
   "tracker.followUp": "{followUpWindow} ಒಳಗೆ ಪೋರ್ಟಲ್ ದೂರನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.",
   "tracker.useSms": "ನಿಮ್ಮ SMS ಸ್ವೀಕೃತಿ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಿ.",
-  "tracker.checkStatus": "ಪೋರ್ಟಲ್ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ"
+  "tracker.checkStatus": "ಪೋರ್ಟಲ್ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಿ",
+  "intake.prepare": "ಆಫ್‌ಲೈನ್ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಓದುವಿಕೆಯನ್ನು ಸಿದ್ಧಪಡಿಸಿ",
+  "intake.preparing": "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಓದುವಿಕೆಯನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ…",
+  "intake.prepared": "ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳನ್ನು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಓದಬಹುದು.",
+  "call.backToReady": "Back to Call-Ready",
+  "case.savedEvidence": "Saved evidence",
+  "review.listTitle": "Review evidence",
+  "review.confirmed": "Confirmed",
+  "review.progress": "{confirmed} of {total} confirmed",
+  "review.confirmField": "Confirm {field}",
+  "review.editField": "Edit {field}",
+  "review.unknownField": "Leave {field} unknown",
+  "review.transactionGroup": "Transaction {number}",
+  "review.contactsGroup": "Contacts from evidence",
+  "case.notRead": "Not yet read",
+  "case.needsReview": "Needs review",
+  "case.noDetails": "No details found",
+  "case.reviewed": "Reviewed"
 }

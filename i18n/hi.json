@@ -119,5 +119,22 @@
   "tracker.saved": "अपडेट सेव हुआ।",
   "tracker.followUp": "{followUpWindow} के भीतर पोर्टल शिकायत पूरी करें।",
   "tracker.useSms": "SMS पावती नंबर इस्तेमाल करें।",
-  "tracker.checkStatus": "पोर्टल की स्थिति देखें"
+  "tracker.checkStatus": "पोर्टल की स्थिति देखें",
+  "intake.prepare": "ऑफ़लाइन स्क्रीनशॉट पढ़ने की तैयारी करें",
+  "intake.preparing": "स्क्रीनशॉट पढ़ने की तैयारी हो रही है…",
+  "intake.prepared": "स्क्रीनशॉट ऑफ़लाइन पढ़े जा सकते हैं।",
+  "call.backToReady": "Back to Call-Ready",
+  "case.savedEvidence": "Saved evidence",
+  "review.listTitle": "Review evidence",
+  "review.confirmed": "Confirmed",
+  "review.progress": "{confirmed} of {total} confirmed",
+  "review.confirmField": "Confirm {field}",
+  "review.editField": "Edit {field}",
+  "review.unknownField": "Leave {field} unknown",
+  "review.transactionGroup": "Transaction {number}",
+  "review.contactsGroup": "Contacts from evidence",
+  "case.notRead": "Not yet read",
+  "case.needsReview": "Needs review",
+  "case.noDetails": "No details found",
+  "case.reviewed": "Reviewed"
 }

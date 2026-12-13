@@ -248,3 +248,39 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `2ab6356bc68fc4d44dd7233a939d14daacfb1d59` (evaluator and spot-check), `56387c9838c0ca18fa29fd423d18b91cf2b66b6a` (label correction), `09b504f2456c99942066db53a913852c63692c7b` (parser and regression tests).
 - Why this model/effort: Parser fixes against measured failures, so High effort.
 - Retro: The first held-out run exposed parser gaps and an expected date absent from the input. The parser was extended using those failures, and the user directed the separate correction to `null`. Because these cases were used to tune the parser, their final score is no longer an unbiased measure. An independent evaluation set is planned.
+
+### S-019 · 2026-12-12 · P11 · stage:build · logged late
+
+- Branch: `stage/build/call-ready` during implementation. Committed on `stage/design/ux-pass`.
+- Mode: standard
+- Model / effort: `gpt-6.2-sol / Medium`
+- Skills: `$evidence-logger` for this draft.
+- Outcome: Built the Call-Ready launch screen and offline evidence intake. Added Dexie as the only new dependency, with the user’s approval.
+- Verification: Lint, typecheck, 41 unit tests, the seed eval, and 3 end-to-end tests passed. The user checked the flow manually in a browser at 360 px. No real-device test was performed.
+- Commits: `2c433123e2f2f01d7f569363316a72bddc60e88a`
+- Why this model/effort: Core UI against a written spec with clear tests, so the default Sol at Medium
+- Retro: Plain buttons and reviewing one detail per screen made the flow confusing in manual testing.
+
+### S-020 · 2026-12-12 · P11b · stage:design · logged late
+
+- Branch: `stage/design/ux-pass`
+- Mode: plan, then implementation
+- Model / effort: `gpt-6.2-sol / High`
+- Skills: `$evidence-logger` for this draft.
+- Outcome: Redesigned the first screen and evidence review after manual testing. Made calling the primary action and grouped evidence details into one review list.
+- Verification: All 43 unit tests and 3 end-to-end tests passed. The browser flow verified one-tap dialing, explicit confirmation, persistence after reload, and zero requests after load.
+- Commits: `2145137d8bed3364c60da4e2b2b3908b2fc4fa34`
+- Why this model/effort: UI work constrained by safety rules, so a deliberate setting
+- Retro: The first pass left navigation confusing. The second pass replaced the screen-by-screen review with one list while keeping confirmation separate for each field.
+
+### S-021 · 2026-12-12 · P11c · stage:design · logged late
+
+- Branch: `stage/design/visual-pass`
+- Mode: plan, then implementation
+- Model / effort: `gpt-6.2-sol / Medium`
+- Skills: `$evidence-logger` for this draft.
+- Outcome: Added shared visual tokens and polished Call-Ready, Saved evidence, and Review. Captured three 360 px screenshots using synthetic evidence.
+- Verification: Build, lint, typecheck, 43 unit tests, and 3 end-to-end tests passed. The seed eval achieved 100% exact match on all eight fields.
+- Commits: `20bcb4369c9c6d0450eb8862bac6c72e4c9aea65`
+- Why this model/effort: UI work constrained by safety rules, so a deliberate setting
+- Retro: The HR-2 scanner flagged two SVG coordinate sequences as phone-like. Changing the SVG path syntax resolved the failure without loosening the scanner.

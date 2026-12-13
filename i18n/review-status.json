@@ -1,5 +1,73 @@
 {
   "hi": {
+    "case.notRead": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.needsReview": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.noDetails": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.reviewed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.backToReady": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.savedEvidence": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.listTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.confirmed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.progress": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.confirmField": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.editField": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.unknownField": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.transactionGroup": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.contactsGroup": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.prepare": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.preparing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.prepared": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "common.back": {
       "needs_native_review": true
     },
@@ -13,7 +81,8 @@
       "needs_native_review": true
     },
     "common.unknown": {
-      "needs_native_review": true
+      "needs_native_review": true,
+      "safety_critical": true
     },
     "common.cancel": {
       "needs_native_review": true
@@ -415,6 +484,74 @@
     }
   },
   "kn": {
+    "case.notRead": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.needsReview": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.noDetails": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.reviewed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.backToReady": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.savedEvidence": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.listTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.confirmed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.progress": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.confirmField": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.editField": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.unknownField": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.transactionGroup": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "review.contactsGroup": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.prepare": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.preparing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "intake.prepared": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "common.back": {
       "needs_native_review": true
     },
@@ -428,7 +565,8 @@
       "needs_native_review": true
     },
     "common.unknown": {
-      "needs_native_review": true
+      "needs_native_review": true,
+      "safety_critical": true
     },
     "common.cancel": {
       "needs_native_review": true

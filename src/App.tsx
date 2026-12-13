@@ -1,7 +1,1301 @@
-export function App() {
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import {
+  addOriginal,
+  CaseConflict,
+  emptyCase,
+  latestDecision,
+  loadCase,
+  saveDecision,
+  saveReading,
+  type Original,
+  type Snapshot,
+} from './case-store';
+import { extractText, type SourceSpan } from './extract';
+import {
+  OcrUnavailableError,
+  prepareScreenshotExtractor,
+} from './extract/screenshots';
+import { message, type Locale, type MessageKey, type Values } from './messages';
+import {
+  reviewFields,
+  reviewStatus,
+  reviewSummary,
+  type ReviewField,
+} from './review-fields';
+import { resolveRule } from './rules';
+import './app.css';
+
+type Screen =
+  | 'call'
+  | 'language'
+  | 'prep'
+  | 'edit'
+  | 'report'
+  | 'other'
+  | 'case'
+  | 'intake'
+  | 'review';
+const contactKeys = ['prep.name', 'prep.mobile', 'prep.address'] as const;
+type Contact = (typeof contactKeys)[number];
+type Import = { id: string; kind: Original['kind']; blob: Blob };
+type Notice = { key: MessageKey; values?: Values };
+const indianDate = () => {
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts();
+  return ['year', 'month', 'day']
+    .map((part) => parts.find((entry) => entry.type === part)?.value)
+    .join('-');
+};
+
+const iconPaths = {
+  phone:
+    'M7 3H4a1,1 0 0 0-1,1c0,9.4 7.6,17 17,17a1,1 0 0 0 1,-1v-3l-5,-2-2,2a13,13 0 0 1-7,-7l2,-2-2,-5Z',
+  evidence:
+    'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 14h8m-4-4v8',
+  prepare:
+    'M9 6H6a2 2 0 0 0-2 2v12h16V8a2 2 0 0 0-2-2h-3M9 4h6v4H9ZM8 13l2 2 5-5M8 17h8',
+  confirmed: 'M5 12l4 4L19 6',
+  pending: 'M12 6v6l4 2M12 2a10,10 0 1 0 0,20 10,10 0 0 0 0,-20Z',
+  unknown: 'M5 12h14',
+  saved: 'M4 7h16v13H4ZM3 4h18v3H3Zm6 7h6',
+};
+type IconName = keyof typeof iconPaths;
+
+function Icon({ name }: { name: IconName }) {
+  return (
+    <svg
+      className="ui-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={iconPaths[name]} />
+    </svg>
+  );
+}
+
+function StatusChip({
+  tone,
+  children,
+}: {
+  tone: 'confirmed' | 'pending' | 'unknown' | 'saved';
+  children: ReactNode;
+}) {
+  return (
+    <span className={'status-chip status-' + tone}>
+      <Icon name={tone} />
+      {children}
+    </span>
+  );
+}
+
+export function CallAction({
+  locale,
+  rule,
+  primary = true,
+  onDial,
+  hero = false,
+}: {
+  locale: Locale;
+  rule: ReturnType<typeof resolveRule>;
+  primary?: boolean;
+  onDial?: () => void;
+  hero?: boolean;
+}) {
+  if (rule.kind !== 'verified' || rule.value?.kind !== 'phone') return null;
+  const number = rule.value.number;
+  const label = message(locale, 'call.dial', { helpline: number });
+  return (
+    <>
+      <a
+        className={
+          hero
+            ? 'action primary call-hero-action'
+            : primary
+              ? 'action primary'
+              : 'action'
+        }
+        lang={label.lang}
+        href={'tel:' + number}
+        onClick={onDial}
+      >
+        {hero && <Icon name="phone" />}
+        {label.text}
+      </a>
+      {label.fallback && (
+        <small>{message(locale, 'common.englishFallback').text}</small>
+      )}
+    </>
+  );
+}
+
+const SourceContext = createContext({ source: '', failed: false });
+
+function OriginalEvidence({
+  original,
+  children,
+}: {
+  original: Original;
+  children: ReactNode;
+}) {
+  const [source, setSource] = useState('');
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let current = true;
+    if (original.kind === 'text') {
+      void original.blob.text().then(
+        (text) => {
+          if (current) setSource(text);
+        },
+        () => {
+          if (current) setFailed(true);
+        },
+      );
+      return () => {
+        current = false;
+      };
+    }
+    const url = URL.createObjectURL(original.blob);
+    // A blob URL resolves locally and is revoked when this view closes.
+    setSource(url);
+    return () => URL.revokeObjectURL(url);
+  }, [original]);
+  return (
+    <SourceContext.Provider value={{ source, failed }}>
+      {children}
+    </SourceContext.Provider>
+  );
+}
+
+function OriginalSource({
+  original,
+  span,
+  describe,
+  unavailable,
+  alt,
+}: {
+  original: Original;
+  span?: SourceSpan;
+  describe: ReactNode;
+  unavailable: ReactNode;
+  alt: string;
+}) {
+  const { source, failed } = useContext(SourceContext);
+  const [imageFailed, setImageFailed] = useState(false);
+  const [dimensions, setDimensions] = useState<{
+    width: number;
+    height: number;
+  }>();
+  const [expanded, setExpanded] = useState(false);
+  const from = span?.kind === 'text' ? Math.max(0, span.start - 40) : 0;
+  const to = span?.kind === 'text' ? Math.min(source.length, span.end + 40) : 0;
+  if (failed || imageFailed) return <p>{unavailable}</p>;
+  return (
+    <>
+      {original.kind === 'image' && source && span?.kind === 'image' && (
+        <div className="source-image">
+          <img
+            src={source}
+            alt={alt}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            onLoad={(event) => {
+              const { naturalWidth: width, naturalHeight: height } =
+                event.currentTarget;
+              if (width && height) setDimensions({ width, height });
+            }}
+          />
+          {dimensions && (
+            <span
+              aria-hidden="true"
+              className="source-span"
+              style={{
+                left: (span.x / dimensions.width) * 100 + '%',
+                top: (span.y / dimensions.height) * 100 + '%',
+                width: (span.width / dimensions.width) * 100 + '%',
+                height: (span.height / dimensions.height) * 100 + '%',
+              }}
+            />
+          )}
+        </div>
+      )}
+      {original.kind === 'text' && source && span?.kind === 'text' && (
+        <pre dir="auto">
+          {from > 0 && '…'}
+          {source.slice(from, span.start)}
+          <mark>{source.slice(span.start, span.end)}</mark>
+          {source.slice(span.end, to)}
+          {to < source.length && '…'}
+        </pre>
+      )}
+      <details onToggle={(event) => setExpanded(event.currentTarget.open)}>
+        <summary>{describe}</summary>
+        {expanded &&
+          source &&
+          (original.kind === 'image' ? (
+            <img src={source} alt={alt} onError={() => setImageFailed(true)} />
+          ) : (
+            <pre dir="auto">{source}</pre>
+          ))}
+      </details>
+    </>
+  );
+}
+
+export function App({
+  rules = resolveRule,
+  initialLocale = 'en',
+}: {
+  rules?: typeof resolveRule;
+  initialLocale?: Locale;
+}) {
+  const [screen, setScreen] = useState<Screen>('call');
+  const [locale, setLocale] = useState(initialLocale);
+  const [languageDraft, setLanguageDraft] = useState<Locale>(initialLocale);
+  const [stored, setStored] = useState<Snapshot>(emptyCase);
+  const [storage, setStorage] = useState<'loading' | 'ready' | 'unavailable'>(
+    'loading',
+  );
+  const [notice, setNotice] = useState<Notice>();
+  const [contacts, setContacts] = useState<Partial<Record<Contact, string>>>(
+    {},
+  );
+  const [contact, setContact] = useState<Contact>('prep.name');
+  const [contactDraft, setContactDraft] = useState('');
+  const [mode, setMode] = useState<Original['kind']>('image');
+  const [paste, setPaste] = useState('');
+  const [pending, setPending] = useState<Import>();
+  const [activeOriginal, setActiveOriginal] = useState('');
+  const [reading, setReading] = useState(false);
+  const [writing, setWriting] = useState(false);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [dialActivated, setDialActivated] = useState(false);
+  const [online, setOnline] = useState(
+    () => typeof navigator === 'undefined' || navigator.onLine,
+  );
+  const job = useRef<AbortController | null>(null);
+  const busy = useRef(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    let live = true;
+    void loadCase().then(
+      (value) => {
+        if (live) {
+          setStored(value);
+          setStorage('ready');
+        }
+      },
+      () => {
+        if (live) setStorage('unavailable');
+      },
+    );
+    try {
+      const preference = localStorage.getItem('goldenhour-language');
+      if (preference === 'en' || preference === 'hi' || preference === 'kn')
+        setLocale(preference);
+    } catch {
+      /* Language selection remains available in this session. */
+    }
+    const sync = () => setOnline(navigator.onLine);
+    window.addEventListener('online', sync);
+    window.addEventListener('offline', sync);
+    return () => {
+      live = false;
+      job.current?.abort();
+      window.removeEventListener('online', sync);
+      window.removeEventListener('offline', sync);
+    };
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+  useEffect(() => {
+    heading.current?.focus();
+  }, [screen]);
+
+  const context = { asOf: indianDate() };
+  const call = rules('GH-01', context);
+  const dial = call.kind === 'verified' && call.value?.kind === 'phone';
+  const portal = rules('GH-04', context);
+  const route =
+    portal.kind === 'verified' && portal.value?.kind === 'url'
+      ? portal.value.url
+      : null;
+  const onlineRoute = online ? route : null;
+  const alternate = rules('GH-06', context).kind === 'verified';
+  const other = rules('GH-08', context).kind === 'verified';
+  const prep = rules('GH-17', context);
+  const decided = (id: string, field: string) =>
+    latestDecision(stored.decisions, id, field);
+  const msg = (key: MessageKey, values?: Values) =>
+    message(locale, key, values);
+  const text = (key: MessageKey, values?: Values) => {
+    const label = msg(key, values);
+    return <span lang={label.lang}>{label.text}</span>;
+  };
+  const fallback = (key: MessageKey) =>
+    msg(key).fallback && <small>{text('common.englishFallback')}</small>;
+  const copy = (key: MessageKey, values?: Values) => (
+    <>
+      {text(key, values)}
+      {fallback(key)}
+    </>
+  );
+  const go = (destination: Screen) => {
+    job.current?.abort();
+    setNotice(undefined);
+    setDrafts({});
+    setScreen(destination);
+  };
+  const button = (
+    key: MessageKey,
+    action: () => void,
+    primary = false,
+    values?: Values,
+    disabled = false,
+    emphasis: 'standard' | 'quiet' = 'standard',
+    icon?: IconName,
+    descriptionId?: string,
+  ) => (
+    <div className="control">
+      <button
+        type="button"
+        className={
+          primary
+            ? 'action primary'
+            : emphasis === 'quiet'
+              ? 'action quiet'
+              : icon
+                ? 'action launch-card'
+                : 'action'
+        }
+        lang={msg(key).lang}
+        onClick={action}
+        disabled={disabled}
+        aria-describedby={descriptionId}
+      >
+        {icon && <Icon name={icon} />}
+        {text(key, values)}
+      </button>
+      {fallback(key)}
+    </div>
+  );
+  const dialAction = (primary = true, hero = false) => (
+    <CallAction
+      locale={locale}
+      rule={call}
+      primary={primary}
+      hero={hero}
+      onDial={() => setDialActivated(true)}
+    />
+  );
+  const provenance = (rule: ReturnType<typeof resolveRule>) =>
+    rule.kind === 'verified' && (
+      <p className="provenance">
+        {copy('common.verifiedOn', { verifiedDate: rule.verifiedOn })}
+        {rule.reviewPending && <> · {copy('common.reviewPending')}</>}
+      </p>
+    );
+  const backToCall = () =>
+    button('call.title', () => {
+      setContactDraft('');
+      go('call');
+    });
+  const clipboard = async (key: MessageKey, value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setNotice({ key: 'prep.copiedField', values: { field: msg(key).text } });
+    } catch {
+      setNotice({ key: 'prep.copyFailed' });
+    }
+  };
+
+  async function handleConflict(error: unknown, key: MessageKey) {
+    if (error instanceof CaseConflict) {
+      try {
+        setStored(await loadCase());
+      } catch {
+        setStorage('unavailable');
+      }
+      setNotice({ key: 'review.conflict' });
+    } else setNotice({ key });
+  }
+
+  async function ingest(input: Import, saved = false) {
+    if (busy.current || storage !== 'ready') return;
+    busy.current = true;
+    if (!saved) setPending(input);
+    const controller = new AbortController();
+    job.current = controller;
+    setNotice(undefined);
+    let snapshot = stored;
+    let failure: MessageKey = 'intake.saveFailed';
+    try {
+      if (!saved) {
+        setWriting(true);
+        snapshot = await addOriginal(
+          stored.record,
+          input.id,
+          input.kind,
+          input.blob,
+        );
+        setStored(snapshot);
+        setPending(undefined);
+        setPaste('');
+      }
+      setWriting(false);
+      if (controller.signal.aborted) return;
+      const record = snapshot.record;
+      if (!record) return;
+      setActiveOriginal(input.id);
+      failure =
+        input.kind === 'image' ? 'intake.unreadable' : 'common.notSaved';
+      let extraction;
+      if (input.kind === 'image') {
+        setReading(true);
+        const extractor = await prepareScreenshotExtractor();
+        extraction = await extractor.extractScreenshot(input.blob, {
+          locale,
+          signal: controller.signal,
+          isCurrent: () =>
+            job.current === controller && !controller.signal.aborted,
+        });
+      } else extraction = extractText(await input.blob.text());
+      if (controller.signal.aborted) return;
+      setWriting(true);
+      failure = 'common.notSaved';
+      setStored(await saveReading(record, input.id, extraction));
+      if (!controller.signal.aborted) {
+        setDrafts({});
+        setScreen('review');
+      }
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      if (error instanceof OcrUnavailableError) {
+        setMode('text');
+        setNotice({ key: 'intake.ocrUnavailable' });
+      } else {
+        await handleConflict(error, failure);
+      }
+    } finally {
+      setReading(false);
+      setWriting(false);
+      busy.current = false;
+      if (job.current === controller) job.current = null;
+    }
+  }
+
+  const rowId = (originalId: string, field: string) =>
+    'review-' + originalId + '-' + field;
+
+  function closeDraft(id: string) {
+    setDrafts((previous) => {
+      const next = { ...previous };
+      delete next[id];
+      return next;
+    });
+  }
+
+  async function decide(
+    originalId: string,
+    field: string,
+    value: string | null,
+  ) {
+    if (!stored.record || busy.current) return;
+    busy.current = true;
+    setWriting(true);
+    setNotice(undefined);
+    const id = rowId(originalId, field);
+    try {
+      setStored(await saveDecision(stored.record, originalId, field, value));
+      closeDraft(id);
+    } catch (error) {
+      await handleConflict(error, 'common.notSaved');
+    } finally {
+      busy.current = false;
+      setWriting(false);
+      document.getElementById(id)?.focus();
+    }
+  }
+
+  function reviewRow(original: Original, field: ReviewField) {
+    const id = rowId(original.id, field.id);
+    const decision = decided(original.id, field.id);
+    const status = reviewStatus(field, decision);
+    const value = decision ? decision.value : field.value;
+    const draft = drafts[id];
+    const selectedSpan =
+      field.options.find((item) => item.value === (draft ?? value))
+        ?.sourceSpan ?? field.options[0]?.sourceSpan;
+    const values = { field: msg(field.label).text };
+    const confirmValue = (draft ?? value)?.trim();
+    return (
+      <article className="review-row" aria-labelledby={id} key={id}>
+        <h4 id={id} tabIndex={-1}>
+          {copy(field.label)}
+        </h4>
+        {value && (
+          <p className="value" dir="auto">
+            {value}
+          </p>
+        )}
+        <div className="review-status" role="status">
+          <StatusChip
+            tone={
+              status === 'review.confirmed'
+                ? 'confirmed'
+                : status === 'review.unconfirmed'
+                  ? 'pending'
+                  : 'unknown'
+            }
+          >
+            {text(status)}
+          </StatusChip>
+          {fallback(status)}
+        </div>
+        {field.low && status === 'review.unconfirmed' && (
+          <p>{copy('review.lowConfidence')}</p>
+        )}
+        {status === 'review.unconfirmed' &&
+          value === null &&
+          [...new Set(field.options.map((item) => item.value))].map(
+            (option) => (
+              <button
+                type="button"
+                className="action"
+                key={option}
+                dir="auto"
+                disabled={writing}
+                onClick={() =>
+                  setDrafts((previous) => ({ ...previous, [id]: option }))
+                }
+              >
+                {option}
+              </button>
+            ),
+          )}
+        {draft !== undefined && (
+          <>
+            <label>
+              {text('review.editField', values)}
+              <input
+                autoFocus
+                type="text"
+                autoComplete="off"
+                lang={msg('review.editField').lang}
+                value={draft}
+                onChange={(event) => {
+                  const entered = event.target.value;
+                  setDrafts((previous) => ({ ...previous, [id]: entered }));
+                }}
+              />
+            </label>
+            {fallback('review.editField')}
+          </>
+        )}
+        <OriginalSource
+          original={original}
+          span={selectedSpan}
+          unavailable={copy('review.sourceUnavailable')}
+          describe={copy('review.source')}
+          alt={msg('review.source').text}
+        />
+        <div className="row-actions">
+          {confirmValue &&
+            (draft !== undefined || status === 'review.unconfirmed') &&
+            button(
+              'review.confirmField',
+              () => void decide(original.id, field.id, confirmValue),
+              false,
+              values,
+              writing,
+            )}
+          {draft === undefined
+            ? button(
+                'review.editField',
+                () =>
+                  setDrafts((previous) => ({ ...previous, [id]: value ?? '' })),
+                false,
+                values,
+                writing,
+                'quiet',
+              )
+            : button(
+                'common.cancel',
+                () => {
+                  closeDraft(id);
+                  document.getElementById(id)?.focus();
+                },
+                false,
+                undefined,
+                writing,
+                'quiet',
+              )}
+          {(status !== 'common.unknown' || draft !== undefined) &&
+            button(
+              'review.unknownField',
+              () => void decide(original.id, field.id, null),
+              false,
+              values,
+              writing,
+              'quiet',
+            )}
+        </div>
+      </article>
+    );
+  }
+
+  function evidenceReview() {
+    const originals = [...stored.originals].sort(
+      (a, b) =>
+        Number(b.id === activeOriginal) - Number(a.id === activeOriginal),
+    );
+    const sources = originals.flatMap((original) => {
+      const result = stored.readings.find(
+        (row) => row.originalId === original.id,
+      );
+      return result
+        ? [{ original, fields: reviewFields(result.extraction) }]
+        : [];
+    });
+    const { confirmed, total } = sources.reduce(
+      (aggregate, { original, fields }) => {
+        const counts = reviewSummary(fields, (field) =>
+          decided(original.id, field),
+        );
+        return {
+          confirmed: aggregate.confirmed + counts.confirmed,
+          total: aggregate.total + counts.total,
+        };
+      },
+      { confirmed: 0, total: 0 },
+    );
+    return (
+      <>
+        <div className="review-return">
+          {button('call.backToReady', () => go('call'), true)}
+        </div>
+        {total > 0 && (
+          <p className="review-progress" role="status">
+            {copy('review.progress', {
+              confirmed: String(confirmed),
+              total: String(total),
+            })}
+          </p>
+        )}
+        {sources.length ? (
+          sources.map(({ original, fields }) => (
+            <OriginalEvidence original={original} key={original.id}>
+              <section className="evidence-card">
+                <h2>
+                  {copy(
+                    original.kind === 'image'
+                      ? 'intake.screenshot'
+                      : 'intake.pastedText',
+                  )}
+                </h2>
+                {[...new Set(fields.map((field) => field.group))].map(
+                  (group) => (
+                    <section className="review-group" key={group}>
+                      <h3>
+                        {group === 'contacts'
+                          ? copy('review.contactsGroup')
+                          : copy('review.transactionGroup', {
+                              number: String(group),
+                            })}
+                      </h3>
+                      {fields
+                        .filter((field) => field.group === group)
+                        .map((field) => reviewRow(original, field))}
+                    </section>
+                  ),
+                )}
+              </section>
+            </OriginalEvidence>
+          ))
+        ) : (
+          <p>{copy('review.finished')}</p>
+        )}
+        {button(
+          'common.backToCase',
+          () => go('case'),
+          false,
+          undefined,
+          false,
+          'quiet',
+        )}
+      </>
+    );
+  }
+
+  const report = (outOfScope = false, fromLaunch = false) => (
+    <>
+      {!dial && !outOfScope && <p>{copy('call.ruleUnavailable')}</p>}
+      {onlineRoute && (outOfScope ? other : alternate) ? (
+        <>
+          <div className="control">
+            <a
+              className="action primary"
+              href={onlineRoute}
+              rel="noreferrer"
+              lang={msg('report.portal').lang}
+            >
+              {text('report.portal')}
+            </a>
+            {fallback('report.portal')}
+          </div>
+          {provenance(portal)}
+        </>
+      ) : (
+        <>
+          <p>
+            {copy(
+              !online && route
+                ? 'call.internetNeeded'
+                : outOfScope
+                  ? 'report.otherUnavailable'
+                  : 'call.noRoute',
+            )}
+          </p>
+          {button(
+            outOfScope ? 'common.back' : 'common.backToCase',
+            () => go(outOfScope ? 'report' : 'case'),
+            true,
+          )}
+        </>
+      )}
+      {dial && !outOfScope && dialAction(false)}
+      {!outOfScope &&
+        other &&
+        button('report.otherCybercrime', () => go('other'))}
+      {!fromLaunch &&
+        button('common.back', () => go(outOfScope ? 'report' : 'call'))}
+    </>
+  );
+
+  const titles: Record<Screen, MessageKey> = {
+    call: dial ? 'call.title' : 'report.title',
+    language: 'language.title',
+    prep: 'prep.title',
+    edit: 'prep.editField',
+    report: 'report.title',
+    other: 'report.otherTitle',
+    case: 'case.title',
+    intake: 'intake.title',
+    review: 'review.listTitle',
+  };
+  const titleValues =
+    screen === 'edit' ? { field: msg(contact).text } : undefined;
+
+  const addEvidence = (fromLaunch: boolean) =>
+    button(
+      'case.addEvidence',
+      () => {
+        setMode('image');
+        go(fromLaunch && storage !== 'ready' ? 'case' : 'intake');
+      },
+      !fromLaunch,
+      undefined,
+      !fromLaunch && storage !== 'ready',
+      'standard',
+      fromLaunch ? 'evidence' : undefined,
+    );
+
+  function caseItem(original: Original) {
+    const result = stored.readings.find(
+      (row) => row.originalId === original.id,
+    );
+    const summary =
+      result &&
+      reviewSummary(reviewFields(result.extraction), (field) =>
+        decided(original.id, field),
+      );
+    const label =
+      original.kind === 'image' ? 'intake.screenshot' : 'intake.pastedText';
+    const status = !summary
+      ? 'case.notRead'
+      : !summary.total
+        ? 'case.noDetails'
+        : summary.pending
+          ? 'case.needsReview'
+          : 'case.reviewed';
+    const tone = !summary
+      ? 'saved'
+      : !summary.total
+        ? 'unknown'
+        : summary.pending
+          ? 'pending'
+          : 'confirmed';
+    const captionId = 'caption-' + original.id;
+    const date = new Date(original.importedAt);
+    return (
+      <section
+        className="case-item"
+        key={original.id}
+        aria-labelledby={captionId}
+      >
+        <div id={captionId}>
+          <h2>{copy(label)}</h2>
+          {Number.isFinite(date.getTime()) && (
+            <time dateTime={original.importedAt}>
+              {new Intl.DateTimeFormat(locale, {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+              }).format(date)}
+            </time>
+          )}
+        </div>
+        <div className="case-status">
+          <StatusChip tone={tone}>{text(status)}</StatusChip>
+          {fallback(status)}
+        </div>
+        {summary && summary.total > 0 && (
+          <p className="case-progress">
+            {copy('review.progress', {
+              confirmed: String(summary.confirmed),
+              total: String(summary.total),
+            })}
+          </p>
+        )}
+        {result
+          ? button(
+              'case.reviewDetails',
+              () => {
+                setActiveOriginal(original.id);
+                go('review');
+              },
+              false,
+              undefined,
+              false,
+              'quiet',
+              undefined,
+              captionId,
+            )
+          : button(
+              'common.tryAgain',
+              () => {
+                setMode(original.kind);
+                setScreen('intake');
+                void ingest(original, true);
+              },
+              false,
+              undefined,
+              writing || reading,
+              'quiet',
+              undefined,
+              captionId,
+            )}
+      </section>
+    );
+  }
+
   return (
     <main>
-      <h1>GoldenHour</h1>
+      <header className="screen-header">
+        <p className="brand">GoldenHour</p>
+        {screen === 'call' &&
+          button(
+            'language.open',
+            () => {
+              setLanguageDraft(locale);
+              go('language');
+            },
+            false,
+            undefined,
+            false,
+            'quiet',
+          )}
+      </header>
+      <h1 ref={heading} tabIndex={-1} lang={msg(titles[screen]).lang}>
+        {text(titles[screen], titleValues)}
+      </h1>
+      {fallback(titles[screen])}
+      {notice && (
+        <p className="notice" role="status">
+          {copy(notice.key, notice.values)}
+        </p>
+      )}
+
+      {screen === 'call' && (
+        <>
+          {dial ? (
+            <>
+              <div className="call-hero">
+                {dialAction(true, true)}
+                <p>{copy('call.noDetailsNeeded')}</p>
+                {provenance(call)}
+              </div>
+              <div className="launch-tools">
+                {addEvidence(true)}
+                {prep.kind === 'verified' &&
+                  prep.value?.kind === 'details' &&
+                  button(
+                    'call.prepare',
+                    () => go('prep'),
+                    false,
+                    undefined,
+                    false,
+                    'standard',
+                    'prepare',
+                  )}
+              </div>
+              <div className="launch-utility">
+                {button(
+                  'call.options',
+                  () => go('report'),
+                  false,
+                  undefined,
+                  false,
+                  'quiet',
+                )}
+                {dialActivated &&
+                  button(
+                    'call.didNotConnect',
+                    () => go('report'),
+                    false,
+                    undefined,
+                    false,
+                    'quiet',
+                  )}
+                {stored.originals.length > 0 &&
+                  button(
+                    'case.savedEvidence',
+                    () => go('case'),
+                    false,
+                    undefined,
+                    false,
+                    'quiet',
+                  )}
+              </div>
+            </>
+          ) : (
+            report(false, true)
+          )}
+        </>
+      )}
+
+      {screen === 'language' && (
+        <>
+          <fieldset aria-label={msg('language.title').text}>
+            {(['en', 'hi', 'kn'] as const).map((code) => (
+              <label className="choice" key={code} lang={code}>
+                <input
+                  type="radio"
+                  name="locale"
+                  value={code}
+                  checked={languageDraft === code}
+                  onChange={() => setLanguageDraft(code)}
+                />
+                {message(code, `language.${code}`).text}
+              </label>
+            ))}
+          </fieldset>
+          {button(
+            'language.apply',
+            () => {
+              setLocale(languageDraft);
+              go('call');
+              try {
+                localStorage.setItem('goldenhour-language', languageDraft);
+              } catch {
+                setNotice({ key: 'common.notSaved' });
+              }
+            },
+            true,
+          )}
+          {button('common.back', () => go('call'))}
+        </>
+      )}
+
+      {screen === 'prep' && (
+        <>
+          {dial
+            ? dialAction()
+            : button('call.options', () => go('report'), true)}
+          {provenance(call)}
+          {provenance(prep)}
+          <p>{copy('prep.temporary')}</p>
+          <ul className="groups">
+            {contactKeys.map((key) => (
+              <li key={key}>
+                <h2>{copy(key)}</h2>
+                <p dir="auto">{contacts[key] || copy('common.notProvided')}</p>
+                {button(
+                  'prep.editField',
+                  () => {
+                    setContact(key);
+                    setContactDraft(contacts[key] ?? '');
+                    go('edit');
+                  },
+                  false,
+                  { field: msg(key).text },
+                )}
+                {contacts[key] &&
+                  button(
+                    'prep.copyField',
+                    () => void clipboard(key, contacts[key]!),
+                    false,
+                    { field: msg(key).text },
+                  )}
+              </li>
+            ))}
+            <li>
+              <h2>{copy('prep.transaction')}</h2>
+              {stored.readings.length === 0 && (
+                <p>{copy('common.notProvided')}</p>
+              )}
+              {stored.readings.map((row) => (
+                <div key={row.originalId} className="transaction">
+                  {reviewFields(row.extraction)
+                    .filter(
+                      (field) =>
+                        field.label !== 'review.phone' &&
+                        field.label !== 'review.link',
+                    )
+                    .map((field) => {
+                      const decision = decided(row.originalId, field.id);
+                      const value = decision?.value;
+                      return (
+                        <div key={field.id}>
+                          <h3>{copy(field.label)}</h3>
+                          <p dir="auto">
+                            {value ||
+                              copy(
+                                !decision && field.options.length
+                                  ? 'review.unconfirmed'
+                                  : 'common.unknown',
+                              )}
+                          </p>
+                          {value &&
+                            button(
+                              'prep.copyField',
+                              () => void clipboard(field.label, value),
+                              false,
+                              { field: msg(field.label).text },
+                            )}
+                        </div>
+                      );
+                    })}
+                  {button('case.reviewDetails', () => {
+                    setActiveOriginal(row.originalId);
+                    go('review');
+                  })}
+                </div>
+              ))}
+            </li>
+          </ul>
+          {button('common.back', () => go('call'))}
+        </>
+      )}
+
+      {screen === 'edit' && (
+        <>
+          <label>
+            {text(contact)}
+            <input
+              lang={msg(contact).lang}
+              type={contact === 'prep.mobile' ? 'tel' : 'text'}
+              value={contactDraft}
+              autoComplete="off"
+              onChange={(event) => setContactDraft(event.target.value)}
+            />
+          </label>
+          {fallback(contact)}
+          <p>{copy('prep.temporary')}</p>
+          {button(
+            'prep.saveDetail',
+            () => {
+              setContacts({ ...contacts, [contact]: contactDraft.trim() });
+              setContactDraft('');
+              go('prep');
+            },
+            true,
+          )}
+          {button('common.cancel', () => {
+            setContactDraft('');
+            go('prep');
+          })}
+          {backToCall()}
+        </>
+      )}
+
+      {screen === 'report' && report()}
+      {screen === 'other' && report(true)}
+
+      {screen === 'case' && (
+        <>
+          {storage === 'unavailable' ? (
+            <>
+              <p>{copy('case.storageUnavailable')}</p>
+              {button('call.title', () => go('call'), true)}
+            </>
+          ) : (
+            <>
+              {storage === 'ready' && stored.originals.length === 0 ? (
+                <div className="case-empty">
+                  <Icon name="saved" />
+                  <p>{copy('case.empty')}</p>
+                  {addEvidence(false)}
+                </div>
+              ) : (
+                <>
+                  {addEvidence(false)}
+                  <div className="case-list">
+                    {stored.originals.map(caseItem)}
+                  </div>
+                </>
+              )}
+              {backToCall()}
+            </>
+          )}
+        </>
+      )}
+
+      {screen === 'intake' && (
+        <>
+          <fieldset
+            className="methods"
+            aria-label={msg('intake.title').text}
+            disabled={reading || writing}
+          >
+            {(['image', 'text'] as const).map((kind) => (
+              <label className="choice" key={kind}>
+                <input
+                  type="radio"
+                  name="method"
+                  checked={kind === mode}
+                  onChange={() => {
+                    setMode(kind);
+                    setPending(undefined);
+                    setNotice(undefined);
+                  }}
+                />
+                {text(
+                  kind === 'image' ? 'intake.screenshot' : 'intake.pastedText',
+                )}
+              </label>
+            ))}
+          </fieldset>
+          {(msg('intake.screenshot').fallback ||
+            msg('intake.pastedText').fallback) && (
+            <small>{text('common.englishFallback')}</small>
+          )}
+          <p>{copy('intake.localSave')}</p>
+          <p>{copy('intake.sharedProfile')}</p>
+          <input
+            type="file"
+            accept="image/png,image/jpeg"
+            hidden
+            ref={picker}
+            aria-label={msg('intake.chooseScreenshot').text}
+            onChange={(event) => {
+              const file = event.currentTarget.files?.[0];
+              event.currentTarget.value = '';
+              if (file)
+                void ingest({
+                  id: crypto.randomUUID(),
+                  kind: 'image',
+                  blob: file,
+                });
+            }}
+          />
+          {reading ? (
+            <>
+              <p role="status">{copy('intake.processing')}</p>
+              {button(
+                'intake.cancelReading',
+                () => {
+                  job.current?.abort();
+                  setNotice({ key: 'intake.interrupted' });
+                },
+                true,
+              )}
+            </>
+          ) : pending ? (
+            button(
+              'common.tryAgain',
+              () => void ingest(pending),
+              true,
+              undefined,
+              writing,
+            )
+          ) : mode === 'image' ? (
+            button(
+              'intake.chooseScreenshot',
+              () => picker.current?.click(),
+              true,
+              undefined,
+              writing,
+            )
+          ) : (
+            <>
+              <label>
+                {text('intake.pasteLabel')}
+                <textarea
+                  lang={msg('intake.pasteLabel').lang}
+                  rows={4}
+                  value={paste}
+                  onChange={(event) => setPaste(event.target.value)}
+                />
+              </label>
+              {fallback('intake.pasteLabel')}
+              {button(
+                'intake.useText',
+                () => {
+                  if (!paste.trim()) {
+                    setNotice({ key: 'intake.emptyText' });
+                    return;
+                  }
+                  void ingest({
+                    id: crypto.randomUUID(),
+                    kind: 'text',
+                    blob: new Blob([paste], {
+                      type: 'text/plain;charset=utf-8',
+                    }),
+                  });
+                },
+                true,
+                undefined,
+                writing,
+              )}
+            </>
+          )}
+          {online && !reading && !writing && (
+            <>
+              <a
+                className="action"
+                href="./prepare.html"
+                lang={msg('intake.prepare').lang}
+              >
+                {text('intake.prepare')}
+              </a>
+              {fallback('intake.prepare')}
+            </>
+          )}
+          {button('common.back', () => go('case'))}
+          {backToCall()}
+        </>
+      )}
+
+      {screen === 'review' && evidenceReview()}
     </main>
   );
 }

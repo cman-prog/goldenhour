@@ -296,3 +296,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `5029f704ebce370b33864b46a9ab6a505d36c70d`
 - Why this model/effort: Debugging a CI-only failure needed careful root-cause work, so High effort.
 - Retro: CI was red from P10 onward and went unnoticed for about two days because results were checked locally and not on the Actions tab.
+
+### S-023 · 2026-12-13 · P11d · stage:design
+
+- Branch: `stage/design/home-redesign`
+- Mode: plan, then implementation after approval
+- Model / effort: `gpt-6.2-sol / Medium`
+- Skills: `$evidence-logger` for this draft.
+- Outcome: Implemented the approved illustrated home with a rules-driven Call action, official-source links, saved-case progress, and direct screenshot and pasted-text entry. Added no dependencies. Flagged new Hindi and Kannada fallbacks for native review.
+- Verification: Lint, typecheck, build, rule validation, 45 unit tests, and 3 Playwright tests passed. The 10-case seed eval reached 100% exact match across all eight fields. Existing assertions were preserved. Chromium checks at 360 px and 1280 px showed real case progress from synthetic evidence, 48 px minimum targets, and zero post-load requests.
+- Commits: `cad73f2c580b30c364bbf19a251f5bbd0944720d`
+- Why this model/effort: Visual implementation within strict safety rules, so the default Sol at Medium.
+- Retro: The HR-2 scanner flagged inline SVG coordinates. Updated the SVG syntax and kept the scanner intact. Adjusted the mobile headline after the first capture showed it too close to the illustration.

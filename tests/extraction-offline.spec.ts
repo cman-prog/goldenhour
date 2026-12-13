@@ -47,6 +47,9 @@ test('extracts a synthetic screenshot and pasted text after going offline withou
   await context.route('**/*', (route) => route.abort());
   await context.setOffline(true);
 
+  const png = readFileSync(
+    new URL('./fixtures/synthetic-receipt.png', import.meta.url),
+  ).toString('base64');
   const {
     screenshotResult,
     pastedResult,
@@ -55,32 +58,15 @@ test('extracts a synthetic screenshot and pasted text after going offline withou
     localeAmounts,
     missing,
   } = await page.evaluate(
-    async (extractor: {
-      screenshotExtractor: ScreenshotExtractor;
-      extractText: typeof ExtractionModule.extractText;
-    }) => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 1050;
-      canvas.height = 300;
-      const image = canvas.getContext('2d')!;
-      image.fillStyle = 'white';
-      image.fillRect(0, 0, canvas.width, canvas.height);
-      image.fillStyle = 'black';
-      image.font = '32px monospace';
-      const lines = [
-        'UPI payment complete',
-        'UTR: 863297415026',
-        'Amount paid: INR 720.50',
-        'Recipient UPI ID: tulip.fog@fakebank',
-        'Paid at: 09 Dec 2026 12:08:00 IST',
-      ];
-      for (const [i, line] of lines.entries())
-        image.fillText(line, 32, 52 + i * 46);
-      const screenshot = await new Promise<Blob>((resolve, reject) => {
-        canvas.toBlob((blob) =>
-          blob ? resolve(blob) : reject(new Error('Screenshot fixture failed')),
-        );
-      });
+    async ([extractor, fixture]: readonly [
+      {
+        screenshotExtractor: ScreenshotExtractor;
+        extractText: typeof ExtractionModule.extractText;
+      },
+      string,
+    ]) => {
+      const bytes = Uint8Array.from(atob(fixture), (byte) => byte.charCodeAt(0));
+      const screenshot = new Blob([bytes], { type: 'image/png' });
 
       const signal = new AbortController();
       const pending = extractor.screenshotExtractor.extractScreenshot(
@@ -135,7 +121,7 @@ test('extracts a synthetic screenshot and pasted text after going offline withou
         missing,
       };
     },
-    extractor,
+    [extractor, png] as const,
   );
   expect(screenshotResult.utr).toMatchObject({
     value: '863297415026',

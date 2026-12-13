@@ -284,3 +284,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `20bcb4369c9c6d0450eb8862bac6c72e4c9aea65`
 - Why this model/effort: UI work constrained by safety rules, so a deliberate setting
 - Retro: The HR-2 scanner flagged two SVG coordinate sequences as phone-like. Changing the SVG path syntax resolved the failure without loosening the scanner.
+
+### S-022 · 2026-12-13 · P10-ci-fix · stage:review
+
+- Branch: `stage/review/ci-fix`
+- Mode: standard
+- Model / effort: `gpt-6.2-sol / High`
+- Skills: `$evidence-logger` for this draft.
+- Outcome: Replaced runtime canvas rendering in both OCR tests with one fixed synthetic PNG. Added failure traces and a CI artifact upload for the traces and HTML report.
+- Verification: Reproduced both reported failures on Ubuntu. The font comparison returned `null` for the default render and the expected UPI ID for Liberation Mono and the fixed PNG. All 60 assertion expressions were unchanged. The complete CI command list passed in fresh Ubuntu and macOS clones. GitHub-hosted job not yet rerun at time of commit; result to be checked on the Actions tab.
+- Commits: `5029f704ebce370b33864b46a9ab6a505d36c70d`
+- Why this model/effort: Debugging a CI-only failure needed careful root-cause work, so High effort.
+- Retro: CI was red from P10 onward and went unnoticed for about two days because results were checked locally and not on the Actions tab.

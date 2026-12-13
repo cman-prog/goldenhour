@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 test.use({ viewport: { width: 360, height: 640 }, hasTouch: true });
 
@@ -109,29 +110,9 @@ test('one tap to dial and offline screenshot review with persistence', async ({
   await expect(
     page.getByRole('radio', { name: 'Pasted text', exact: true }),
   ).toBeInViewport();
-  const png = await page.evaluate(() => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 1100;
-    canvas.height = 320;
-    const image = canvas.getContext('2d')!;
-    image.fillStyle = 'white';
-    image.fillRect(0, 0, canvas.width, canvas.height);
-    image.fillStyle = 'black';
-    image.font = '32px monospace';
-    [
-      'UPI payment complete',
-      'UTR: 863297415026',
-      'Amount paid: INR 720.50',
-      'Recipient UPI ID: tulip.fog@fakebank',
-      'Paid at: 09 Dec 2026 12:08:00 IST',
-    ].forEach((line, index) => image.fillText(line, 24, 48 + index * 48));
-    return canvas.toDataURL('image/png').split(',')[1];
-  });
-  await page.locator('input[type=file]').setInputFiles({
-    name: 'synthetic-receipt.png',
-    mimeType: 'image/png',
-    buffer: Buffer.from(png, 'base64'),
-  });
+  await page.locator('input[type=file]').setInputFiles(
+    fileURLToPath(new URL('./fixtures/synthetic-receipt.png', import.meta.url)),
+  );
   await expect(
     page.getByRole('heading', { name: 'Review evidence' }),
   ).toBeVisible({ timeout: 45000 });

@@ -73,6 +73,7 @@ async function snapshot(record: CaseRecord | undefined): Promise<Snapshot> {
     db.readings.where('caseId').equals(record.id).toArray(),
     db.decisions.where('caseId').equals(record.id).toArray(),
   ]);
+  originals.sort((a, b) => a.importedAt.localeCompare(b.importedAt) || a.id.localeCompare(b.id));
   return { record, originals, readings, decisions };
 }
 
@@ -155,18 +156,11 @@ export async function saveDecision(
   });
 }
 
-export function latestDecision(
-  decisions: Decision[],
-  originalId: string,
-  field: string,
-): Decision | undefined {
-  return decisions.reduce<Decision | undefined>((latest, decision) => {
-    if (decision.originalId !== originalId || decision.field !== field)
-      return latest;
-    if (!latest) return decision;
-    const order = (decision.revision ?? 0) - (latest.revision ?? 0);
-    return order > 0 || (order === 0 && decision.decidedAt > latest.decidedAt)
-      ? decision
-      : latest;
-  }, undefined);
+export const readExportSnapshot = (expected: CaseRecord) =>
+  db.transaction('r', tables, async () => snapshot(await checked(expected)));
+
+export async function assertCaseRevision(expected: CaseRecord) {
+  await db.transaction('r', db.cases, () => checked(expected));
 }
+
+export { latestDecision } from './review-fields';

@@ -1,5 +1,49 @@
 {
   "hi": {
+    "pack.action": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.includes": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.readable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.selection": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.item": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.preparing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.cancelled": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.download": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.started": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.changed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.failed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "home.start": {
       "needs_native_review": true,
       "safety_critical": true
@@ -536,6 +580,50 @@
     }
   },
   "kn": {
+    "pack.action": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.includes": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.readable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.selection": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.item": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.preparing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.cancelled": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.download": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.started": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.changed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "pack.failed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "home.start": {
       "needs_native_review": true,
       "safety_critical": true

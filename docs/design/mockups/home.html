@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoldenHour · Home design preview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f6f0;
+      --ink: #172b23;
+      --muted: #465e53;
+      --green: #123e32;
+      --deep: #0d3228;
+      --white: #fff;
+      --hero-text: #e5f2ea;
+      --hero-rule: #709486;
+      --hero-button: #e7efb9;
+      --line: #c9d7cc;
+      --control: #527063;
+      --tint: #e8efe5;
+      --focus: #913c11;
+      --radius: 1rem;
+      --shadow: 0 3px 10px #123e3210;
+      font-family: system-ui, "Noto Sans Devanagari", "Noto Sans Kannada", sans-serif;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 90% 0%, #e4eddf, transparent 42rem); }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.18; }
+    h1 { font-size: clamp(1.85rem, 5.8vw, 2.8rem); letter-spacing: -.035em; }
+    h2 { font-size: 1.33rem; letter-spacing: -.02em; }
+    h3 { font-size: 1rem; }
+    a { color: var(--green); }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .icon { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .symbol-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .shell { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+    .header { border-bottom: 1px solid var(--line); background: #f9faf6; }
+    .header .shell { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 4.5rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; font-size: 1.17rem; font-weight: 750; color: var(--green); }
+    .brand-mark { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: .6rem; background: var(--green); color: var(--hero-button); }
+    .target { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; min-width: 48px; padding: .5rem .75rem; border: 1px solid var(--control); border-radius: .65rem; background: var(--white); color: var(--green); font: inherit; font-weight: 650; text-align: start; }
+    .target:disabled { opacity: 1; cursor: default; }
+    .text-target { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; font-weight: 640; text-decoration: underline; text-underline-offset: .2em; }
+    main { padding-block: 1.35rem 1.5rem; }
+    .preview-note { color: var(--muted); font-size: .875rem; margin-top: .4rem; margin-bottom: 1.2rem; }
+    .layout { display: grid; gap: 1rem; align-items: start; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); min-width: 0; }
+    .hero { background: linear-gradient(145deg, var(--green), var(--deep)); color: var(--white); display: grid; gap: .85rem; border-color: var(--green); padding: clamp(1rem, 3vw, 1.65rem); }
+    .hero h2 { display: flex; align-items: center; gap: .55rem; }
+    .hero p { color: var(--hero-text); max-width: 40ch; }
+    .hero .primary { width: 100%; justify-content: center; min-height: 56px; border: 1px solid var(--hero-button); background: var(--hero-button); color: var(--deep); font-size: 1.12rem; font-weight: 750; }
+    .hero-meta { border-top: 1px solid var(--hero-rule); padding-top: .65rem; font-size: .875rem; color: var(--hero-text); }
+    .guidance { display: grid; gap: .65rem; }
+    .guidance > h2 { margin-block: .15rem .2rem; }
+    .guide { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .75rem; padding: .85rem .9rem .35rem; }
+    .tile-icon { display: grid; place-items: center; border-radius: .55rem; width: 2.25rem; height: 2.25rem; background: var(--tint); color: var(--green); }
+    .guide h3 { margin-block: .15rem .25rem; }
+    .guide p { color: var(--muted); font-size: .875rem; }
+    .guide .text-target { font-size: .875rem; }
+    .case { display: grid; gap: .7rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+    .stats div { min-width: 0; background: var(--tint); border-radius: .55rem; padding: .6rem .45rem; }
+    .stats dt { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+    .stats dd { font-size: 1.45rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .case .target { justify-self: start; }
+    .trust { margin-top: 1rem; background: var(--tint); border: 1px solid var(--line); border-radius: .8rem; padding: .8rem 1rem; }
+    .trust ul { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+    .trust li { display: flex; align-items: flex-start; gap: .5rem; color: var(--green); font-size: .875rem; font-weight: 620; }
+    .trust .icon { width: 1rem; height: 1rem; margin-top: .15rem; }
+    .footer { color: var(--muted); border-top: 1px solid var(--line); padding-block: .85rem 1.2rem; font-size: .875rem; }
+    summary { cursor: pointer; }
+    .source-list { margin: 0; padding-inline-start: 1.25rem; }
+    .source-list li { padding-block: .35rem; }
+    .source-list li:target { font-weight: 750; }
+    @media (min-width: 900px) {
+      main { padding-block: 2rem; }
+      .layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 1.4rem; }
+      .hero { grid-column: 1; grid-row: 1; }
+      .guidance { grid-column: 2; grid-row: 1 / span 2; }
+      .case { grid-column: 1; grid-row: 2; }
+      .trust ul { grid-template-columns: 1.2fr 1.2fr .8fr; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .card { animation: arrive 180ms ease-out both; }
+      .target:not(:disabled), .text-target { transition: color 120ms ease, background-color 120ms ease, transform 120ms ease; }
+      .target:not(:disabled):active, .text-target:active { transform: translateY(1px); }
+      @keyframes arrive { from { opacity: .72; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="brand-icon" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 4.7-3.2 8-8 10-4.8-2-8-5.3-8-10V6z"/><path d="M12 8v4l2.5 1.5"/></symbol>
+    <symbol id="language-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4.5 4 13.5 0 18-4-4.5-4-13.5 0-18z"/></symbol>
+    <symbol id="phone-icon" viewBox="0 0 24 24"><path d="m4 4 4-1 3 5-2.5 2.5a14 14 0 0 0 5 5L16 13l5 3-1 4c-.3 1-1.3 1.5-2.5 1.3C9.7 20 4 14.3 2.7 6.5 2.5 5.3 3 4.3 4 4z"/></symbol>
+    <symbol id="bank-icon" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5H3zm1 12h16M6 10v7m6-7v7m6-7v7"/></symbol>
+    <symbol id="portal-icon" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h6"/></symbol>
+    <symbol id="check-icon" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+
+  <header class="header">
+    <div class="shell">
+      <span class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#brand-icon"/></svg></span>GoldenHour</span>
+      <button class="target" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#language-icon"/></svg>Language</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <h1>Report financial fraud</h1>
+    <p class="preview-note">Design preview · example case · rule values are placeholders</p>
+    <div class="layout">
+      <section class="card hero" aria-labelledby="hero-title">
+        <h2 id="hero-title"><svg class="icon" aria-hidden="true"><use href="#phone-icon"/></svg>Call the fraud helpline</h2>
+        <p>You can call without filling in details here.</p>
+        <button class="target primary" type="button" disabled>Call [verified helpline]</button>
+        <p class="hero-meta">Verified on [date from helpline rule]</p>
+      </section>
+
+      <section class="guidance" aria-labelledby="next-title">
+        <h2 id="next-title">What to do next</h2>
+        <article class="card guide">
+          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#phone-icon"/></svg></div>
+          <div><h3>Call [verified helpline]</h3><p>Use the helpline to report financial fraud.</p><a class="text-target" href="#source-call" aria-label="Official source for the helpline, preview">Official source</a></div>
+        </article>
+        <article class="card guide">
+          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#bank-icon"/></svg></div>
+          <div><h3>Tell your bank</h3><p>[Guidance for the applicable bank and transaction]</p><a class="text-target" href="#source-bank" aria-label="Official source for bank guidance, preview">Official source</a></div>
+        </article>
+        <article class="card guide">
+          <div class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#portal-icon"/></svg></div>
+          <div><h3>Complete the portal complaint</h3><p>[Timing from the verified rule, if you received the applicable acknowledgement SMS]</p><a class="text-target" href="#source-portal" aria-label="Official source for the portal complaint, preview">Official source</a></div>
+        </article>
+      </section>
+
+      <section class="card case" aria-labelledby="case-title">
+        <h2 id="case-title">Your case</h2>
+        <dl class="stats">
+          <div><dt>Items saved</dt><dd>2</dd></div>
+          <div><dt>Details confirmed</dt><dd>3</dd></div>
+          <div><dt>Details remaining</dt><dd>1</dd></div>
+        </dl>
+        <button class="target" type="button" disabled>Review evidence</button>
+      </section>
+    </div>
+
+    <section class="trust" aria-label="Privacy and access">
+      <ul>
+        <li><svg class="icon" aria-hidden="true"><use href="#check-icon"/></svg>Saved in this device’s browser profile</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#check-icon"/></svg>GoldenHour does not send case evidence</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#check-icon"/></svg>No account needed</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <p>Not legal advice. Documents are drafts.</p>
+      <details>
+        <summary class="text-target">Sources</summary>
+        <ul class="source-list">
+          <li id="source-call">GH-01 · Helpline source placeholder</li>
+          <li id="source-bank">GH-03 · Applicable bank guidance source placeholder</li>
+          <li id="source-portal">GH-04, GH-06, GH-09 · Portal and applicable completion sources</li>
+          <li>GH-26 · Tracking source for an eligible complaint</li>
+        </ul>
+      </details>
+    </div>
+  </footer>
+</body>
+</html>

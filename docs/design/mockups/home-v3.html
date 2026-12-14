@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoldenHour · Home design preview v3</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf7ef;
+      --surface: #fffdf8;
+      --ink: #192e26;
+      --muted: #455c51;
+      --forest: #123c30;
+      --deep: #092d23;
+      --sage: #e2eddf;
+      --sage-strong: #396853;
+      --rule: #c7d3c6;
+      --control-line: #607c6d;
+      --amber: #f8e7c5;
+      --amber-ink: #5d411c;
+      --focus: #923e15;
+      --shadow: 0 4px 14px #19392c0c;
+      --raised: 0 7px 18px #19392c18;
+      font: 1rem/1.5 system-ui, "Noto Sans Devanagari", "Noto Sans Kannada", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 95% 25%, #e8efdf, transparent 37rem), var(--paper);
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.13; }
+    a { color: var(--forest); }
+    button { font: inherit; }
+    button:disabled { opacity: 1; cursor: default; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    .shell { width: min(100% - 2rem, 70rem); margin-inline: auto; }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--rule); }
+    .topbar .shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem;
+      min-height: 4.5rem;
+    }
+    .brand { display: flex; align-items: center; gap: .6rem; color: var(--forest); font-weight: 780; font-size: 1.15rem; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: .65rem;
+      background: var(--forest);
+      color: #e5efba;
+    }
+    .target, .text-target {
+      min-height: 48px;
+      min-width: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .6rem .85rem;
+      font-weight: 650;
+    }
+    .target {
+      border: 1px solid var(--control-line);
+      border-radius: .75rem;
+      background: var(--surface);
+      color: var(--forest);
+      text-align: center;
+    }
+    .text-target { padding-inline: .1rem; text-underline-offset: .2em; }
+    main { padding-bottom: 1.5rem; }
+    .preview { color: var(--muted); font-size: .82rem; padding-block: .7rem; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      background: linear-gradient(122deg, #eff3e5 0%, #e4efdf 63%, #cfded1 100%);
+      border: 1px solid var(--rule);
+      border-radius: 1.55rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      padding: clamp(1.15rem, 3vw, 2.5rem);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { width: 29rem; height: 29rem; right: -10rem; top: -17rem; background: #f8f3df; opacity: .65; }
+    .hero::after { width: 20rem; height: 20rem; right: -12rem; bottom: -16rem; border: 1px solid #9bb5a2; }
+    .hero-copy { position: relative; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      color: var(--forest);
+      font-size: .76rem;
+      font-weight: 780;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .eyebrow::before { content: ""; width: 1.2rem; border-top: 2px solid var(--sage-strong); }
+    .hero h1 {
+      max-width: 12ch;
+      font-size: clamp(2.15rem, 5.5vw, 4.1rem);
+      font-weight: 790;
+      letter-spacing: -.045em;
+      margin-block: .45rem .55rem;
+    }
+    .reassure { max-width: 24ch; font-size: clamp(.96rem, 1.8vw, 1.1rem); color: var(--muted); }
+    .hero-art {
+      position: absolute;
+      z-index: -1;
+      width: clamp(106px, 35%, 165px);
+      height: auto;
+      right: .35rem;
+      top: 2rem;
+      pointer-events: none;
+    }
+    .call-frame { position: relative; display: flex; width: fit-content; margin-block: 1.2rem .6rem; }
+    .call-frame::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--forest); border-radius: 999px; opacity: 0; pointer-events: none; }
+    .primary {
+      min-height: 60px;
+      padding-inline: 1.25rem;
+      border-color: var(--forest);
+      border-radius: 999px;
+      background: var(--forest);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 750;
+      box-shadow: 0 3px 7px #123c302b;
+    }
+    .verified, .trust { color: var(--muted); font-size: .82rem; }
+    .trust { display: flex; gap: .5rem; align-items: flex-start; padding: .7rem .25rem .9rem; }
+    .trust .icon { width: 1rem; height: 1rem; margin-top: .14rem; color: var(--forest); }
+    .layout, .case-and-evidence, .steps { display: grid; gap: .85rem; align-content: start; }
+    .case-and-evidence { min-width: 0; }
+    .panel {
+      min-width: 0;
+      padding: 1rem;
+      border: 1px solid var(--rule);
+      border-radius: 1.15rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .panel h2, .steps > h2 { font-size: 1.3rem; font-weight: 760; letter-spacing: -.025em; }
+    .steps > h2 { padding: .15rem .15rem 0; }
+    .step-card { padding: .45rem .85rem .25rem; }
+    .step-trigger {
+      display: grid;
+      grid-template-columns: 2.85rem minmax(0, 1fr) 1rem;
+      align-items: center;
+      gap: .7rem;
+      min-height: 62px;
+      border-radius: .65rem;
+      padding: .35rem .2rem;
+      list-style: none;
+      cursor: pointer;
+    }
+    .step-trigger::-webkit-details-marker { display: none; }
+    .step-trigger strong { display: block; line-height: 1.25; font-size: 1rem; }
+    .step-trigger .chevron { width: 1rem; height: 1rem; color: var(--forest); }
+    .step-card details[open] .chevron { transform: rotate(90deg); }
+    .step-line, .conditions { display: block; font-size: .85rem; color: var(--muted); margin-top: .15rem; }
+    .tile {
+      display: grid;
+      place-items: center;
+      width: 2.85rem;
+      height: 2.85rem;
+      border-radius: .8rem;
+      background: var(--sage);
+      color: var(--forest);
+    }
+    .tile .icon { width: 1.65rem; height: 1.65rem; }
+    .step-card .text-target, .conditions { margin-inline-start: 3.75rem; }
+    .step-card .text-target { font-size: .82rem; }
+    .case-content { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-block: .75rem; }
+    .case-ring { width: 4.45rem; height: 4.45rem; flex: none; }
+    .case-ring text { font: 750 16px system-ui, sans-serif; fill: var(--forest); }
+    .case-status { display: grid; gap: .3rem; justify-items: start; }
+    .progress-label { font-weight: 700; }
+    .attention {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .25rem .5rem;
+      border-radius: .5rem;
+      background: var(--amber);
+      color: var(--amber-ink);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .attention .icon { width: 1rem; height: 1rem; }
+    .evidence {
+      border: 1.5px dashed var(--control-line);
+      background: #fbfaf2;
+      display: grid;
+      grid-template-columns: 2.9rem minmax(0, 1fr);
+      align-items: center;
+      gap: .65rem;
+    }
+    .evidence-art { display: block; width: 2.9rem; height: 2.9rem; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; grid-column: 1 / -1; }
+    .choices .target { padding-inline: .4rem; }
+    .choices .icon { width: 1rem; height: 1rem; }
+    .footer { color: var(--muted); border-top: 1px solid var(--rule); padding-block: .85rem 1.2rem; font-size: .875rem; }
+    .footer summary { cursor: pointer; }
+    .sources { margin: 0; padding-inline-start: 1.25rem; }
+    .sources li { padding-block: .25rem; }
+    .sources li:target { font-weight: 750; }
+
+    @media (max-width: 410px) {
+      .hero h1 { max-width: 10ch; }
+      .reassure { max-width: 20ch; }
+      .call-frame, .primary { width: 100%; }
+    }
+    @media (min-width: 900px) {
+      .preview { padding-block: .85rem; }
+      .hero { min-height: 22rem; }
+      .hero-art { width: 41%; max-width: 25rem; top: 50%; transform: translateY(-50%); right: 2.2rem; }
+      .layout { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: 1.15rem; }
+      .case-and-evidence { grid-column: 1; grid-row: 1; }
+      .steps { grid-column: 2; grid-row: 1; }
+      .panel { padding: 1.05rem 1.25rem; }
+      .step-card { padding-block: .5rem .35rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .call-frame::after { animation: call-pulse 1.5s ease-out 2; }
+      .step-card { transition: transform 150ms ease, box-shadow 150ms ease; }
+      .step-card:hover { transform: translateY(-2px); box-shadow: var(--raised); }
+      .step-card:active { transform: translateY(1px); box-shadow: var(--shadow); }
+      @keyframes call-pulse {
+        from { transform: scale(1); opacity: .38; }
+        to { transform: scale(1.045, 1.2); opacity: 0; }
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="brand-icon" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 4.7-3.2 8-8 10-4.8-2-8-5.3-8-10V6z"/><path d="M12 8v4l2.5 1.5"/></symbol>
+    <symbol id="language-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4.5 4 13.5 0 18-4-4.5-4-13.5 0-18z"/></symbol>
+    <symbol id="phone-icon" viewBox="0 0 24 24"><path d="m4 4 4-1 3 5-2.5 2.5a14 14 0 0 0 5 5L16 13l5 3-1 4c-.3 1-1.3 1.5-2.5 1.3C9.7 20 4 14.3 2.7 6.5 2.5 5.3 3 4.3 4 4z"/></symbol>
+    <symbol id="lock-icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="attention-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></symbol>
+    <symbol id="bank-icon" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5H3zm1 12h16M6 10v7m6-7v7m6-7v7"/></symbol>
+    <symbol id="portal-icon" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h6"/></symbol>
+    <symbol id="photo-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-4 4 3 4-5 3 3"/></symbol>
+    <symbol id="chevron-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+
+  <header class="topbar"><div class="shell">
+    <span class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#brand-icon"/></svg></span>GoldenHour</span>
+    <button type="button" class="target" disabled><svg class="icon" aria-hidden="true"><use href="#language-icon"/></svg>Language</button>
+  </div></header>
+
+  <main class="shell">
+    <p class="preview">Design preview · sample case and rule placeholders</p>
+    <section class="hero" aria-labelledby="home-title">
+      <svg class="hero-art" viewBox="0 0 340 265" aria-hidden="true" focusable="false">
+        <ellipse cx="170" cy="132" rx="149" ry="115" fill="#f2f3df"/>
+        <ellipse cx="165" cy="235" rx="122" ry="9" fill="#a7c0a3" opacity=".5"/>
+        <path d="M53 229c10-25 39-37 68-35 28 2 47 13 60 35z" fill="#a2bba0"/>
+        <path d="M205 228c16-30 43-45 76-39 15 3 27 16 32 39z" fill="#b8cbb0"/>
+        <path d="M235 164c4-42 29-59 61-64-5 31-21 54-61 64Z" fill="#c7d6ad"/>
+        <path d="M222 174c10-30 33-48 67-67" fill="none" stroke="#6d9370" stroke-width="3" stroke-linecap="round"/>
+        <path d="M205 112c0 35 18 58 47 70 29-12 47-35 47-70V85c-16-5-32-14-47-24-15 10-31 19-47 24z" fill="#35664e"/>
+        <path d="M216 112c0 27 12 45 36 57 24-12 36-30 36-57V94c-13-5-25-11-36-19-11 8-23 14-36 19z" fill="#e8eece"/>
+        <path d="m236 121 10 10 20-24" fill="none" stroke="#35664e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M80 229v-42c0-25 19-48 43-52l28-5c22 4 38 14 46 37l16 62z" fill="#c38559"/>
+        <path d="m118 139 4-31 31 5 4 23c-4 12-29 19-39 3z" fill="#a86142"/>
+        <path d="M110 56c8-13 33-15 47 1 7 9 9 18 9 31l-6 5c-2 22-11 34-28 34-19 0-33-20-35-40-2-13 3-24 13-31z" fill="#bb7952"/>
+        <path d="M102 98c-6-9-12-16-10-27 3-19 14-29 31-32 18-4 34 4 40 18 3 7 3 12 2 19-11-2-24-10-28-21-5 13-16 19-32 24l4 21z" fill="#20392e"/>
+        <path d="M124 108c5 4 14 4 19-1" fill="none" stroke="#6b3927" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="148" cy="85" r="2.4" fill="#20392e"/>
+        <path d="M116 229l30-34 34-11 7-29 21 4-7 41c-2 6-6 9-12 12l-35 17z" fill="#bb7952"/>
+        <path d="m182 165 9-30a5 5 0 0 1 6-4l15 4a5 5 0 0 1 3 6l-8 29z" fill="#20392e"/>
+        <path d="m192 153 3-13 13 3-4 13z" fill="#dce9ce"/>
+        <path d="M180 185c0-8 2-16 6-24 3-6 7-10 11-9 4 1 4 5 3 9l-4 17z" fill="#bb7952"/>
+        <path d="M77 229v-20c0-13 8-21 20-21 10 0 19 6 23 16l10 25z" fill="#cf936b"/>
+      </svg>
+      <div class="hero-copy">
+        <span class="eyebrow">Start here</span>
+        <h1 id="home-title">Call the fraud helpline</h1>
+        <p class="reassure">Take it one step at a time. You can call without filling in details.</p>
+        <div class="call-frame"><button class="target primary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#phone-icon"/></svg>Call [verified helpline]</button></div>
+        <p class="verified">Verified on [rule date]</p>
+      </div>
+    </section>
+
+    <p class="trust"><svg class="icon" aria-hidden="true"><use href="#lock-icon"/></svg><span>Evidence stays in this browser. No uploads or account.</span></p>
+
+    <div class="layout">
+      <section class="steps" aria-labelledby="next-title">
+        <h2 id="next-title">Other steps to take</h2>
+        <article class="panel step-card">
+          <details>
+            <summary class="step-trigger">
+              <span class="tile"><svg class="icon" aria-hidden="true"><use href="#bank-icon"/></svg></span>
+              <span><strong>Tell your bank</strong><span class="step-line">[Verified bank guidance]</span></span>
+              <svg class="icon chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            </summary>
+            <p class="conditions">[Shown for an applicable bank and transaction]</p>
+          </details>
+          <a class="text-target" href="#source-bank" aria-label="Official source for bank guidance, preview">Official source</a>
+        </article>
+        <article class="panel step-card">
+          <details>
+            <summary class="step-trigger">
+              <span class="tile"><svg class="icon" aria-hidden="true"><use href="#portal-icon"/></svg></span>
+              <span><strong>Complete the portal complaint</strong><span class="step-line">[Verified portal guidance]</span></span>
+              <svg class="icon chevron" aria-hidden="true"><use href="#chevron-icon"/></svg>
+            </summary>
+            <p class="conditions">[Rule timing only with an applicable acknowledgement SMS]</p>
+          </details>
+          <a class="text-target" href="#source-portal" aria-label="Official source for the portal complaint, preview">Official source</a>
+        </article>
+      </section>
+
+      <div class="case-and-evidence">
+        <section class="panel" aria-labelledby="case-title">
+          <h2 id="case-title">Your case</h2>
+          <div class="case-content">
+            <svg class="case-ring" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+              <circle cx="36" cy="36" r="29" fill="none" stroke="#dce8d9" stroke-width="7"/>
+              <circle cx="36" cy="36" r="29" fill="none" stroke="#35664e" stroke-width="7" pathLength="100" stroke-dasharray="75 25" stroke-linecap="round" transform="rotate(-90 36 36)"/>
+              <text x="36" y="42" text-anchor="middle">3 / 4</text>
+            </svg>
+            <div class="case-status">
+              <p class="progress-label">3 of 4 details confirmed</p>
+              <span class="attention"><svg class="icon" aria-hidden="true"><use href="#attention-icon"/></svg>Needs review</span>
+            </div>
+          </div>
+          <button class="target" type="button" disabled>Review evidence</button>
+        </section>
+
+        <section class="panel evidence" aria-labelledby="evidence-title">
+          <svg class="evidence-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect x="4" y="4" width="40" height="40" rx="13" fill="#e2eddf"/>
+            <path d="M10 29h7l3 4h8l3-4h7v8H10z" fill="#45735a"/>
+            <path d="M15 29V15h18v14" fill="none" stroke="#45735a" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M20 21h8m-8 4h5" fill="none" stroke="#45735a" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <h2 id="evidence-title">Add evidence</h2>
+          <div class="choices">
+            <button class="target" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#photo-icon"/></svg>Screenshot</button>
+            <button class="target" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#portal-icon"/></svg>Pasted text</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><div class="shell">
+    <p>Not legal advice. Documents are drafts.</p>
+    <details>
+      <summary class="text-target">Sources</summary>
+      <ul class="sources">
+        <li>GH-01 · Helpline source placeholder</li>
+        <li id="source-bank">GH-03 · Applicable bank source placeholder</li>
+        <li id="source-portal">GH-04, GH-06, GH-09 · Portal and applicable completion sources</li>
+        <li>GH-26 · Tracking source for an eligible complaint</li>
+      </ul>
+    </details>
+  </div></footer>
+</body>
+</html>

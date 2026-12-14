@@ -747,7 +747,7 @@ export function App({
     );
   }
 
-  const report = (outOfScope = false) => (
+  const report = (outOfScope = false, fromLaunch = false) => (
     <>
       {!dial && !outOfScope && <p>{copy('call.ruleUnavailable')}</p>}
       {onlineRoute && (outOfScope ? other : alternate) ? (
@@ -787,7 +787,8 @@ export function App({
       {!outOfScope &&
         other &&
         button('report.otherCybercrime', () => go('other'))}
-      {button('common.back', () => go(outOfScope ? 'report' : 'call'))}
+      {!fromLaunch &&
+        button('common.back', () => go(outOfScope ? 'report' : 'call'))}
     </>
   );
 
@@ -922,8 +923,13 @@ export function App({
           { confirmed: 0, total: 0, pending: false },
         )
       : { confirmed: 0, total: 0, pending: false };
-  const openIntake = (kind: Original['kind']) => {
+  const selectIntakeMethod = (kind: Original['kind']) => {
     setMode(kind);
+    setPending(undefined);
+    setNotice(undefined);
+  };
+  const openIntake = (kind: Original['kind']) => {
+    selectIntakeMethod(kind);
     go(storage === 'ready' ? 'intake' : 'case');
   };
 
@@ -997,7 +1003,7 @@ export function App({
             </section>
           ) : (
             <section className="home-panel">
-              <p>{copy('call.ruleUnavailable')}</p>
+              {report(false, true)}
               {call.kind === 'source-link' && (
                 <div className="home-source">
                   <a
@@ -1010,7 +1016,6 @@ export function App({
                   {fallback('home.officialSource')}
                 </div>
               )}
-              {button('common.backToCase', () => go('case'), true)}
             </section>
           )}
           <p className="home-trust">
@@ -1027,7 +1032,9 @@ export function App({
             <div className="home-case-stack">
               <section className="home-panel" aria-labelledby="home-case-title">
                 <h2 id="home-case-title">{copy('case.title')}</h2>
-                {storage === 'unavailable' ? (
+                {storage === 'loading' ? (
+                  <p role="status">{copy('home.loading')}</p>
+                ) : storage === 'unavailable' ? (
                   <p>{copy('case.storageUnavailable')}</p>
                 ) : stored.originals.length === 0 ? (
                   <p>{copy('case.empty')}</p>
@@ -1352,11 +1359,7 @@ export function App({
                   type="radio"
                   name="method"
                   checked={kind === mode}
-                  onChange={() => {
-                    setMode(kind);
-                    setPending(undefined);
-                    setNotice(undefined);
-                  }}
+                  onChange={() => selectIntakeMethod(kind)}
                 />
                 {text(
                   kind === 'image' ? 'intake.screenshot' : 'intake.pastedText',

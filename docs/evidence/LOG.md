@@ -308,3 +308,27 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `cad73f2c580b30c364bbf19a251f5bbd0944720d`
 - Why this model/effort: Visual implementation within strict safety rules, so the default Sol at Medium.
 - Retro: The HR-2 scanner flagged inline SVG coordinates. Updated the SVG syntax and kept the scanner intact. Adjusted the mobile headline after the first capture showed it too close to the illustration.
+
+### S-024 · 2026-12-13 · P11d-review · stage:review
+
+- Branch: `stage/design/home-redesign`
+- Mode: review
+- Model / effort: `gpt-6.2-sol / High`, confirmed by the user.
+- Skills: `$review-agent` for the review, `$evidence-logger` for this draft.
+- Outcome: Invoked as `@review` on `git diff main...HEAD`. Reported five findings, three P2 and two P3. The user accepted all five.
+- Verification: Read-only review of the diff, call sites, and existing assertions. GitHub CI has not yet rerun for the follow-up fix.
+- Commits: No review commit. Reviewed through `7ae43ccb610e1efa3577cca8d73c9620e598438d`.
+- Why this model/effort: Review of a large UI change touching safety rules, so High effort
+- Retro: The review found gaps around failed imports, the unavailable-helpline fallback, pending storage, and the difference between a loader hint and visible guidance.
+
+### S-025 · 2026-12-13 · P11d-fix · stage:review
+
+- Branch: `stage/design/home-redesign`
+- Mode: standard
+- Model / effort: `gpt-6.2-sol / Medium`
+- Skills: `$evidence-logger` for this draft.
+- Outcome: Cleared stale retries when switching evidence methods from home, restored the verified portal as the primary launch fallback online, removed the hard-coded SMS instruction, added a case-loading state, and tested source-only rendering for an unverified row.
+- Verification: All five regression tests failed before the fixes and passed afterward. The exact workflow commands passed in a fresh Ubuntu clone under `/tmp`: 74 rules validated, 47 unit tests passed, the seed eval reached 100% across all eight fields, and 5 Playwright tests passed. GitHub CI has not yet rerun.
+- Commits: `fafe8202ceb5ec22a9628d92f67f31f9d68801ab`
+- Why this model/effort: Targeted bug fixes with regression tests, so Medium
+- Retro: The portal test initially inherited Node’s missing online state. Explicitly setting online and offline states made both branches testable. The unverified-rule test now checks what the user sees.

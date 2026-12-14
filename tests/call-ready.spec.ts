@@ -255,3 +255,64 @@ test('one tap to dial and offline screenshot review with persistence', async ({
     await noStorage.close();
   }
 });
+
+test('switching to paste from home clears a failed screenshot retry', async ({ page }) => {
+  await page.addInitScript(() => {
+    const add = IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add = function (...args) {
+      if (this.name === 'originals') {
+        throw new DOMException('Synthetic save failure', 'QuotaExceededError');
+      }
+      return add.apply(this, args);
+    };
+  });
+  await page.goto('/');
+  await expect(page.getByText('No evidence added yet.')).toBeVisible();
+  await page.getByRole('button', { name: 'Screenshot', exact: true }).click();
+  await page.locator('input[type=file]').setInputFiles(
+    fileURLToPath(new URL('./fixtures/synthetic-receipt.png', import.meta.url)),
+  );
+  await expect(page.getByText('Could not save this evidence.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Report financial fraud' }).click();
+  await page.getByRole('button', { name: 'Pasted text', exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'Pasted text' })).toBeChecked();
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+  await expect(page.getByRole('textbox', { name: 'Paste the relevant text' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Use pasted text' })).toBeVisible();
+});
+
+test('home keeps Call available while storage opens and shows empty only when ready', async ({ page, context }) => {
+  // An earlier database connection holds the app's version upgrade until closed.
+  const blocker = await context.newPage();
+  try {
+    await blocker.route('**/storage-test', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<title>Storage blocker</title>' }),
+    );
+    await blocker.goto('/storage-test');
+    await blocker.evaluate(() => new Promise<void>((resolve, reject) => {
+      const request = indexedDB.open('goldenhour-cases', 1);
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const connection = request.result;
+        window.addEventListener('pagehide', () => connection.close());
+        resolve();
+      };
+    }));
+
+    await page.goto('/');
+    const dial = page.getByRole('link', { name: /^Call / });
+    await expect(dial).toBeInViewport();
+    await expect(dial).toHaveAttribute('href', /^tel:\d+$/);
+    await expect(page.getByText('No evidence added yet.')).toHaveCount(0);
+    await expect(page.getByRole('status').getByText('Loading saved evidence…')).toBeVisible();
+    await blocker.close();
+
+    await expect(page.getByText('No evidence added yet.')).toBeVisible();
+    await expect(page.getByText('Loading saved evidence…')).toHaveCount(0);
+    await expect(dial).toBeInViewport();
+  } finally {
+    await blocker.close();
+  }
+});

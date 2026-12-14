@@ -118,7 +118,6 @@
   "tracker.save": "अपडेट सेव करें",
   "tracker.saved": "अपडेट सेव हुआ।",
   "tracker.followUp": "{followUpWindow} के भीतर पोर्टल शिकायत पूरी करें।",
-  "tracker.useSms": "SMS पावती नंबर इस्तेमाल करें।",
   "tracker.checkStatus": "पोर्टल की स्थिति देखें",
   "intake.prepare": "ऑफ़लाइन स्क्रीनशॉट पढ़ने की तैयारी करें",
   "intake.preparing": "स्क्रीनशॉट पढ़ने की तैयारी हो रही है…",
@@ -148,6 +147,7 @@
   "home.disclaimer": "Not legal advice. Documents are drafts.",
   "home.sources": "Sources",
   "home.progress": "{confirmed} of {total} details confirmed",
+  "home.loading": "Loading saved evidence…",
   "home.unread": "Evidence saved. No details to review yet.",
   "home.portalWindow": "Complete the portal complaint within {followUpWindow} of the acknowledgement SMS."
 }

@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { App, CallAction } from '../src/App';
 import { HomeGuidance } from '../src/home';
 import { createRuleLoader, resolveRule } from '../src/rules';
@@ -56,6 +56,30 @@ test('an unavailable or source-only phone rule exposes no dial control', () => {
   expect(markup).toContain('The verified helpline number is unavailable.');
   expect(markup).toContain('Back to case');
   expect(markup).not.toContain('tel:');
+});
+
+test('a withdrawn helpline leaves the verified portal primary online and explains offline access', () => {
+  const portalUrl = 'https://portal.example/report';
+  const portal: RuleResolution = { ...phone, value: { kind: 'url', url: portalUrl } };
+  const alternate: RuleResolution = { ...phone, value: { kind: 'text', text: 'Fixture support for portal reporting' } };
+  const rules: typeof resolveRule = (id) =>
+    id === 'GH-04' ? portal : id === 'GH-06' ? alternate : { kind: 'unavailable' };
+  vi.stubGlobal('navigator', { onLine: true });
+  try {
+    const online = renderToStaticMarkup(<App rules={rules} />);
+    expect(online).toContain('class="action primary" href="' + portalUrl + '"');
+    expect(online).not.toContain('tel:');
+    expect(online.match(/class="action primary"/g)).toHaveLength(1);
+
+    vi.stubGlobal('navigator', { onLine: false });
+    const offline = renderToStaticMarkup(<App rules={rules} />);
+    expect(offline).not.toContain(portalUrl);
+    expect(offline).toContain('The portal needs internet access.');
+    expect(offline).toMatch(/class="action primary"[^>]*><span[^>]*>Back to case/);
+    expect(offline.match(/class="action primary"/g)).toHaveLength(1);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 test.each(['hi', 'kn'] as const)(
@@ -127,7 +151,7 @@ test('the latest decision is scoped to the original and field and can revoke a c
   ).toBeUndefined();
 });
 
-test('home next steps use loader values and sources, with a reference only for unverified guidance', () => {
+function guidanceFixture() {
   const row = {
     applies_to: { description: 'Synthetic test scope' },
     source_excerpt: 'Synthetic test source',
@@ -167,20 +191,36 @@ test('home next steps use loader values and sources, with a reference only for u
       },
     ],
   });
-  const props = {
+  return {
     locale: 'en' as const,
     context: { asOf: '2026-12-13' },
     call: phone,
     rules,
   };
+}
+
+test('verified next steps use loader values and sources without adding an SMS instruction', () => {
+  const props = guidanceFixture();
   const guidance = renderToStaticMarkup(<HomeGuidance {...props} />);
   expect(guidance).toContain('Synthetic bank instruction');
   expect(guidance).toContain('https://bank.example/rule');
   expect(guidance).toContain('17 hours');
   expect(guidance).toContain('https://portal.example/rule');
+  expect(guidance).not.toContain('Use your SMS acknowledgement number.');
+});
+
+test('unverified next steps show their official source without guidance or timing', () => {
+  const props = guidanceFixture();
+  const guidance = renderToStaticMarkup(<HomeGuidance {...props} />);
   const references = renderToStaticMarkup(<HomeGuidance {...props} footer />);
   expect(references).toContain('https://tracking.example/reference');
-  expect(guidance + references).not.toContain('Withheld tracking instruction');
+  const trackingCard = guidance
+    .split('</article>')
+    .find((card) => card.includes('Complaint tracking'));
+  expect(trackingCard).toBeDefined();
+  expect(trackingCard).toContain('href="https://tracking.example/reference"');
+  expect(trackingCard).toContain('Official source');
+  expect(trackingCard).not.toMatch(/<details|<p(?:[ >])|\bwithin\b|\bhours?\b|Withheld tracking instruction/);
 });
 
 test('the live home has source references for conditional rules without case context', () => {

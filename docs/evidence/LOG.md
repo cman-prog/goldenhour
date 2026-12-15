@@ -344,3 +344,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `51a46fb3ae81db47621fbf2260c9b07811f64cd1`
 - Why this model/effort: Integrity and privacy logic, so High effort.
 - Retro: The initial `fflate` pin triggered an npm advisory. Upgraded to `0.8.4` and reran the full Linux workflow before committing.
+
+### S-027 · 2026-12-15 · P23 · stage:ship
+
+- Branch: `stage/ship/deploy`
+- Mode: standard
+- Model / effort: `gpt-6.2-sol / Medium`
+- Skills: `$evidence-logger` for this draft.
+- Outcome: Adopted GitHub Pages, added the deployment and public verification workflow, and delivered the sample receipt and README.
+- Verification: All nine CI commands passed in a fresh Ubuntu clone. Chromium verified first-visit setup, the `/goldenhour/` service-worker scope, cached OCR, and zero network requests after setup. Public deployment remains pending. The proposed URL returned HTTP 404.
+- Commits: `79d28bb07b1868889622789d6db754075448e037`
+- Why this model/effort: Deployment and documentation with clear checks, so the default Sol at Medium.
+- Retro: The first Playwright run rejected the JSON fixture import. Adding Node’s JSON import attribute resolved it before the full Linux run.

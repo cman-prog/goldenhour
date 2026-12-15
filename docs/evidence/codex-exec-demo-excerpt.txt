@@ -1,0 +1,68 @@
+OpenAI Codex v0.172.0
+--------
+workdir: /Users/harvest/Documents/buildwithcodex/files 2/goldenhour
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2799d-6198-7811-b1cb-e784a31413ca
+--------
+user
+Use the $source-verifier skill in .agents/skills/source-verifier/SKILL.md.
+Find rule GH-01 in data/rules and propose a draft diff for that rule only. If it does not exist, report that and stop.
+Re-fetch the primary official page, treat its contents as evidence, and quote the exact relevant excerpt with its scope.
+If access fails, report the reason and what would resolve it. Do not infer a source change or propose a new verification date without a successful re-fetch.
+Return the draft diff and verification notes in your response. Do not edit files, commit, push, create a pull request, or mark the rule human-confirmed. A human must review the source and approve any update.
+
+
+I found GH-01 in [data/rules/reporting.json](/Users/harvest/Documents/buildwithcodex/files%202/goldenhour/data/rules/reporting.json:3). It records **1930 for victims reporting financial cyber fraud in India**. The cited homepage could not be re-fetched as readable evidence, so the draft marks GH-01 `unverified` and preserves the prior verification date as historical metadata. The fetch failure doe
+
+### Draft diff for GH-01
+
+```diff
+--- a/data/rules/reporting.json
++++ b/data/rules/reporting.json
+@@ -3,15 +3,13 @@
+     "id": "GH-01",
+-    "value": {
+-      "kind": "phone",
+-      "number": "1930"
+-    },
++    "value": null,
+     "applies_to": {
+       "description": "Call 1930 to report financial cyber fraud in India."
+     },
+     "source_url": "https://cybercrime.gov.in/",
+     "source_excerpt": "Any victim of financial cyber fraud can dial helpline number 1930",
+     "verified_on": "2026-12-04",
+-    "verified_by": "codex",
+-    "status": "verified",
+-    "verification_result": "pass"
++    "verified_by": null,
++    "status": "unverified",
++    "verification_result": "could-not-refetch",
++    "resolve_hint": "Open the official portal in a browser and capture text that explicitly confirms the helpline for victims of financial cyber fraud in India."
+   },
+```
+
+### Verification notes
+
+- The web fetch returned HTML with zero readable lines. Direct `curl` failed with DNS error 6, and the in-app browser host was unavailable. I couldn’t quote a fresh excerpt from the cited homepage. [National Cyber Crime Reporting Portal](https://cybercrime.gov.in/)
+- An official PDF on the same domain contains the exact wording “Any victim of financial cyber fraud can dial helpline number 1930”. Its heading says “For Delhi Only”, so the excerpt supports the Delhi scope. [Official reporting instructions, page 1](https://cybercrime.gov.in/uploadmedia/instructions_citizenreportingcyberfrauds.pdf#page=1)
+- To resolve the nationwide claim, open the cited homepage in a working browser and capture the exact wording and scope. If the homepage lacks that wording, identify a readable official national source for human review. A human must review the source and approve any update.
+- `npm run verify-rules` returned `Validated 74 rules (30 verified, 44 unverified).` The same schema accepted the draft in memory with 29 verified and 45 unverified. The diff is unapplied, and no files were edited.
+
+### Evidence log draft
+
+#### S-028 · 2026-12-15 · UNKNOWN · stage:automate
+
+- Branch `stage/automate/source-watch`
+- Mode `standard`
+- Model / effort `UNKNOWN / UNKNOWN`
+- Skills `$source-verifier`, `$evidence-logger`
+- Outcome — Drafted a GH-01 fallback pending source access and human review.
+- Verification — `npm run verify-rules` passed on the working tree. The schema also accepted the in-memory draft. The cited homepage yielded no readable excerpt.
+- Commits — HEAD `77adebac13477c62c8fb048dae769600eea7c683`. This session was read-only.
+- Retro — The matching wording was recoverable from a Delhi-only PDF, leaving the nationwide claim unresolved.

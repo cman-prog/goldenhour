@@ -5,3 +5,4 @@ test-results/
 .env
 .env.*
 .DS_Store
+docs/evidence/codex-exec-demo.txt

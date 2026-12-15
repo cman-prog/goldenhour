@@ -356,3 +356,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `79d28bb07b1868889622789d6db754075448e037`
 - Why this model/effort: Deployment and documentation with clear checks, so the default Sol at Medium.
 - Retro: The first Playwright run rejected the JSON fixture import. Adding Node’s JSON import attribute resolved it before the full Linux run.
+
+### S-028 · 2026-12-15 · P24 · stage:automate
+
+- Branch: `stage/automate/source-watch`
+- Mode: goal
+- Model / effort: `gpt-6.2-sol / Medium`
+- Skills: `$source-verifier` for the local review wrapper, `$evidence-logger` for this draft.
+- Outcome: Added the verified-source inventory, Playwright watcher, weekly and manual issue workflow, local draft-update wrapper, and CLI transcript excerpt.
+- Verification: The live dry run found 29 of 30 excerpts present. GH-13 was `could-not-check`. A deliberate change to a temporary GH-01a excerpt reported `changed`, then `present` after restoration. All nine CI commands passed in a fresh Ubuntu clone. The user ran `scripts/propose-rule-update.sh GH-01` locally with Codex CLI `v0.172.0`, using `gpt-6.2-sol` at medium effort in a read-only sandbox without working network access. The CLI drafted a downgrade of GH-01 to `unverified` because it could not fetch the cited page. The draft was not applied, and `data/rules` was unchanged. The demo identified the same wording in an official PDF scoped to Delhi only. GH-01’s nationwide scope remains for human review. The committed demo is an excerpt of the CLI transcript.
+- Commits: `85cff7c8a70cd8f984e9918e679af78b458081c2`
+- Why this model/effort: Tooling with clear checks, so Sol at Medium
+- Retro: The first run missed collapsed FAQ text and misread nested markup. Reading the rendered document fixed both. MyUPI remains `could-not-check`. The Codex draft stayed unapplied because the fetch failure reflected a sandbox limitation and did not establish a source change.

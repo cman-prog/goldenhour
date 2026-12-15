@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { prepareScreenshotExtractor } from './extract/screenshots';
+import { prepareOfflineRelease } from './offline';
 import { Text, type Locale } from './messages';
 import './app.css';
 
@@ -40,11 +40,7 @@ function Preparation() {
             onClick={async () => {
               setState('busy');
               try {
-                await prepareScreenshotExtractor({ installMissing: true });
-                await navigator.serviceWorker.register(
-                  new URL('sw.js', window.location.href),
-                );
-                await navigator.serviceWorker.ready;
+                await prepareOfflineRelease();
                 setState('ready');
               } catch {
                 setState('error');

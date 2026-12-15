@@ -32,6 +32,8 @@ import {
   type ReviewField,
 } from './review-fields';
 import { resolveRule } from './rules';
+import { prepareOfflineRelease } from './offline';
+import sampleReceipt from '../evals/demo/sample-receipt.json';
 import { downloadPack, preparePack } from './evidence-pack/download';
 import { HeroArt, HomeGuidance, HomeIcon } from './home';
 import './app.css';
@@ -272,6 +274,7 @@ export function App({
 }) {
   const [screen, setScreen] = useState<Screen>('call');
   const [locale, setLocale] = useState(initialLocale);
+  const [offline, setOffline] = useState<'preparing' | 'ready' | 'unavailable' | null>(null);
   const [languageDraft, setLanguageDraft] = useState<Locale>(initialLocale);
   const [stored, setStored] = useState<Snapshot>(emptyCase);
   const [storage, setStorage] = useState<'loading' | 'ready' | 'unavailable'>(
@@ -333,6 +336,17 @@ export function App({
       window.removeEventListener('offline', sync);
     };
   }, []);
+  useEffect(() => {
+    if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+    let current = true;
+    setOffline('preparing');
+    void prepareOfflineRelease().then(
+      () => { if (current) setOffline('ready'); },
+      () => { if (current) setOffline('unavailable'); },
+    );
+    return () => { current = false; };
+  }, []);
+
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -1082,6 +1096,14 @@ export function App({
             <HomeIcon name="lock" />
             {copy('home.trust')}
           </p>
+          {offline && (
+            <p className="provenance" role="status">
+              {copy(
+                offline === 'ready' ? 'offline.ready' :
+                offline === 'preparing' ? 'offline.preparing' : 'offline.unavailable',
+              )}
+            </p>
+          )}
           <div className="home-layout">
             <HomeGuidance
               locale={locale}
@@ -1185,6 +1207,18 @@ export function App({
                   {button('intake.screenshot', () => openIntake('image'))}
                   {button('intake.pastedText', () => openIntake('text'))}
                 </div>
+                {button(
+                  'demo.action',
+                  () => {
+                    openIntake('text');
+                    setPaste(sampleReceipt.input);
+                    setNotice({ key: 'demo.notice' });
+                  },
+                  false,
+                  undefined,
+                  storage !== 'ready',
+                  'quiet',
+                )}
               </section>
             </div>
           </div>

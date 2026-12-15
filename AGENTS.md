@@ -39,7 +39,7 @@ Optimise for calm, speed, and not making things worse.
 
 ## 4. Stack (defaults; change only through an ADR in `docs/adr/`)
 
-Use strict TypeScript, React, Vite and `vite-plugin-pwa`. Store cases locally with Dexie (IndexedDB). Prepare same-origin Tesseract.js assets for offline use and start the worker on demand. Use Web Crypto SHA-256 and `fflate` for evidence packs. V1 drafts use UTF-8 text and browser print. Use typed JSON i18n (en, hi, kn), Vitest, Playwright, axe-core, ESLint, Prettier and GitHub Actions. Serve static releases on Cloudflare Pages. The [architecture and decision records](docs/architecture.md) define these choices and the deferred optional LLM adapter.
+Use strict TypeScript, React, Vite and `vite-plugin-pwa`. Store cases locally with Dexie (IndexedDB). Prepare same-origin Tesseract.js assets for offline use and start the worker on demand. Use Web Crypto SHA-256 and `fflate` for evidence packs. V1 drafts use UTF-8 text and browser print. Use typed JSON i18n (en, hi, kn), Vitest, Playwright, axe-core, ESLint, Prettier and GitHub Actions. Serve static releases on GitHub Pages via GitHub Actions, as described in ADR 007. The [architecture and decision records](docs/architecture.md) define these choices and the deferred optional LLM adapter.
 
 ## 5. Commands
 

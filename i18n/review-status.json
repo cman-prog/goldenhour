@@ -1,5 +1,25 @@
 {
   "hi": {
+    "offline.preparing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "offline.ready": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "offline.unavailable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "demo.action": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "demo.notice": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "pack.action": {
       "needs_native_review": true,
       "safety_critical": true
@@ -580,6 +600,26 @@
     }
   },
   "kn": {
+    "offline.preparing": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "offline.ready": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "offline.unavailable": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "demo.action": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "demo.notice": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "pack.action": {
       "needs_native_review": true,
       "safety_critical": true

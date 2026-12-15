@@ -16,8 +16,8 @@ test('extracts a synthetic screenshot and pasted text after going offline withou
       'utf8',
     ),
   );
-  const entry = '/' + manifest['src/extract/index.ts'].file;
-  await page.goto('/');
+  const entry = './' + manifest['src/extract/index.ts'].file;
+  await page.goto('./');
   const rejectedWhileUnprepared = await page.evaluate(async (entry) => {
     const { prepareScreenshotExtractor } = (await import(
       entry

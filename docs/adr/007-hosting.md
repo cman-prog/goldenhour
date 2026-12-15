@@ -2,18 +2,20 @@
 
 Draft — review before sending
 
-**Status** Accepted for the GoldenHour architecture on 6 December 2026.
+**Status** Accepted on 6 December 2026. Updated on 15 December 2026 to adopt GitHub Pages for the public release.
 
 ## Decision
 
-Serve the static release over HTTPS on Cloudflare Pages. GitHub Actions builds the shell, public rules, reviewed messages and versioned OCR assets from reviewed repository inputs. Keep all runtime assets on the release origin. Use Pages static response headers for a restrictive CSP, no-referrer, MIME sniffing protection, denied framing and a permissions policy that disables unused device features. Limit script, worker and connection sources to the release’s needs, and test the minimum WASM permission required by the selected build. Block forms, unsolicited external connections and third-party scripts. [Cloudflare Pages headers](https://developers.cloudflare.com/pages/configuration/headers/)
+Serve the static production build over HTTPS using GitHub Pages and GitHub Actions. Publish the checked `dist/` artifact from `main`. The workflow reads the site's base path from the Pages configuration and supplies it to Vite. The service worker, manifest, shell and OCR assets use that same path. Keep all runtime assets on the release origin. [GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
-Use immutable content-addressed asset URLs and a revalidatable entry document and service worker. Stage a complete release cache before activation. Keep the current release available to open clients until a coordinated reload, then remove unused public caches. Never cache case requests or provider traffic. An offline-ready session resolves assets from its installed release with no network fallback. Updates occur during a separate online preparation or user-initiated refresh. User-selected portal navigation and dialling are explicit external handoffs.
+On the first online visit, install the service worker and cache the public shell, OCR worker, core and language models. The Call action remains usable while setup runs. The home screen reports when offline setup is complete. OCR reads the prepared assets from Cache Storage. The app makes no routine network requests once setup is complete. An explicit portal navigation or dial action hands off to another service. The app does not put case material in the public cache.
+
+Use the host's static caching policy for the entry point and service worker, and Vite's content-addressed URLs for bundled assets. A new service worker installs its own precache and waits for existing clients before activation. The initial app load can prepare missing public OCR assets on an online visit.
 
 ## Alternatives and reasons for rejection
 
-GitHub Pages would need a different approach to the chosen response-header policy. Vercel static hosting is viable, but a second hosting integration adds release and verification work. Pages Functions and server rendering would introduce an unnecessary execution boundary.
+Cloudflare Pages offers configurable response headers, but this release uses the repository's existing GitHub hosting and workflow access. GitHub Pages cannot apply a Cloudflare `_headers` file or this project's own response-header rules. The app sets a CSP and no-referrer policy in both entry documents. Response-header controls such as `frame-ancestors` and Permissions-Policy are unavailable with this setup. Projects under the same `github.io` origin share an origin-level trust boundary even when their paths and service-worker scopes differ. Vercel adds another hosting account and integration. Server rendering and functions add an execution boundary that the app does not need.
 
 ## Consequences and verification
 
-The host sees ordinary static request metadata. Publish no analytics or case endpoints. For rollback, build a corrected release with compatible storage readers and current reviewed rules so a rollback cannot revive a withdrawn destination. Test interrupted installation, offline first OCR, stale tabs, rollback and response headers on deployed assets. Apply T-017, T-018 and T-024.
+The host sees public asset request metadata. Publish only static app assets with no analytics or case endpoint. GitHub Actions checks the artifact under its configured base path before publishing. A separate job opens the deployed HTTPS URL, verifies the scoped service worker and cached assets, reloads offline, and runs the sample and screenshot flows. For rollback, publish a corrected build with compatible storage readers and current reviewed rules. Keep interrupted installation, stale tabs and rollback in the release checklist. Apply T-017, T-018 and T-024.

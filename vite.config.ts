@@ -3,7 +3,11 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const base = '/' + (process.env.GOLDENHOUR_BASE_PATH ?? '').split('/').filter(Boolean).join('/');
+const releaseBase = base === '/' ? base : base + '/';
+
 export default defineConfig({
+  base: releaseBase,
   build: {
     manifest: true,
     rollupOptions: {
@@ -23,13 +27,22 @@ export default defineConfig({
       manifest: {
         name: 'GoldenHour',
         short_name: 'GoldenHour',
+        id: './',
         start_url: './',
+        scope: './',
         display: 'standalone',
+        background_color: '#faf7ef',
+        theme_color: '#123e32',
+        icons: [
+          { src: 'icons/192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/512.png', sizes: '512x512', type: 'image/png' },
+        ],
       },
       workbox: {
-        globPatterns: ['**/*.{html,js,css,webmanifest}'],
+        globPatterns: ['**/*.{html,js,css,webmanifest,png}'],
         globIgnores: ['**/worker.min-*.js', '**/tesseract-core-*.js'],
-        navigateFallback: 'index.html',
+        clientsClaim: true,
+        navigateFallback: releaseBase + 'index.html',
       },
     }),
   ],

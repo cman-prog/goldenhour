@@ -14,7 +14,7 @@ GoldenHour’s first screen can open Call-Ready from an empty case. The shell ne
 | [Optional language model](adr/004-optional-llm.md) | Deterministic v1. Reserve a future opt-in wording adapter with an allowlisted text payload. |
 | [Language and review](adr/005-i18n.md) | Typed English, Hindi and Kannada messages with per-string review and English fallback. |
 | [Evidence pack](adr/006-evidence-pack.md) | Versioned ZIP. Hash the exact bytes of each payload and expose an independent verifier. |
-| [Hosting](adr/007-hosting.md) | Static HTTPS on Cloudflare Pages. Install versioned public assets separately from case work. |
+| [Hosting](adr/007-hosting.md) | Static HTTPS on GitHub Pages via GitHub Actions. Install versioned public assets separately from case work. |
 
 ## Module boundaries
 

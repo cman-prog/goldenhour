@@ -41,14 +41,14 @@ test('downloads chosen originals offline, preserves review status and excludes p
   context,
 }, testInfo) => {
   test.setTimeout(90000);
-  await page.goto('/prepare.html');
+  await page.goto('prepare.html');
   await page
     .getByRole('button', { name: 'Prepare offline screenshot reading' })
     .click();
   await expect(
     page.getByText('Screenshot reading is ready offline.'),
   ).toBeVisible({ timeout: 45000 });
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByText('No evidence added yet.')).toBeVisible();
   const requests: string[] = [];
   context.on('request', (request) => {

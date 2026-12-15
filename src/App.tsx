@@ -8,10 +8,12 @@ import {
 } from 'react';
 import {
   addOriginal,
+  assertCaseRevision,
   CaseConflict,
   emptyCase,
   latestDecision,
   loadCase,
+  readExportSnapshot,
   saveDecision,
   saveReading,
   type Original,
@@ -30,6 +32,7 @@ import {
   type ReviewField,
 } from './review-fields';
 import { resolveRule } from './rules';
+import { downloadPack, preparePack } from './evidence-pack/download';
 import { HeroArt, HomeGuidance, HomeIcon } from './home';
 import './app.css';
 
@@ -41,6 +44,7 @@ type Screen =
   | 'report'
   | 'other'
   | 'case'
+  | 'export'
   | 'intake'
   | 'review';
 const contactKeys = ['prep.name', 'prep.mobile', 'prep.address'] as const;
@@ -283,6 +287,9 @@ export function App({
   const [paste, setPaste] = useState('');
   const [pending, setPending] = useState<Import>();
   const [activeOriginal, setActiveOriginal] = useState('');
+  const [packSelection, setPackSelection] = useState<string[]>([]);
+  const [exporting, setExporting] = useState(false);
+  const packJob = useRef<AbortController | null>(null);
   const [reading, setReading] = useState(false);
   const [writing, setWriting] = useState(false);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
@@ -321,6 +328,7 @@ export function App({
     return () => {
       live = false;
       job.current?.abort();
+      packJob.current?.abort();
       window.removeEventListener('online', sync);
       window.removeEventListener('offline', sync);
     };
@@ -362,6 +370,7 @@ export function App({
   );
   const go = (destination: Screen) => {
     job.current?.abort();
+    packJob.current?.abort();
     setNotice(undefined);
     setDrafts({});
     setScreen(destination);
@@ -800,6 +809,7 @@ export function App({
     report: 'report.title',
     other: 'report.otherTitle',
     case: 'case.title',
+    export: 'pack.action',
     intake: 'intake.title',
     review: 'review.listTitle',
   };
@@ -817,6 +827,56 @@ export function App({
       undefined,
       storage !== 'ready',
     );
+
+  async function exportEvidence() {
+    const record = stored.record;
+    if (!record || !packSelection.length || packJob.current) return;
+    const selected = new Set(packSelection);
+    const controller = new AbortController();
+    packJob.current = controller;
+    setNotice(undefined);
+    setExporting(true);
+    try {
+      const fresh = await readExportSnapshot(record);
+      const originals = fresh.originals.filter((item) => selected.has(item.id));
+      if (originals.length !== selected.size) throw new CaseConflict();
+      const blob = await preparePack(
+        {
+          revision: record.revision,
+          originals,
+          readings: fresh.readings.filter((item) =>
+            selected.has(item.originalId),
+          ),
+          decisions: fresh.decisions.filter((item) =>
+            selected.has(item.originalId),
+          ),
+        },
+        controller.signal,
+      );
+      await assertCaseRevision(record);
+      controller.signal.throwIfAborted();
+      downloadPack(blob);
+      setNotice({ key: 'pack.started' });
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        if (error instanceof CaseConflict) {
+          try {
+            setStored(await loadCase());
+          } catch {
+            setStorage('unavailable');
+          }
+          if (controller.signal.aborted) return;
+          setPackSelection([]);
+          setNotice({ key: 'pack.changed' });
+        } else {
+          setNotice({ key: 'pack.failed' });
+        }
+      }
+    } finally {
+      packJob.current = null;
+      setExporting(false);
+    }
+  }
 
   function caseItem(original: Original) {
     const result = stored.readings.find(
@@ -1335,6 +1395,11 @@ export function App({
               ) : (
                 <>
                   {addEvidence()}
+                  {stored.originals.length > 0 &&
+                    button('pack.action', () => {
+                      setPackSelection([]);
+                      go('export');
+                    })}
                   <div className="case-list">
                     {stored.originals.map(caseItem)}
                   </div>
@@ -1343,6 +1408,75 @@ export function App({
               {backToCall()}
             </>
           )}
+        </>
+      )}
+
+      {screen === 'export' && (
+        <>
+          <p>{copy('pack.includes')}</p>
+          <p>{copy('pack.readable')}</p>
+          {storage === 'unavailable' ? (
+            <p>{copy('case.storageUnavailable')}</p>
+          ) : (
+            <>
+              <fieldset disabled={exporting}>
+                <legend>{copy('pack.selection')}</legend>
+                {stored.originals.map((original, index) => {
+                  const kind =
+                    original.kind === 'image' ? 'intake.screenshot' : 'intake.pastedText';
+                  return (
+                    <label className="choice control" key={original.id}>
+                      <input
+                        type="checkbox"
+                        checked={packSelection.includes(original.id)}
+                        onChange={(event) => {
+                          const selected = event.currentTarget.checked;
+                          setPackSelection((current) =>
+                            selected
+                              ? [...current, original.id]
+                              : current.filter((id) => id !== original.id),
+                          );
+                        }}
+                      />
+                      <span>
+                        {copy('pack.item', {
+                          item: String(index + 1),
+                          kind: msg(kind).text,
+                        })}
+                        {' · '}
+                        <time dateTime={original.importedAt}>
+                          {new Date(original.importedAt).toLocaleString(locale)}
+                        </time>
+                      </span>
+                    </label>
+                  );
+                })}
+              </fieldset>
+              {exporting ? (
+                <>
+                  <p role="status">{copy('pack.preparing')}</p>
+                  {button(
+                    'common.cancel',
+                    () => {
+                      packJob.current?.abort();
+                      setNotice({ key: 'pack.cancelled' });
+                    },
+                    true,
+                  )}
+                </>
+              ) : (
+                button(
+                  'pack.download',
+                  () => void exportEvidence(),
+                  true,
+                  undefined,
+                  !packSelection.length,
+                )
+              )}
+            </>
+          )}
+          {button('common.backToCase', () => go('case'))}
+          {backToCall()}
         </>
       )}
 

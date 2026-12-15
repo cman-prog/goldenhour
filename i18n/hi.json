@@ -149,5 +149,16 @@
   "home.progress": "{confirmed} of {total} details confirmed",
   "home.loading": "Loading saved evidence…",
   "home.unread": "Evidence saved. No details to review yet.",
-  "home.portalWindow": "Complete the portal complaint within {followUpWindow} of the acknowledgement SMS."
+  "home.portalWindow": "Complete the portal complaint within {followUpWindow} of the acknowledgement SMS.",
+  "pack.action": "Export evidence pack",
+  "pack.includes": "The ZIP includes selected originals and their extracted details.",
+  "pack.readable": "Anyone with the ZIP can read its contents.",
+  "pack.selection": "Choose evidence to include",
+  "pack.item": "{item}. {kind}",
+  "pack.preparing": "Preparing evidence pack…",
+  "pack.cancelled": "Export cancelled. Your evidence is still saved.",
+  "pack.download": "Download ZIP",
+  "pack.started": "Download requested. Check your browser downloads.",
+  "pack.changed": "The case changed. Review your selection and try again.",
+  "pack.failed": "Could not prepare the ZIP. Try selecting fewer items."
 }

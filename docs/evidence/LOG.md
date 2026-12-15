@@ -332,3 +332,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `fafe8202ceb5ec22a9628d92f67f31f9d68801ab`
 - Why this model/effort: Targeted bug fixes with regression tests, so Medium
 - Retro: The portal test initially inherited Node’s missing online state. Explicitly setting online and offline states made both branches testable. The unverified-rule test now checks what the user sees.
+
+### S-026 · 2026-12-14 · P12 · stage:build
+
+- Branch: `stage/build/evidence-pack`
+- Mode: goal
+- Model / effort: `gpt-6.2-sol / High`, confirmed by the user.
+- Skills: `$evidence-logger` for this draft.
+- Outcome: Added offline evidence-pack export, revision checks, an independent ZIP verifier, and format documentation.
+- Verification: The exact workflow commands passed in a fresh Ubuntu clone. Verified 74 rules, 51 unit tests, 6 Playwright tests, and 100% seed eval exact match. The deliberate timeline tamper exited `1`, and the restored ZIP verified. Exclusion of name, mobile number and address from exports was not demonstrated with a deliberate break; covered by an automated test. GitHub-hosted CI has yet to run for this commit.
+- Commits: `51a46fb3ae81db47621fbf2260c9b07811f64cd1`
+- Why this model/effort: Integrity and privacy logic, so High effort.
+- Retro: The initial `fflate` pin triggered an npm advisory. Upgraded to `0.8.4` and reran the full Linux workflow before committing.

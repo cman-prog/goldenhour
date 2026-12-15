@@ -160,5 +160,10 @@
   "pack.download": "Download ZIP",
   "pack.started": "Download requested. Check your browser downloads.",
   "pack.changed": "The case changed. Review your selection and try again.",
-  "pack.failed": "Could not prepare the ZIP. Try selecting fewer items."
+  "pack.failed": "Could not prepare the ZIP. Try selecting fewer items.",
+  "offline.preparing": "Getting this app ready for offline use…",
+  "offline.ready": "Ready to use offline.",
+  "offline.unavailable": "Offline setup incomplete. Try preparing screenshot reading while online.",
+  "demo.action": "Try with a sample receipt",
+  "demo.notice": "Fictional receipt. Saving adds the sample to your case."
 }

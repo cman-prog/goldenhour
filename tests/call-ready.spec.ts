@@ -11,14 +11,14 @@ test('one tap to dial and offline screenshot review with persistence', async ({
 }) => {
   test.setTimeout(90_000);
   // Install public assets before launching the case flow.
-  await page.goto('/prepare.html');
+  await page.goto('prepare.html');
   await page
     .getByRole('button', { name: 'Prepare offline screenshot reading' })
     .click();
   await expect(
     page.getByText('Screenshot reading is ready offline.'),
   ).toBeVisible({ timeout: 45000 });
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForLoadState('load');
   const requests: string[] = [];
   context.on('request', (request) => {
@@ -235,7 +235,7 @@ test('one tap to dial and offline screenshot review with persistence', async ({
       Object.defineProperty(window, 'indexedDB', { value: undefined });
     });
     const blocked = await noStorage.newPage();
-    await blocked.goto('/');
+    await blocked.goto('./');
     await expect(
       blocked.getByRole('link', { name: 'Call ' + number }),
     ).toBeInViewport();
@@ -266,7 +266,7 @@ test('switching to paste from home clears a failed screenshot retry', async ({ p
       return add.apply(this, args);
     };
   });
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByText('No evidence added yet.')).toBeVisible();
   await page.getByRole('button', { name: 'Screenshot', exact: true }).click();
   await page.locator('input[type=file]').setInputFiles(
@@ -290,7 +290,7 @@ test('home keeps Call available while storage opens and shows empty only when re
     await blocker.route('**/storage-test', (route) =>
       route.fulfill({ contentType: 'text/html', body: '<title>Storage blocker</title>' }),
     );
-    await blocker.goto('/storage-test');
+    await blocker.goto('storage-test');
     await blocker.evaluate(() => new Promise<void>((resolve, reject) => {
       const request = indexedDB.open('goldenhour-cases', 1);
       request.onerror = () => reject(request.error);
@@ -301,7 +301,7 @@ test('home keeps Call available while storage opens and shows empty only when re
       };
     }));
 
-    await page.goto('/');
+    await page.goto('./');
     const dial = page.getByRole('link', { name: /^Call / });
     await expect(dial).toBeInViewport();
     await expect(dial).toHaveAttribute('href', /^tel:\d+$/);

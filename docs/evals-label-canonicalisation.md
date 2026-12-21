@@ -24,3 +24,13 @@ Values below were normalized from each fixture's own input using the data model 
 ## Amount label correction
 
 The expected amount for `card-kannada-noisy-017` is `null`. Its input `Rs. 1.2O0.50` does not establish a single amount. The user directed this correction after the audit.
+
+## Timestamp precision
+
+These timestamps were canonicalised to ISO date-time notation and the minute precision shown by their inputs. Seconds are omitted because the inputs do not state them.
+
+| Case ID | Field | Old value | New value |
+| --- | --- | --- | --- |
+| `benign-card-receipt-en-013` | timestamp | `2026-12-20 15:09` | `2026-12-20T15:09` |
+| `neft-clean-en-003` | timestamp | `2026-12-16T11:18:00` | `2026-12-16T11:18` |
+| `upi-clean-en-001` | timestamp | `2026-12-14T10:42:00` | `2026-12-14T10:42` |

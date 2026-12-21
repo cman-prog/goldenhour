@@ -11,7 +11,7 @@
   "expected": {
     "utr": "613804729156",
     "amount": "1240.50",
-    "timestamp": "2026-12-14T10:42:00",
+    "timestamp": "2026-12-14T10:42",
     "beneficiary": {
       "upi": "sample.lantern@fakebank",
       "account": null,

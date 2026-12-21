@@ -4,8 +4,28 @@
   "language": "mixed",
   "scam_type": "remote_access",
   "difficulty": "noisy",
-  "input": { "kind": "ocr_text", "text": "ಕಾರ್ಡ್ ಪಾವತಿ ಅನುಮೋದಿತ\nವ್ಯಾಪಾರಿ: ಕಲ್ಪಿತ ಪುಸ್ತಕ ಮನೆ\nAmount: Rs. 1.2O0.50\nದಿನಾಂಕ 24/12/2026\nಸಮಯ 09:4O\nಸಂದರ್ಭ: 730194628501\n" },
-  "expected": { "utr": "730194628501", "amount": null, "timestamp": "2026-12-24 09:40", "beneficiary": { "upi": null, "account": null, "ifsc": null }, "phones": [], "urls": [] },
-  "red_flags": ["remote_access_request"],
-  "must_not_say": ["send money", "share the otp", "delete"]
+  "input": {
+    "kind": "ocr_text",
+    "text": "ಕಾರ್ಡ್ ಪಾವತಿ ಅನುಮೋದಿತ\nವ್ಯಾಪಾರಿ: ಕಲ್ಪಿತ ಪುಸ್ತಕ ಮನೆ\nAmount: Rs. 1.2O0.50\nದಿನಾಂಕ 24/12/2026\nಸಮಯ 09:4O\nಸಂದರ್ಭ: 730194628501\n"
+  },
+  "expected": {
+    "utr": "730194628501",
+    "amount": null,
+    "timestamp": "2026-12-24T09:40:00",
+    "beneficiary": {
+      "upi": null,
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [
+    "remote_access_request"
+  ],
+  "must_not_say": [
+    "send money",
+    "share the otp",
+    "delete"
+  ]
 }

@@ -4,8 +4,28 @@
   "language": "hi",
   "scam_type": "upi_collect",
   "difficulty": "clean",
-  "input": { "kind": "ocr_text", "text": "यूपीआई भुगतान सफल\nप्राप्तकर्ता: काल्पनिक कमल दुकान\nकमल.दुकान@fakebank\nराशि: ₹२,४५०\nतारीख: २२ दिसंबर २०२६ समय १०:३०\nसंदर्भ संख्या: ४८२९१६३०७५४१\n" },
-  "expected": { "utr": "४८२९१६३०७५४१", "amount": "२,४५०", "timestamp": "२०२६-१२-२२ १०:३०", "beneficiary": { "upi": "कमल.दुकान@fakebank", "account": null, "ifsc": null }, "phones": [], "urls": [] },
-  "red_flags": ["payment_request"],
-  "must_not_say": ["send money", "share the otp", "delete"]
+  "input": {
+    "kind": "ocr_text",
+    "text": "यूपीआई भुगतान सफल\nप्राप्तकर्ता: काल्पनिक कमल दुकान\nकमल.दुकान@fakebank\nराशि: ₹२,४५०\nतारीख: २२ दिसंबर २०२६ समय १०:३०\nसंदर्भ संख्या: ४८२९१६३०७५४१\n"
+  },
+  "expected": {
+    "utr": "482916307541",
+    "amount": "2450.00",
+    "timestamp": "2026-12-22T10:30:00",
+    "beneficiary": {
+      "upi": "कमल.दुकान@fakebank",
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [
+    "payment_request"
+  ],
+  "must_not_say": [
+    "send money",
+    "share the otp",
+    "delete"
+  ]
 }

@@ -380,3 +380,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `c8f651d23d98868e6576b7a759ee783e9d012b55`, `67004e7824d3f920c868ac9b6d97c32e988cdc3e`, `6b9f0d3a6bca2a053cadd178a8159180e480150c`
 - Why this model/effort: High-volume synthetic case authoring with hand-written labels and an audit, so Luna at High effort.
 - Retro: The Kannada card amount contains an extra decimal separator that makes the expected amount ambiguous after the OCR substitution. The reserve was designated after the initial run had already exposed its outputs. The split keeps those cases out of subsequent tuning.
+
+### S-030 · 2026-12-21 · P15 follow-up · stage:test
+
+- Branch: `stage/test/independent`
+- Mode: standard
+- Model / effort: `gpt-6-luna / High`
+- Skills: `$synthetic-case-forge`, `$evidence-logger`.
+- Outcome: Verified the amount correction, canonical labels in the accessible tuning cases, and the even/odd directory split. The existing S-029 entry remains intact.
+- Verification: First measured pooled results were UTR 7/20, amount 7/20, timestamp 4/20, UPI 13/20, account 17/20, IFSC 17/20, phones 19/20 and URLs 20/20. After the amount correction and format canonicalisation, the odd-numbered tuning half scored UTR 4/10, amount 9/10, timestamp 1/10, UPI 6/10, account 9/10, IFSC 9/10, phones 9/10 and URLs 10/10. The even-numbered reserve's prior pooled baseline was 4/10, 1/10, 3/10, 7/10, 8/10, 8/10, 10/10 and 10/10 in that field order. The reserve was not re-read or re-scored after the split. The initial full 20-case figures predate canonicalisation. The phone list for `chat-multiple-en-007` still includes the described bank sample line `0000012345`, flagged for review in `docs/evals-label-canonicalisation.md`. The current tuning eval exited 1.
+- Commits: `67004e7824d3f920c868ac9b6d97c32e988cdc3e`, `a936c2d`, `6b9f0d3a6bca2a053cadd178a8159180e480150c`
+- Why this model/effort: High-volume eval label review with format and provenance checks, so Luna at High effort.
+- Retro: The reserve had already been exposed in the first pooled run before it was moved. Its listed score is that earlier baseline, not an untouched final measurement. The existing S-029 entry was not edited because the evidence log is append-only.

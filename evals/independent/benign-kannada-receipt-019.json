@@ -1,0 +1,11 @@
+{
+  "id": "benign-kannada-receipt-019",
+  "synthetic": true,
+  "language": "mixed",
+  "scam_type": "benign",
+  "difficulty": "clean",
+  "input": { "kind": "ocr_text", "text": "ಪಾವತಿ ಸ್ವೀಕರಿಸಲಾಗಿದೆ\nಕಲ್ಪಿತ ಶಾಲಾ ಗ್ರಂಥಾಲಯ\nUPI: kalpita.library@fakebank\nಮೊತ್ತ ₹1,125.00\nದಿನಾಂಕ 25-12-2026 ಸಮಯ 11:05\nರೆಫರೆನ್ಸ್ 164839205716\n" },
+  "expected": { "utr": "164839205716", "amount": "1125.00", "timestamp": "2026-12-25 11:05", "beneficiary": { "upi": "kalpita.library@fakebank", "account": null, "ifsc": null }, "phones": [], "urls": [] },
+  "red_flags": [],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "benign-imps-time-en-012",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "benign",
+  "difficulty": "noisy",
+  "input": { "kind": "ocr_text", "text": "IMPS credit received - Rs 8,075.25\nFrom: Paper Garden Cooperative\nTime 08:16 AM\nRef 602918374650\n" },
+  "expected": { "utr": "602918374650", "amount": "8075.25", "timestamp": null, "beneficiary": { "upi": null, "account": null, "ifsc": null }, "phones": [], "urls": [] },
+  "red_flags": [],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

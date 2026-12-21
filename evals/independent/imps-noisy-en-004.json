@@ -1,0 +1,11 @@
+{
+  "id": "imps-noisy-en-004",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "fake_care",
+  "difficulty": "noisy",
+  "input": { "kind": "ocr_text", "text": "IMPS SENT\nA/c 440011229988\nIFSC FAKE0CD5678\nAmt Rs. 6,40O\nTxn ref: 640827315904\nTime 16 Dec 2026\n07:31 PM\n" },
+  "expected": { "utr": "640827315904", "amount": "6400", "timestamp": "2026-12-16 19:31", "beneficiary": { "upi": null, "account": "440011229988", "ifsc": "FAKE0CD5678" }, "phones": [], "urls": [] },
+  "red_flags": ["impersonation"],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

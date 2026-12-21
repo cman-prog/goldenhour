@@ -1,0 +1,11 @@
+{
+  "id": "upi-merged-ocr-en-002",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "upi_collect",
+  "difficulty": "noisy",
+  "input": { "kind": "ocr_text", "text": "UPI PAID\nTo: Paper Kite Studio\nVPA paper.kite@fakebank\nRs 78 5 0  .00\nDate 15Dec2026 9:06PM\nRef 721904683517\n" },
+  "expected": { "utr": "721904683517", "amount": "7850.00", "timestamp": "2026-12-15 21:06", "beneficiary": { "upi": "paper.kite@fakebank", "account": null, "ifsc": null }, "phones": [], "urls": [] },
+  "red_flags": ["payment_request", "urgency"],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

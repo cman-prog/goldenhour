@@ -1,0 +1,11 @@
+{
+  "id": "upi-clean-en-001",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "upi_collect",
+  "difficulty": "clean",
+  "input": { "kind": "ocr_text", "text": "UPI payment successful\nPaid to Sample Lantern Works\nUPI ID: sample.lantern@fakebank\nAmount: ₹1,240.50\nDate: 14 Dec 2026, 10:42 AM\nUTR: 613804729156\n" },
+  "expected": { "utr": "613804729156", "amount": "1240.50", "timestamp": "2026-12-14 10:42", "beneficiary": { "upi": "sample.lantern@fakebank", "account": null, "ifsc": null }, "phones": [], "urls": [] },
+  "red_flags": ["payment_request"],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

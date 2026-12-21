@@ -1,0 +1,11 @@
+{
+  "id": "upi-noisy-separators-en-014",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "investment",
+  "difficulty": "noisy",
+  "input": { "kind": "ocr_text", "text": "UPI/TRANSFER\nBeneficiary: Copper Kite Co\ncopper.kite@fakebank\nINR 9,999\n21 Dec 2026 7:05PM\nTxn ID\n318640927155\n" },
+  "expected": { "utr": "318640927155", "amount": "9999", "timestamp": "2026-12-21 19:05", "beneficiary": { "upi": "copper.kite@fakebank", "account": null, "ifsc": null }, "phones": [], "urls": [] },
+  "red_flags": ["investment_claim", "urgency"],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

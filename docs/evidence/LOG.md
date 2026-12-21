@@ -368,3 +368,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `85cff7c8a70cd8f984e9918e679af78b458081c2`
 - Why this model/effort: Tooling with clear checks, so Sol at Medium
 - Retro: The first run missed collapsed FAQ text and misread nested markup. Reading the rendered document fixed both. MyUPI remains `could-not-check`. The Codex draft stayed unapplied because the fetch failure reflected a sandbox limitation and did not establish a source change.
+
+### S-029 · 2026-12-21 · P15 · stage:test
+
+- Branch: `stage/test/independent`
+- Mode: standard
+- Model / effort: `gpt-6-luna / High`
+- Skills: `$synthetic-case-forge`, `$evidence-logger`.
+- Outcome: Added 20 new synthetic extraction cases across UPI, NEFT/IMPS, card, multilingual, noisy OCR, chat, call transcript, and benign look-alike inputs. Kept the 10 odd-numbered cases for tuning and moved the 10 even-numbered cases into a reserve for one final measurement.
+- Verification: The original 20-case run of `npm run test:eval -- evals/independent` exited 1. Exact match: UTR 7/20, amount 7/20, timestamp 4/20, beneficiary UPI 13/20, account 17/20, IFSC 17/20, phones 19/20, URLs 20/20. The full per-case failures and parser outputs were reported in-session. Cases were written by Luna without reading the parser or earlier fixtures, per Luna’s account. The cases are not independent of Codex as a tool. The audit found that `Rs. 1.2O0.50` did not establish the expected `1200.50` amount in `card-kannada-noisy-017`. At the user's instruction, the expected amount was corrected to `null` in a separate commit and recorded in `evals/REVIEWED.md`. The tuning rerun exited 1 and scored 3/10, 7/10, 1/10, 6/10, 9/10, 9/10, 9/10 and 10/10 in the same field order. The reserve baseline from the prior pooled output was 4/10, 1/10, 3/10, 7/10, 8/10, 8/10, 10/10 and 10/10. The reserve was not rerun after the split. Git recorded all 10 moves as content-identical renames.
+- Commits: `c8f651d23d98868e6576b7a759ee783e9d012b55`, `67004e7824d3f920c868ac9b6d97c32e988cdc3e`, `6b9f0d3a6bca2a053cadd178a8159180e480150c`
+- Why this model/effort: High-volume synthetic case authoring with hand-written labels and an audit, so Luna at High effort.
+- Retro: The Kannada card amount contains an extra decimal separator that makes the expected amount ambiguous after the OCR substitution. The reserve was designated after the initial run had already exposed its outputs. The split keeps those cases out of subsequent tuning.

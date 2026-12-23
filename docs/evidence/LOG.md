@@ -392,3 +392,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `67004e7824d3f920c868ac9b6d97c32e988cdc3e`, `a936c2d`, `6b9f0d3a6bca2a053cadd178a8159180e480150c`
 - Why this model/effort: High-volume eval label review with format and provenance checks, so Luna at High effort.
 - Retro: The reserve had already been exposed in the first pooled run before it was moved. Its listed score is that earlier baseline, not an untouched final measurement. The existing S-029 entry was not edited because the evidence log is append-only.
+
+### S-031 · 2026-12-21 · P15 · stage:test
+
+- Branch: `stage/test/independent`
+- Mode: standard
+- Model / effort: `gpt-6-luna / High`
+- Skills: none.
+- Outcome: Finished timestamp label canonicalisation for three cases whose labels differed from the parser only in notation.
+- Verification: Tuning-half exact match was UTR 4/10, amount 9/10, timestamp 4/10, UPI 6/10, account 9/10, IFSC 9/10, phones 9/10, URLs 10/10. The eval exited 1.
+- Commit: `6eab7ab`
+- Why this model/effort: Mechanical label correction with clear checks, so Luna at High
+- Retro: The first canonicalisation missed three timestamp labels. The incomplete table was caught on review and corrected.

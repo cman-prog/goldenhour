@@ -1,0 +1,11 @@
+{
+  "id": "neft-kannada-mixed-016",
+  "synthetic": true,
+  "language": "mixed",
+  "scam_type": "investment",
+  "difficulty": "clean",
+  "input": { "kind": "ocr_text", "text": "NEFT ವರ್ಗಾವಣೆ ಪೂರ್ಣ\nಖಾತೆ ಸಂಖ್ಯೆ: 771245809316\nIFSC: FAKE0GH3456\nಮೊತ್ತ: Rs 12,700\nದಿನಾಂಕ: 23-12-2026\nಸಮಯ: 14:22\nUTR: K281640937512\n" },
+  "expected": { "utr": "K281640937512", "amount": "12700", "timestamp": "2026-12-23 14:22", "beneficiary": { "upi": null, "account": "771245809316", "ifsc": "FAKE0GH3456" }, "phones": [], "urls": [] },
+  "red_flags": ["investment_claim"],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

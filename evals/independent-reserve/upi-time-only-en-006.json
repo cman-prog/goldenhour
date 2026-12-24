@@ -1,0 +1,11 @@
+{
+  "id": "upi-time-only-en-006",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "upi_collect",
+  "difficulty": "clean",
+  "input": { "kind": "ocr_text", "text": "UPI transfer\nSent to Blue Mango Studio\nblue.mango@fakebank\n₹950\nTime: 6:14 PM\nRef: 902176453810\n" },
+  "expected": { "utr": "902176453810", "amount": "950", "timestamp": null, "beneficiary": { "upi": "blue.mango@fakebank", "account": null, "ifsc": null }, "phones": [], "urls": [] },
+  "red_flags": ["payment_request"],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

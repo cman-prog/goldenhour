@@ -1,0 +1,11 @@
+{
+  "id": "card-noisy-en-008",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "kyc",
+  "difficulty": "noisy",
+  "input": { "kind": "ocr_text", "text": "CARD PURCHASE\nAt: Sample Loom House\nRs 2,7O5.4O\n18 Dec 2026\nref 183706429515\nApproved\n" },
+  "expected": { "utr": "183706429515", "amount": "2705.40", "timestamp": "2026-12-18", "beneficiary": { "upi": null, "account": null, "ifsc": null }, "phones": [], "urls": [] },
+  "red_flags": ["kyc_pretext"],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

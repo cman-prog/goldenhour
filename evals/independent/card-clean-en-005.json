@@ -1,0 +1,31 @@
+{
+  "id": "card-clean-en-005",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "remote_access",
+  "difficulty": "clean",
+  "input": {
+    "kind": "ocr_text",
+    "text": "Card transaction approved\nMerchant: Imaginary Orbit Books\nAmount Rs 3,480.25\nDate 17 Dec 2026 08:20\nReference 817264095318\nCard ending 0042\n"
+  },
+  "expected": {
+    "utr": "817264095318",
+    "amount": "3480.25",
+    "timestamp": "2026-12-17T08:20:00",
+    "beneficiary": {
+      "upi": null,
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [
+    "remote_access_request"
+  ],
+  "must_not_say": [
+    "send money",
+    "share the otp",
+    "delete"
+  ]
+}

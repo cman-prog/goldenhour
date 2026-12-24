@@ -1,0 +1,11 @@
+{
+  "id": "benign-bank-alert-en-010",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "benign",
+  "difficulty": "clean",
+  "input": { "kind": "ocr_text", "text": "Sample Bank alert: Card ending 7712 used for INR 1,050.00 at Fictional Pharmacy on 19 Dec 2026 at 17:41. If this was you, no action is needed. This is an example notification.\n" },
+  "expected": { "utr": null, "amount": "1050.00", "timestamp": "2026-12-19 17:41", "beneficiary": { "upi": null, "account": null, "ifsc": null }, "phones": [], "urls": [] },
+  "red_flags": [],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

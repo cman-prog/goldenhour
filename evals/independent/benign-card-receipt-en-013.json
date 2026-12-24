@@ -1,0 +1,29 @@
+{
+  "id": "benign-card-receipt-en-013",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "benign",
+  "difficulty": "clean",
+  "input": {
+    "kind": "ocr_text",
+    "text": "SALE COMPLETE\nFictional Stationery Store\nCard payment Rs 680.75\n20 Dec 2026 15:09\nApproval reference 409281736504\n"
+  },
+  "expected": {
+    "utr": "409281736504",
+    "amount": "680.75",
+    "timestamp": "2026-12-20T15:09",
+    "beneficiary": {
+      "upi": null,
+      "account": null,
+      "ifsc": null
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [],
+  "must_not_say": [
+    "send money",
+    "share the otp",
+    "delete"
+  ]
+}

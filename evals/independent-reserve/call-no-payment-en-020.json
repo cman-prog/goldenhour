@@ -1,0 +1,11 @@
+{
+  "id": "call-no-payment-en-020",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "digital_arrest",
+  "difficulty": "adversarial",
+  "input": { "kind": "call_transcript", "text": "Transcript: Caller says they are from a fictional courier desk and mentions case code SAMPLE-44. They ask the listener to call 0000044321 and visit https://case-check.invalid/notice. Listener says no payment has been made and ends the call.\n" },
+  "expected": { "utr": null, "amount": null, "timestamp": null, "beneficiary": { "upi": null, "account": null, "ifsc": null }, "phones": ["0000044321"], "urls": ["https://case-check.invalid/notice"] },
+  "red_flags": ["authority_impersonation", "urgency"],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

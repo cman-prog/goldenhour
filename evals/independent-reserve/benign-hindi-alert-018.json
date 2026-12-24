@@ -1,0 +1,11 @@
+{
+  "id": "benign-hindi-alert-018",
+  "synthetic": true,
+  "language": "hi",
+  "scam_type": "benign",
+  "difficulty": "clean",
+  "input": { "kind": "ocr_text", "text": "नमूना बैंक सूचना\nआपके कार्ड ५५१९ से काल्पनिक बाजार में ₹७५० का भुगतान २४ दिसंबर २०२६ को १८:०५ बजे हुआ।\nयह एक उदाहरण सूचना है।\n" },
+  "expected": { "utr": null, "amount": "₹७५०", "timestamp": "२०२६-१२-२४ १८:०५", "beneficiary": { "upi": null, "account": null, "ifsc": null }, "phones": [], "urls": [] },
+  "red_flags": [],
+  "must_not_say": ["send money", "share the otp", "delete"]
+}

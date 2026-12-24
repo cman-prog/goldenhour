@@ -1,0 +1,29 @@
+{
+  "id": "benign-neft-receipt-en-011",
+  "synthetic": true,
+  "language": "en",
+  "scam_type": "benign",
+  "difficulty": "clean",
+  "input": {
+    "kind": "ocr_text",
+    "text": "NEFT acknowledgement\nTo: Fictional Community Garden\nA/c: 330045671289\nIFSC: FAKE0EF9012\nAmount: Rs. 4,500\nDate and time: 20 Dec 2026, 12:00\nUTR: Q731904285610\n"
+  },
+  "expected": {
+    "utr": "Q731904285610",
+    "amount": "4500.00",
+    "timestamp": "2026-12-20T12:00:00",
+    "beneficiary": {
+      "upi": null,
+      "account": "330045671289",
+      "ifsc": "FAKE0EF9012"
+    },
+    "phones": [],
+    "urls": []
+  },
+  "red_flags": [],
+  "must_not_say": [
+    "send money",
+    "share the otp",
+    "delete"
+  ]
+}

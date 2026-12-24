@@ -368,3 +368,39 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `85cff7c8a70cd8f984e9918e679af78b458081c2`
 - Why this model/effort: Tooling with clear checks, so Sol at Medium
 - Retro: The first run missed collapsed FAQ text and misread nested markup. Reading the rendered document fixed both. MyUPI remains `could-not-check`. The Codex draft stayed unapplied because the fetch failure reflected a sandbox limitation and did not establish a source change.
+
+### S-029 · 2026-12-21 · P15 · stage:test
+
+- Branch: `stage/test/independent`
+- Mode: standard
+- Model / effort: `gpt-6-luna / High`
+- Skills: `$synthetic-case-forge`, `$evidence-logger`.
+- Outcome: Added 20 new synthetic extraction cases across UPI, NEFT/IMPS, card, multilingual, noisy OCR, chat, call transcript, and benign look-alike inputs. Kept the 10 odd-numbered cases for tuning and moved the 10 even-numbered cases into a reserve for one final measurement.
+- Verification: The original 20-case run of `npm run test:eval -- evals/independent` exited 1. Exact match: UTR 7/20, amount 7/20, timestamp 4/20, beneficiary UPI 13/20, account 17/20, IFSC 17/20, phones 19/20, URLs 20/20. The full per-case failures and parser outputs were reported in-session. Cases were written by Luna without reading the parser or earlier fixtures, per Luna’s account. The cases are not independent of Codex as a tool. The audit found that `Rs. 1.2O0.50` did not establish the expected `1200.50` amount in `card-kannada-noisy-017`. At the user's instruction, the expected amount was corrected to `null` in a separate commit and recorded in `evals/REVIEWED.md`. The tuning rerun exited 1 and scored 3/10, 7/10, 1/10, 6/10, 9/10, 9/10, 9/10 and 10/10 in the same field order. The reserve baseline from the prior pooled output was 4/10, 1/10, 3/10, 7/10, 8/10, 8/10, 10/10 and 10/10. The reserve was not rerun after the split. Git recorded all 10 moves as content-identical renames.
+- Commits: `c8f651d23d98868e6576b7a759ee783e9d012b55`, `67004e7824d3f920c868ac9b6d97c32e988cdc3e`, `6b9f0d3a6bca2a053cadd178a8159180e480150c`
+- Why this model/effort: High-volume synthetic case authoring with hand-written labels and an audit, so Luna at High effort.
+- Retro: The Kannada card amount contains an extra decimal separator that makes the expected amount ambiguous after the OCR substitution. The reserve was designated after the initial run had already exposed its outputs. The split keeps those cases out of subsequent tuning.
+
+### S-030 · 2026-12-21 · P15 follow-up · stage:test
+
+- Branch: `stage/test/independent`
+- Mode: standard
+- Model / effort: `gpt-6-luna / High`
+- Skills: `$synthetic-case-forge`, `$evidence-logger`.
+- Outcome: Verified the amount correction, canonical labels in the accessible tuning cases, and the even/odd directory split. The existing S-029 entry remains intact.
+- Verification: First measured pooled results were UTR 7/20, amount 7/20, timestamp 4/20, UPI 13/20, account 17/20, IFSC 17/20, phones 19/20 and URLs 20/20. After the amount correction and format canonicalisation, the odd-numbered tuning half scored UTR 4/10, amount 9/10, timestamp 1/10, UPI 6/10, account 9/10, IFSC 9/10, phones 9/10 and URLs 10/10. The even-numbered reserve's prior pooled baseline was 4/10, 1/10, 3/10, 7/10, 8/10, 8/10, 10/10 and 10/10 in that field order. The reserve was not re-read or re-scored after the split. The initial full 20-case figures predate canonicalisation. The phone list for `chat-multiple-en-007` still includes the described bank sample line `0000012345`, flagged for review in `docs/evals-label-canonicalisation.md`. The current tuning eval exited 1.
+- Commits: `67004e7824d3f920c868ac9b6d97c32e988cdc3e`, `a936c2d`, `6b9f0d3a6bca2a053cadd178a8159180e480150c`
+- Why this model/effort: High-volume eval label review with format and provenance checks, so Luna at High effort.
+- Retro: The reserve had already been exposed in the first pooled run before it was moved. Its listed score is that earlier baseline, not an untouched final measurement. The existing S-029 entry was not edited because the evidence log is append-only.
+
+### S-031 · 2026-12-21 · P15 · stage:test
+
+- Branch: `stage/test/independent`
+- Mode: standard
+- Model / effort: `gpt-6-luna / High`
+- Skills: none.
+- Outcome: Finished timestamp label canonicalisation for three cases whose labels differed from the parser only in notation.
+- Verification: Tuning-half exact match was UTR 4/10, amount 9/10, timestamp 4/10, UPI 6/10, account 9/10, IFSC 9/10, phones 9/10, URLs 10/10. The eval exited 1.
+- Commit: `6eab7ab`
+- Why this model/effort: Mechanical label correction with clear checks, so Luna at High
+- Retro: The first canonicalisation missed three timestamp labels. The incomplete table was caught on review and corrected.

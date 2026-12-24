@@ -10,6 +10,11 @@ describe("check-log-integrity", () => {
     expect(result.missing).toEqual([]);
   });
 
+  it("checks numeric-only SHA references as well", () => {
+    const result = inspectLog("Commit `1234567`", [], new Map());
+    expect(result.missing).toEqual(["1234567"]);
+  });
+
   it("fails for a missing SHA without an exception", () => {
     const result = inspectLog("Commit `abc1234`", [], new Map());
     expect(result.accepted).toEqual([]);

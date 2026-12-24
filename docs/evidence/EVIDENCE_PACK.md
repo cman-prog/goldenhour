@@ -110,11 +110,11 @@ These examples come from recorded retros in LOG.md.
 ## 7. Limitations and unfinished work
 
 - OCR accuracy has not been measured on real screenshots. The seed eval is synthetic text with simulated OCR. The held-out cases were used to tune the parser and no longer measure generalisation.
-- The even-numbered independent reserve has only a prior pooled baseline. It remains awaiting one final measurement; the odd-numbered tuning set still has field failures.
+- The even-numbered reserve scores come from the prior pooled measurement. Its labels retain their original formats and the cases were exposed before the split. The odd-numbered tuning set still has field failures.
 - Hindi and Kannada strings are machine drafts without human review.
 - The README and rule verification report 44 unverified rules. Their values are withheld by the app.
 - Prevention mode, complaint drafts and follow-up tracking are not built in the current release.
 - No national fraud-volume or loss estimate is verified in the claim ledger.
-- `check-log-integrity` currently fails on the `2fde12e` reference. The Evidence Pack preserves this gap because LOG.md is not to be edited.
+- `check-log-integrity` accepts the documented `2fde12e` exception. Other missing SHA references cause a failure.
 - The source-watch dry run could not check GH-13. GH-01’s nationwide scope also remains for human review in S-028.
 

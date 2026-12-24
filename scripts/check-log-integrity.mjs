@@ -30,8 +30,12 @@ export function inspectLog(log, history, exceptions) {
       continue;
     }
     if (fenced || template) continue;
-    for (const match of line.matchAll(/\b(?=[0-9a-f]{7,40}\b)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/gi)) {
-      const sha = match[0].toLowerCase();
+    const candidates = [
+      ...[...line.matchAll(/\b(?=[0-9a-f]{7,40}\b)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/gi)].map((match) => match[0]),
+      ...[...line.matchAll(/`(\d{7,40})`/g)].map((match) => match[1]),
+    ];
+    for (const candidate of candidates) {
+      const sha = candidate.toLowerCase();
       if (/^00000\d{5}$/.test(sha)) continue;
       if (history.some((commit) => commit.startsWith(sha))) continue;
       if (exceptions.has(sha)) accepted.set(sha, exceptions.get(sha));

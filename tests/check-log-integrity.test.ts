@@ -21,4 +21,3 @@ describe("check-log-integrity", () => {
     expect(result.missing).toEqual(["abc1234"]);
   });
 });
-

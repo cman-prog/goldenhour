@@ -117,4 +117,3 @@ These examples come from recorded retros in LOG.md.
 - No national fraud-volume or loss estimate is verified in the claim ledger.
 - `check-log-integrity` accepts the documented `2fde12e` exception. Other missing SHA references cause a failure.
 - The source-watch dry run could not check GH-13. GH-01’s nationwide scope also remains for human review in S-028.
-

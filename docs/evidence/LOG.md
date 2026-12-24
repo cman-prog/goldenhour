@@ -404,3 +404,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commit: `6eab7ab`
 - Why this model/effort: Mechanical label correction with clear checks, so Luna at High
 - Retro: The first canonicalisation missed three timestamp labels. The incomplete table was caught on review and corrected.
+
+### S-032 · 2026-12-24 · P27 · stage:automate
+
+- Branch: `stage/automate/evidence-pack`
+- Mode: standard
+- Model / effort: `gpt-6-luna / High` (user-provided META)
+- Skills: `$evidence-logger` for the log entry.
+- Outcome: Assembled the Evidence Pack and computed statistics, added the integrity checker and documented exception, and clarified the mode and independent-set results.
+- Verification: The integrity check exited 0 and printed the accepted exception for `2fde12e`. The stats script counted 31 sessions. The final fresh-clone CI list passed with 63 unit tests and 7 Playwright tests. The seed eval passed. npm reported 4 moderate vulnerabilities.
+- Commits: `d9820cd`, `00a2ccc`, `78784cf`, `6b3ef98`, `4b15a74`
+- Why this model/effort: Evidence synthesis with explicit integrity gaps and computed counts, so Luna at High.
+- Retro: The pack's integrity check initially failed on a SHA from a scratch clone. A documented exception resolved the failure while preserving checks for other missing SHAs. Fresh-clone lint also caught missing Node imports, which were fixed before the passing run.

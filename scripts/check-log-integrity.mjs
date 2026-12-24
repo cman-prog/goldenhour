@@ -1,5 +1,7 @@
+import console from "node:console";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 

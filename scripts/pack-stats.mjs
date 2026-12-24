@@ -1,3 +1,4 @@
+import { log } from "node:console";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
@@ -43,7 +44,7 @@ const count = (items) => {
   for (const item of items) result[item] = (result[item] || 0) + 1;
   return Object.fromEntries(Object.entries(result).sort(([a], [b]) => a.localeCompare(b)));
 };
-console.log(JSON.stringify({
+log(JSON.stringify({
   sessions: entries.length,
   sessionsByStage: count(entries.map((entry) => entry.stage)),
   modelCounts: count(entries.map((entry) => entry.model)),

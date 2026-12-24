@@ -62,7 +62,7 @@ The mode counts from the same script are goal 9, plan 7, review 2, and standard 
 ## 4. Codex capabilities recorded
 
 - Plan mode: S-005, S-006, S-009, S-013, S-014, S-020, S-021, S-023.
-- Goal mode: S-001, S-003, S-004, S-010, S-016, S-017, S-018, S-028.
+- Goal mode: S-001, S-003, S-004, S-010, S-016, S-017, S-018, S-028. S-017 also used standard mode for seed preparation.
 - Review: S-011, S-024. The review-agent skill is logged in S-011 and S-024.
 - Codex CLI `codex exec`: S-028. Its local source-update draft was not applied.
 - Project skills: source-verifier in S-001, S-003, S-004, S-016, S-028; synthetic-case-forge in S-017, S-018, S-029, S-030; skill-creator in S-013; evidence-logger is recorded throughout the log.
@@ -81,7 +81,7 @@ LOG.md records that CI was red from the P10 merge until the CI fix. The last gre
 
 The README reports the 10-case seed set reached 100% exact match across eight fields during development. S-017 explicitly calls this a development baseline, not a generalisation measure. The 12-case held-out set reached 100% after parser changes and label correction, but S-018 states it was used to tune the parser, so that result is no longer unbiased.
 
-For the 20 new cases, the first pooled result in S-029 was UTR 7/20, amount 7/20, timestamp 4/20, UPI 13/20, account 17/20, IFSC 17/20, phones 19/20, URLs 20/20. After correction and canonicalisation, the odd-numbered tuning half scored UTR 4/10, amount 9/10, timestamp 4/10, UPI 6/10, account 9/10, IFSC 9/10, phones 9/10, URLs 10/10. The even reserve’s recorded score is its pre-split pooled baseline: 4/10, 1/10, 3/10, 7/10, 8/10, 8/10, 10/10, 10/10. The reserve has not had a final measurement. See `docs/evals-label-canonicalisation.md` for label changes and unresolved phone-role review. The tuning eval still exits 1. No parser failure was fixed in the label-canonicalisation sessions.
+For the 20 new cases, the first pooled result in S-029 was UTR 7/20, amount 7/20, timestamp 4/20, UPI 13/20, account 17/20, IFSC 17/20, phones 19/20, URLs 20/20. After correction and canonicalisation, the odd-numbered tuning half scored UTR 4/10, amount 9/10, timestamp 4/10, UPI 6/10, account 9/10, IFSC 9/10, phones 9/10, URLs 10/10. The reserve-half measured results are UTR 4/10, amount 1/10, timestamp 3/10, recipient UPI 7/10, account 8/10, IFSC 8/10, phones 10/10 and URLs 10/10. The tuning-half results are UTR 4/10, amount 9/10, timestamp 4/10, UPI 6/10, account 9/10, IFSC 9/10, phones 9/10 and URLs 10/10. The reserve labels were not canonicalised, so format-only mismatches, such as 12700.00 versus 12700 and a T-separated timestamp versus a spaced timestamp, count as failures. Account, IFSC, phone and URL scores are inflated by cases whose expected values are null or empty. See `docs/evals-label-canonicalisation.md` for label changes and unresolved phone-role review. The tuning eval still exits 1. No parser failure was fixed in the label-canonicalisation sessions.
 
 ### Source watch
 
@@ -95,7 +95,7 @@ S-026 records that the deliberate timeline tamper made verification exit 1, and 
 
 `node scripts/pack-stats.mjs` reads LOG.md and prints the aggregate counts in Section 3. `node scripts/check-log-integrity.mjs` scans SHA-like references outside code fences and the template entry against Git history.
 
-Actual integrity-check output on this branch is a failure: it reports `2fde12e` missing from Git history. That value appears in S-010’s recorded comparison command, not as a commit entry. The log was not edited. Every other detected SHA prefix resolves to an available commit. The pack-stats script also reports the count of UNKNOWN values rather than silently assigning them.
+The integrity check reports `2fde12e` as an accepted exception. `docs/evidence/integrity-exceptions.md` records that it was a temporary commit created in a fresh verification clone during S-010 and was never present in this repository’s history. Any other missing SHA still makes the script exit 1. The log was not edited. The pack-stats script also reports the count of UNKNOWN values rather than silently assigning them.
 
 ## 6. Where Codex was wrong and what changed
 

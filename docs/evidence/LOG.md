@@ -452,3 +452,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commit: `cc21e4d`
 - Why this model/effort: Safety-critical freshness logic and regression tests, so Sol at High.
 - Retro: The freshness interval required an explicit product decision. The user chose 30 calendar days. Case deletion remained open because safe handling of multiple tabs and pending jobs exceeded the one-day scope.
+
+### S-036 · 2026-12-25 · UNKNOWN · stage:ship
+
+- Branch: `stage/ship/final-check`
+- Mode: UNKNOWN
+- Model / effort: `UNKNOWN / UNKNOWN`
+- Skills: `$evidence-logger`
+- Outcome: Reconciled the Evidence Pack and README with final verification results, corrected session and capability classifications, and fixed qualified skill-name parsing.
+- Verification: Fresh-clone CI passed with 65 unit tests, 8 Playwright tests and 100% exact match across the eight seed-eval fields. Both evidence scripts passed. All 35 recorded sessions, stage assignments, model/effort tables and mode counts matched. Post-commit integrity check passed against 99 commits with the documented exception. `git diff --check` passed.
+- Commit: `f528917`
+- Why this model/effort: UNKNOWN
+- Retro: The final check caught outdated statistics, incorrect session classifications, a truncated skill name, outdated evaluation attribution and a README completeness claim exceeding what the integrity script verifies.

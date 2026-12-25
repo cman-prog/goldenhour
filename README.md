@@ -29,7 +29,7 @@ People with access to the browser profile or another trusted page on the same or
 
 ## How it was built
 
-[AGENTS.md](AGENTS.md) defines the project rules. Every Codex session is logged in the [session log](docs/evidence/LOG.md). The [integrity script](scripts/check-log-integrity.mjs) checked the log’s commit references against Git history and accepted one [documented exception](docs/evidence/integrity-exceptions.md). The [Evidence Pack](docs/evidence/EVIDENCE_PACK.md) connects the sessions to their commits and verification results.
+[AGENTS.md](AGENTS.md) defines the project rules. The [session log](docs/evidence/LOG.md) records Codex work and verification results. The [integrity script](scripts/check-log-integrity.mjs) checked the log’s commit references against Git history and accepted one [documented exception](docs/evidence/integrity-exceptions.md). This check cannot detect omitted sessions. The [Evidence Pack](docs/evidence/EVIDENCE_PACK.md) connects the sessions to their commits and verification results.
 
 ## Run and test locally
 

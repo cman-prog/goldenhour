@@ -35,7 +35,7 @@ for (const line of lines) {
   }
   const skills = line.match(/^- Skills: (.+)$/);
   if (skills && !/^(none|unknown)\.?$/i.test(skills[1].trim())) {
-    for (const item of skills[1].matchAll(/\$[a-z0-9-]+|@[a-z0-9-]+|\breview-agent\b/gi)) current.skills.push(item[0].replace(/^@/, "$").replace(/^(?!\$)/, "$"));
+    for (const item of skills[1].matchAll(/[$@][a-z0-9-]+(?::[a-z0-9-]+)*|\breview-agent\b/gi)) current.skills.push(item[0].replace(/^@/, "$").replace(/^(?!\$)/, "$"));
   }
 }
 

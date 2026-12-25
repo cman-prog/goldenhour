@@ -440,3 +440,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commit: `5f9862d`
 - Why this model/effort: Privacy and safety audit across the whole app, so Astra at Medium.
 - Retro: The audit exposed missing case deletion, indefinite cached helpline guidance and a missing automated prohibited-guidance suite. It also established that the zero-network guarantee depends on offline setup having finished.
+
+### S-035 · 2026-12-25 · P29-fix · stage:review
+
+- Branch: `stage/review/audit`
+- Mode: goal
+- Model / effort: `gpt-6.2-sol / High` (user-provided META)
+- Skills: none
+- Outcome: Closed PS-02 with the agreed 30-day freshness reminder. Documented nine outstanding findings in the audit report and README.
+- Verification: Both new regression tests failed against the original app and passed after the fix. Fresh-clone CI passed all commands, including 65 unit tests, the seed eval and 8 Playwright tests. npm reported four moderate advisories.
+- Commit: `cc21e4d`
+- Why this model/effort: Safety-critical freshness logic and regression tests, so Sol at High.
+- Retro: The freshness interval required an explicit product decision. The user chose 30 calendar days. Case deletion remained open because safe handling of multiple tabs and pending jobs exceeded the one-day scope.

@@ -26,6 +26,15 @@ export type RuleResolution =
   | { readonly kind: 'source-link'; readonly href: string }
   | { readonly kind: 'unavailable' };
 
+// HR-2: This interval is a product choice, not a sourced fact or a reporting deadline.
+const HELPLINE_REVIEW_INTERVAL_DAYS = 30;
+
+export function helplineNeedsReview(rule: RuleResolution, asOf: string): boolean {
+  if (rule.kind !== 'verified' || rule.value.kind !== 'phone') return false;
+  const ageDays = (Date.parse(asOf) - Date.parse(rule.verifiedOn)) / 86_400_000;
+  return ageDays >= HELPLINE_REVIEW_INTERVAL_DAYS;
+}
+
 export function createRuleLoader(files: Readonly<Record<string, unknown>>) {
   const rules = new Map(parseRuleFiles(files).map((rule) => [rule.id, rule]));
 

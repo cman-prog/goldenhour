@@ -73,6 +73,28 @@ Every critical field needs your confirmation. If the parser misses a field, you 
 - 44 bundled rules are unverified. The app withholds unverified values. Some bank-specific steps and reporting details are therefore unavailable.
 - ZIP verification checks consistency with the supplied checksums. A person who replaces the content and checksums together can create another consistent archive.
 
+## Known limitations
+
+These audit findings remain open. The one-day review targeted critical and high findings that fit that time limit. The medium and low items below remain follow-up work.
+
+| ID | Severity | Limitation and reason for deferral |
+| --- | --- | --- |
+| PS-01 | High | A shared browser profile can retain readable originals. Safe case deletion needs more than a day to coordinate all tabs, cancel pending work and prevent deleted records from returning. |
+| PS-03 | Medium | A failed screenshot reading can still leave a saved original. The error message needs separate handling for failed saving and failed reading. |
+| PS-04 | Low | The browser retains the screenshot filename. Removing metadata requires preserving the original bytes and considering existing records. |
+| PS-05 | Medium | Bank and portal cards omit verification dates and pending-review labels. Each card needs checks for the different rule states. |
+| PS-06 | Medium | The automated prohibited-guidance suite is missing. The manual scan covers limited wording. A reliable check needs multilingual examples and review. |
+| PS-07 | Medium | The audit found four moderate dependency findings in development tooling. Upgrades require build and offline compatibility tests. |
+| PS-08 | Medium | Pages limits framing protection and shares an origin across projects. Moving hosts requires a plan for existing local cases. |
+| PS-09 | Low | Reloading clears preparation fields and clipboard copies may persist. The notice needs revision and language review. |
+| PS-10 | Medium | Setup downloads public assets after the browser load event. Separating installation from case use requires agreement on the measurement boundary and worker-aware tests. |
+
+The PS-02 warning uses the device clock and the installed rules. An offline copy cannot learn of a withdrawal until it receives an updated release. Testing a full service-worker transition between two releases remains outside the one-day fix.
+
+See the [privacy and safety audit](docs/audit/privacy-safety-audit.md) for evidence and proposed checks.
+
+## Credits
+
 The screenshot reader uses [Tesseract.js](https://github.com/naptha/tesseract.js) and the [Tesseract fast language models](https://github.com/tesseract-ocr/tessdata_fast). The bundled models include their [Apache 2.0 licence](public/ocr/LICENSE).
 
 See the [project evidence](docs/evidence/) for session records and verification artifacts.

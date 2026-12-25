@@ -31,7 +31,7 @@ import {
   reviewSummary,
   type ReviewField,
 } from './review-fields';
-import { resolveRule } from './rules';
+import { helplineNeedsReview, resolveRule } from './rules';
 import { prepareOfflineRelease } from './offline';
 import sampleReceipt from '../evals/demo/sample-receipt.json';
 import { downloadPack, preparePack } from './evidence-pack/download';
@@ -59,7 +59,7 @@ const indianDate = () => {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).formatToParts();
+  }).formatToParts(new Date());
   return ['year', 'month', 'day']
     .map((part) => parts.find((entry) => entry.type === part)?.value)
     .join('-');
@@ -354,7 +354,21 @@ export function App({
     heading.current?.focus();
   }, [screen]);
 
-  const context = { asOf: indianDate() };
+  const [asOf, setAsOf] = useState(indianDate);
+  useEffect(() => {
+    // Refresh an open tab at midnight in India or when returning to the app.
+    const refresh = () => setAsOf(indianDate());
+    const midnight = Date.parse(asOf + 'T00:00:00+05:30') + 86_400_000;
+    const timer = window.setTimeout(refresh, Math.max(0, midnight - Date.now()));
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('pageshow', refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('pageshow', refresh);
+    };
+  }, [asOf]);
+  const context = { asOf };
   const call = rules('GH-01', context);
   const dial = call.kind === 'verified' && call.value?.kind === 'phone';
   const portal = rules('GH-04', context);
@@ -438,6 +452,31 @@ export function App({
         {rule.reviewPending && <> · {copy('common.reviewPending')}</>}
       </p>
     );
+  const staleCall = helplineNeedsReview(call, asOf);
+  const callSource = call.kind === 'verified' && (
+    <div className="home-source">
+      <a href={call.sourceUrl} lang={msg('home.officialSource').lang} rel="noreferrer">
+        {text('home.officialSource')}
+      </a>
+      {fallback('home.officialSource')}
+    </div>
+  );
+  const callDetails = staleCall ? (
+    <div className="notice helpline-warning" role="status">
+      <strong>{copy('call.stale')}</strong>
+      {provenance(call)}
+      {callSource}
+      {screen !== 'report' && alternate && route && (
+        onlineRoute ? (
+          <a className="action quiet" href={onlineRoute} rel="noreferrer">
+            {copy('report.portal')}
+          </a>
+        ) : (
+          <p>{copy('call.internetNeeded')}</p>
+        )
+      )}
+    </div>
+  ) : provenance(call);
   const backToCall = () =>
     button('call.title', () => {
       setContactDraft('');
@@ -807,6 +846,7 @@ export function App({
         </>
       )}
       {dial && !outOfScope && dialAction(false)}
+      {dial && !outOfScope && staleCall && callDetails}
       {!outOfScope &&
         other &&
         button('report.otherCybercrime', () => go('other'))}
@@ -1060,19 +1100,8 @@ export function App({
                   {copy('home.reassure')} {copy('call.noDetailsNeeded')}
                 </p>
                 <div className="home-call-frame">{dialAction(true, true)}</div>
-                {provenance(call)}
-                {call.kind === 'verified' && (
-                  <div className="home-source">
-                    <a
-                      href={call.sourceUrl}
-                      lang={msg('home.officialSource').lang}
-                      rel="noreferrer"
-                    >
-                      {text('home.officialSource')}
-                    </a>
-                    {fallback('home.officialSource')}
-                  </div>
-                )}
+                {callDetails}
+                {!staleCall && callSource}
               </div>
             </section>
           ) : (
@@ -1301,7 +1330,7 @@ export function App({
           {dial
             ? dialAction()
             : button('call.options', () => go('report'), true)}
-          {provenance(call)}
+          {callDetails}
           {provenance(prep)}
           <p>{copy('prep.temporary')}</p>
           <ul className="groups">

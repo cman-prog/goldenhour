@@ -316,3 +316,50 @@ test('home keeps Call available while storage opens and shows empty only when re
     await blocker.close();
   }
 });
+
+test('PS-02 warns about an old cached helpline offline and retains one-tap access', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(90_000);
+  const rows = JSON.parse(readFileSync(
+    new URL('../data/rules/reporting.json', import.meta.url), 'utf8',
+  ));
+  const phone = rows.find((row: { id: string }) => row.id === 'GH-01');
+  const portal = rows.find((row: { id: string }) => row.id === 'GH-04');
+  const warning = page.getByText('Verification is old. Check this number at the official source.', { exact: true });
+  const checkWarning = async () => {
+    const notice = page.locator('.helpline-warning');
+    await expect(warning).toBeVisible();
+    await expect(notice).toContainText('Verified on ' + phone.verified_on);
+    await expect(notice.getByRole('link', { name: 'Official source' })).toHaveAttribute(
+      'href', phone.source_url,
+    );
+  };
+  await page.clock.setFixedTime(new Date(phone.verified_on));
+  await page.goto('./');
+  await expect(page.getByText('Ready to use offline.')).toBeVisible({ timeout: 60_000 });
+  await expect(warning).toHaveCount(0);
+  await context.setOffline(true);
+  const later = new Date(phone.verified_on);
+  later.setUTCFullYear(later.getUTCFullYear() + 3);
+  await page.clock.setFixedTime(later);
+  await page.reload();
+  await checkWarning();
+  await expect(page.getByText('Verified on ' + phone.verified_on)).toBeVisible();
+  const dial = page.getByRole('link', { name: 'Call ' + phone.value.number });
+  await expect(dial).toBeInViewport();
+  await expect(dial).toHaveAttribute('href', 'tel:' + phone.value.number);
+  await expect(page.getByText('The portal needs internet access.')).toBeVisible();
+  await page.getByRole('button', { name: 'Prepare for the call' }).click();
+  await checkWarning();
+  await context.setOffline(false);
+  await expect(page.getByRole('link', { name: 'Open official portal' })).toHaveAttribute(
+    'href', portal.value.url,
+  );
+  await expect(page.locator('.primary')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await page.getByRole('button', { name: 'Other reporting options' }).click();
+  await checkWarning();
+  await expect(page.getByRole('link', { name: 'Open official portal' })).toHaveCount(1);
+});

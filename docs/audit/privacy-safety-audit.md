@@ -2,24 +2,57 @@
 
 25 December 2026 · P29 · `stage/review/audit` · commit `5e43cec979d4308dc9b101504c2840833e921b74`
 
-**Prioritize case removal and stale guidance.** A person using a shared browser can leave behind a readable receipt even when screenshot reading fails. A cached installation can keep offering an old dial target indefinitely. Both production builds kept the tested case data off the network during intake, review and export.
+**Original audit findings.** A person using a shared browser can leave behind a readable receipt even when screenshot reading fails. A cached installation can keep offering an old dial target indefinitely. Both production builds kept the tested case data off the network during intake, review and export.
 
 ## Findings and proposed verification
 
-All findings are open. One day means an estimate for implementation and a focused regression test by one developer. Severity reflects potential harm in this flow. No critical finding was observed.
+The evidence in sections 1–10 describes the original audit build. P29-fix closed the PS-02 age warning. Nine findings remain open. One day means an estimate for implementation and a focused regression test by one developer. Severity reflects potential harm in this flow. No critical finding was observed.
 
-| ID | Severity | Finding and evidence | Proposed fix and verification | One day? |
-| --- | --- | --- | --- | --- |
-| PS-01 | high | A later user of the browser profile can reopen evidence. No case deletion control exists. Two originals survived reload in §2. ADR 002 line 11 requires scoped removal. | Offer explicit, confirmed removal of the app’s copy. Invalidate pending writes, OCR and exports, clear transient state, delete all four stores’ case rows atomically and refresh other tabs. Test reload, a second tab and in-flight jobs. Preserve device originals and explain separate downloads. | No, cross-tab and race tests need longer. |
-| PS-02 | high | A cached helpline remains actionable without an age warning. See the 2030 offline replay in §7. | Set a reviewed freshness policy. Show the last check and a distinct stale warning with official alternatives when overdue. Test fresh, stale, expired and withdrawn bundles offline and after update. | Yes for a warning once policy is agreed. Full release rollover needs longer. |
-| PS-03 | medium | The OCR failure message leaves the save outcome unclear. A failed import left one original and zero readings (§2). | Say when the original was saved even though reading failed. Offer access to the saved item. Exercise bad input, cancellation and failed storage separately. | Yes |
-| PS-04 | low | A screenshot’s source filename persists with the image (§2). Names can reveal personal details. | Store an equivalent plain Blob for new imports. Verify unchanged bytes and MIME type, absent filename and working export. Assess old records separately. | Yes for new imports |
-| PS-05 | medium | The home guidance cards omit verification dates and pending-review flags (§7). | Render provenance beside each verified instruction, including a pending-review label when applicable. Exercise pending, source-only and withdrawn rows. | Yes |
-| PS-06 | medium | The project lacks the automated prohibited-guidance check promised by HR-1 (§8). | Add multilingual positive and negative examples, including paraphrases, across resolved guidance and fallback strings. Ensure quoted evidence stays separate. Prove an unsafe fixture fails CI. | Yes for an initial gate. Fluent review takes longer. |
-| PS-07 | medium | Four moderate dependency findings and two unsupported locked versions affect developer or CI tooling (§9). | Update affected build tools and lint dependencies compatibly. Repeat both audits and the full Pages build, offline and export tests. | No. Budget extra time for compatibility checks. |
-| PS-08 | medium | The deployment lacks framing protection and shares browser storage with the origin’s other paths (§10). | Use a dedicated origin with header control, deny framing and restrict browser permissions. Verify response headers, independent storage and offline startup. Plan access to existing cases before moving. | No |
-| PS-09 | low | The preparation notice omits clipboard exposure and implies details survive until close. A reload cleared them (§6). | Explain that reloading clears these fields and that copied values may remain on the clipboard. Test the copy notice and both language fallbacks. | Yes |
-| PS-10 | medium | Initial setup sends public requests after the browser load event. The current smoke test starts measuring later (§1). | Define setup explicitly in HR-3, check all startup destinations and payloads, and assert silence after readiness with workers included. If the browser event is mandatory, redesign installation. | Yes for phase-aware tests. No for redesign. |
+| ID | Severity | Finding and evidence | Proposed fix and verification | One day? | Status |
+| --- | --- | --- | --- | --- | --- |
+| PS-01 | high | A later user of the browser profile can reopen evidence. No case deletion control exists. Two originals survived reload in §2. ADR 002 line 11 requires scoped removal. | Offer explicit, confirmed removal of the app’s copy. Invalidate pending writes, OCR and exports, clear transient state, delete all four stores’ case rows atomically and refresh other tabs. Test reload, a second tab and in-flight jobs. Preserve device originals and explain separate downloads. | No, cross-tab and race tests need longer. | Open |
+| PS-02 | high | A cached helpline remains actionable without an age warning. See the 2030 offline replay in §7. | Set a reviewed freshness policy. Show the last check and a distinct stale warning with official alternatives when overdue. Test fresh, stale, expired and withdrawn bundles offline and after update. | Yes for a warning once policy is agreed. Full release rollover needs longer. | Closed for age warning. Both regressions failed before and passed after. See [PS-02 verification](#ps-02-verification). |
+| PS-03 | medium | The OCR failure message leaves the save outcome unclear. A failed import left one original and zero readings (§2). | Say when the original was saved even though reading failed. Offer access to the saved item. Exercise bad input, cancellation and failed storage separately. | Yes | Open |
+| PS-04 | low | A screenshot’s source filename persists with the image (§2). Names can reveal personal details. | Store an equivalent plain Blob for new imports. Verify unchanged bytes and MIME type, absent filename and working export. Assess old records separately. | Yes for new imports | Open |
+| PS-05 | medium | The home guidance cards omit verification dates and pending-review flags (§7). | Render provenance beside each verified instruction, including a pending-review label when applicable. Exercise pending, source-only and withdrawn rows. | Yes | Open |
+| PS-06 | medium | The project lacks the automated prohibited-guidance check promised by HR-1 (§8). | Add multilingual positive and negative examples, including paraphrases, across resolved guidance and fallback strings. Ensure quoted evidence stays separate. Prove an unsafe fixture fails CI. | Yes for an initial gate. Fluent review takes longer. | Open |
+| PS-07 | medium | Four moderate dependency findings and two unsupported locked versions affect developer or CI tooling (§9). | Update affected build tools and lint dependencies compatibly. Repeat both audits and the full Pages build, offline and export tests. | No. Budget extra time for compatibility checks. | Open |
+| PS-08 | medium | The deployment lacks framing protection and shares browser storage with the origin’s other paths (§10). | Use a dedicated origin with header control, deny framing and restrict browser permissions. Verify response headers, independent storage and offline startup. Plan access to existing cases before moving. | No | Open |
+| PS-09 | low | The preparation notice omits clipboard exposure and implies details survive until close. A reload cleared them (§6). | Explain that reloading clears these fields and that copied values may remain on the clipboard. Test the copy notice and both language fallbacks. | Yes | Open |
+| PS-10 | medium | Initial setup sends public requests after the browser load event. The current smoke test starts measuring later (§1). | Define setup explicitly in HR-3, check all startup destinations and payloads, and assert silence after readiness with workers included. If the browser event is mandatory, redesign installation. | Yes for phase-aware tests. No for redesign. | Open |
+
+## PS-02 verification
+
+**Policy agreed for P29-fix.** Show a reminder when the India calendar date is at least 30 days after GH-01’s verified date. The project chose this interval to flag aging cached guidance while preserving immediate access to the helpline. It carries no official reporting deadline and makes no claim that the number changed. The single product setting is `HELPLINE_REVIEW_INTERVAL_DAYS` in `src/rules/index.ts`. The loader’s withdrawal, correction and expiry checks still take precedence.
+
+Home, call preparation and reporting options show “Verification is old. Check this number at the official source.” with the original date and official source. Call remains available. The verified portal is available online when GH-04 and GH-06 allow it. Offline, the app explains that the portal needs internet. Hindi and Kannada use the safety-critical English fallback pending native review. The app rechecks the date at India midnight and on return to the page without fetching rules.
+
+I copied the two added tests into a local clone at `385ce07` with the original app, built it and repeated the commands below against the changed build.
+
+| Command | Before | After |
+| --- | --- | --- |
+| `npm test -- tests/app.test.tsx -t PS-02` | Exit 1. Expected the warning at the India midnight boundary. It was missing. | 1 passed. Covers the last fresh instant, first stale instant, pending review, replacement, expiry, withdrawal and English fallback. |
+| `npm run test:e2e -- tests/call-ready.spec.ts -g PS-02` | Exit 1. After offline reload, Playwright reported “Expected: visible” and “element(s) not found”. | 1 passed at 360 × 640. Checked fresh launch, cached offline warning, date and source on all three screens, dial target, portal on reconnect and one primary action. |
+
+The component test uses synthetic rule snapshots to exercise updates. The browser test uses the installed production bundle and a simulated future date. The original observations in §7 remain the pre-fix evidence.
+
+## Known limitations
+
+These audit findings remain open. The one-day review targeted critical and high findings that fit that time limit. The medium and low items below remain follow-up work.
+
+| ID | Severity | Limitation and reason for deferral |
+| --- | --- | --- |
+| PS-01 | High | A shared browser profile can retain readable originals. Safe case deletion needs more than a day to coordinate all tabs, cancel pending work and prevent deleted records from returning. |
+| PS-03 | Medium | A failed screenshot reading can still leave a saved original. The error message needs separate handling for failed saving and failed reading. |
+| PS-04 | Low | The browser retains the screenshot filename. Removing metadata requires preserving the original bytes and considering existing records. |
+| PS-05 | Medium | Bank and portal cards omit verification dates and pending-review labels. Each card needs checks for the different rule states. |
+| PS-06 | Medium | The automated prohibited-guidance suite is missing. The manual scan covers limited wording. A reliable check needs multilingual examples and review. |
+| PS-07 | Medium | The audit found four moderate dependency findings in development tooling. Upgrades require build and offline compatibility tests. |
+| PS-08 | Medium | Pages limits framing protection and shares an origin across projects. Moving hosts requires a plan for existing local cases. |
+| PS-09 | Low | Reloading clears preparation fields and clipboard copies may persist. The notice needs revision and language review. |
+| PS-10 | Medium | Setup downloads public assets after the browser load event. Separating installation from case use requires agreement on the measurement boundary and worker-aware tests. |
+
+The PS-02 warning uses the device clock and the installed rules. An offline copy cannot learn of a withdrawal until it receives an updated release. Testing a full service-worker transition between two releases remains outside the one-day fix.
 
 ## 1. Network traffic
 

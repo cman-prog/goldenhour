@@ -1,6 +1,6 @@
 OpenAI Codex v0.172.0
 --------
-workdir: /Users/harvest/Documents/buildwithcodex/files 2/goldenhour
+workdir: [redacted]/goldenhour
 model: gpt-6.2-sol
 provider: openai
 approval: never
@@ -17,7 +17,7 @@ If access fails, report the reason and what would resolve it. Do not infer a sou
 Return the draft diff and verification notes in your response. Do not edit files, commit, push, create a pull request, or mark the rule human-confirmed. A human must review the source and approve any update.
 
 
-I found GH-01 in [data/rules/reporting.json](/Users/harvest/Documents/buildwithcodex/files%202/goldenhour/data/rules/reporting.json:3). It records **1930 for victims reporting financial cyber fraud in India**. The cited homepage could not be re-fetched as readable evidence, so the draft marks GH-01 `unverified` and preserves the prior verification date as historical metadata. The fetch failure doe
+I found GH-01 in [data/rules/reporting.json](../../data/rules/reporting.json#L3). It records **1930 for victims reporting financial cyber fraud in India**. The cited homepage could not be re-fetched as readable evidence, so the draft marks GH-01 `unverified` and preserves the prior verification date as historical metadata. The fetch failure doe
 
 ### Draft diff for GH-01
 

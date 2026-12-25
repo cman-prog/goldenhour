@@ -75,6 +75,8 @@ These session references are read from LOG.md. The aggregate skill counts are in
 
 ## 5. Verification artifacts
 
+[P19 effort comparison](ab-experiment.md) recorded 10/10 regression tests for both runs. I would accept either diff and prefer Medium for this task (1m 9s versus 1m 23s).
+
 ### CI and checks
 
 LOG.md records that CI was red from the P10 merge until the CI fix. The last green commit recorded by the user was `9cb2b14`; the failures began after the P10 work and were fixed in `5029f70`. S-022 says CI had remained red for about two days because checks were being reviewed locally rather than on GitHub Actions. S-022 also records fresh Ubuntu and macOS command-list passes after the fix, and states the GitHub-hosted job had not yet rerun at that time. S-025 likewise says GitHub CI had not yet rerun for its follow-up. Later GitHub Actions results are not included in the log. The exact status for every intermediate hosted run is therefore not established here.

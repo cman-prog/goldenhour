@@ -428,3 +428,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commit: `af4e7a7`
 - Why this model/effort: UNKNOWN
 - Retro: I used “synthetic cases” because the evaluation includes chat evidence. I also clarified that the reserve scores came from the original run before the split.
+
+### S-034 · 2026-12-25 · P29-audit · stage:review
+
+- Branch: `stage/review/audit`
+- Mode: plan
+- Model / effort: `gpt-6.3-astra / Medium` (user-provided META)
+- Skills: `$plan:plan`, `$privacy-safety-audit`, `$evidence-logger`
+- Outcome: Completed the end-to-end privacy and safety audit. Recorded ten findings across ten areas, including two high, six medium and two low-severity findings.
+- Verification: Local and deployed Chromium checks recorded 20 public asset requests per origin and zero network requests during case handling after setup. Both exported ZIPs passed verification and excluded preparation-field markers. Storage inspection, simulated stale rules, multilingual guidance scans and dependency audits completed. All 31 targeted unit tests passed. Production dependencies reported zero vulnerabilities, with four moderate findings in the full dependency tree. Unexecuted checks and reasons are documented in the report.
+- Commit: `5f9862d`
+- Why this model/effort: Privacy and safety audit across the whole app, so Astra at Medium.
+- Retro: The audit exposed missing case deletion, indefinite cached helpline guidance and a missing automated prohibited-guidance suite. It also established that the zero-network guarantee depends on offline setup having finished.

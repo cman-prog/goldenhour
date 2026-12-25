@@ -261,6 +261,10 @@
       "needs_native_review": true,
       "safety_critical": true
     },
+    "call.stale": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "call.ruleUnavailable": {
       "needs_native_review": true,
       "safety_critical": true
@@ -858,6 +862,10 @@
       "safety_critical": true
     },
     "call.noDetailsNeeded": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "call.stale": {
       "needs_native_review": true,
       "safety_critical": true
     },

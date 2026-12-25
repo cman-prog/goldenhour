@@ -21,6 +21,7 @@
   "call.prepare": "Prepare for the call",
   "call.options": "Other reporting options",
   "call.noDetailsNeeded": "You can call without filling in details here.",
+  "call.stale": "Verification is old. Check this number at the official source.",
   "call.ruleUnavailable": "The verified helpline number is unavailable.",
   "call.diallerFailed": "Could not open the phone app.",
   "call.didNotConnect": "Call did not connect",

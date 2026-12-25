@@ -248,3 +248,50 @@ test('the live home has source references for conditional rules without case con
   expect(guidance).not.toContain('within');
   expect(guidance).not.toContain('<details');
 });
+
+test('PS-02 uses Indian calendar days and respects replacement, expiry and withdrawal', () => {
+  const row = {
+    id: 'GH-01',
+    value: phone.value,
+    applies_to: { description: 'Synthetic helpline' },
+    source_url: phone.sourceUrl,
+    source_excerpt: 'Synthetic phone evidence',
+    verified_on: '2026-12-01',
+    verified_by: 'codex',
+    status: 'verified',
+    verification_result: 'pass',
+  };
+  const render = (changes = {}) => renderToStaticMarkup(
+    <App rules={createRuleLoader({ fixture: [{ ...row, ...changes }] })} />,
+  );
+  const warning = 'Verification is old. Check this number at the official source.';
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date('2026-12-30T18:29:59Z'));
+    expect(render()).not.toContain(warning);
+    vi.setSystemTime(new Date('2026-12-30T18:30:00Z'));
+    expect(render()).toContain(warning);
+    expect(render()).toContain('href="' + phone.sourceUrl + '"');
+    expect(render()).toContain('Verified on 2026-12-01');
+    expect(render({ lifecycle: 'review-pending' })).toContain('Source review pending');
+    const replacement = render({
+      verified_on: '2026-12-31',
+      value: { kind: 'phone', number: '0000054321' },
+    });
+    expect(replacement).not.toContain(warning);
+    expect(replacement).toContain('tel:0000054321');
+    expect(replacement).not.toContain(number);
+    for (const state of [{ expires_on: '2026-12-31' }, { lifecycle: 'withdrawn' }]) {
+      const unavailable = render(state);
+      expect(unavailable).not.toContain('tel:');
+      expect(unavailable).not.toContain(warning);
+    }
+    for (const locale of ['hi', 'kn'] as const) {
+      expect(message(locale, 'call.stale')).toMatchObject({
+        lang: 'en', fallback: true, text: warning,
+      });
+    }
+  } finally {
+    vi.useRealTimers();
+  }
+});

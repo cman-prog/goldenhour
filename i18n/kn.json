@@ -21,6 +21,7 @@
   "call.prepare": "ಕರೆಗೆ ಸಿದ್ಧರಾಗಿ",
   "call.options": "ಇತರ ವರದಿ ಆಯ್ಕೆಗಳು",
   "call.noDetailsNeeded": "ಇಲ್ಲಿ ವಿವರಗಳನ್ನು ತುಂಬದೆ ಕರೆಮಾಡಬಹುದು.",
+  "call.stale": "Verification is old. Check this number at the official source.",
   "call.ruleUnavailable": "ಪರಿಶೀಲಿಸಿದ ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆ ಲಭ್ಯವಿಲ್ಲ.",
   "call.diallerFailed": "ಫೋನ್ ಆ್ಯಪ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ.",
   "call.didNotConnect": "ಕರೆ ಸಂಪರ್ಕವಾಗಲಿಲ್ಲ",

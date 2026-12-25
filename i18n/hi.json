@@ -21,6 +21,7 @@
   "call.prepare": "कॉल की तैयारी करें",
   "call.options": "रिपोर्ट करने के अन्य विकल्प",
   "call.noDetailsNeeded": "यहाँ जानकारी भरे बिना भी कॉल कर सकते हैं।",
+  "call.stale": "Verification is old. Check this number at the official source.",
   "call.ruleUnavailable": "सत्यापित हेल्पलाइन नंबर उपलब्ध नहीं है।",
   "call.diallerFailed": "फ़ोन ऐप नहीं खुला।",
   "call.didNotConnect": "कॉल नहीं जुड़ी",

@@ -29,9 +29,16 @@ for (const line of lines) {
   if (mode) current.mode = (mode[1].match(/\b(plan|goal|standard|review|exec|ultra)\b/i) || ["UNKNOWN"])[0].toLowerCase();
   const model = line.match(/^- Model \/ effort: (.+)$/);
   if (model) {
-    const parts = model[1].replace(/`/g, "").split(" (")[0].trim().split(/\s*\/\s*/, 2);
-    current.model = parts[0] || "UNKNOWN";
-    current.effort = (parts[1] || "UNKNOWN").replace(/[.,].*$/, "").trim();
+    // A comparison can record several settings in one session. Count it once.
+    const settings = [...model[1].matchAll(/`([^`/]+?)\s*\/\s*([^`/]+)`/g)];
+    if (settings.length > 1) {
+      current.model = [...new Set(settings.map((item) => item[1].trim()))].join(" + ");
+      current.effort = [...new Set(settings.map((item) => item[2].trim()))].join(" + ");
+    } else {
+      const parts = model[1].replace(/`/g, "").split(" (")[0].trim().split(/\s*\/\s*/, 2);
+      current.model = parts[0] || "UNKNOWN";
+      current.effort = (parts[1] || "UNKNOWN").replace(/[.,].*$/, "").trim();
+    }
   }
   const skills = line.match(/^- Skills: (.+)$/);
   if (skills && !/^(none|unknown)\.?$/i.test(skills[1].trim())) {

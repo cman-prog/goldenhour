@@ -464,3 +464,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commit: `f528917`
 - Why this model/effort: UNKNOWN
 - Retro: The final check caught outdated statistics, incorrect session classifications, a truncated skill name, outdated evaluation attribution and a README completeness claim exceeding what the integrity script verifies.
+
+### S-037 · 2026-12-26 · P19 and rule re-verification · stage:understand
+
+- Branch: `stage/understand/reverify-rules`
+- Mode: standard for the two interactive P19 runs. Rule re-verification mode UNKNOWN.
+- Model / effort: `gpt-6.2-sol / Medium` and `gpt-6.2-sol / High` for P19, confirmed by `/status`. Rule re-verification used `gpt-6.2-sol / UNKNOWN`.
+- Skills: `$source-verifier`, `$evidence-logger`
+- Outcome: Ran the same extraction CLI task twice in separate worktrees at `40cf34b`. Recorded the comparison in `docs/evidence/ab-experiment.md` and linked it from the Evidence Pack. Refreshed 29 verification dates, marked GH-13 review-pending and updated the helpline provenance test. Pushed both commits and closed redundant PR #26.
+- Verification: Medium took 1m 9s with +64 −4 lines. High took 1m 23s with +59 −4. Both passed 10 regression tests, 10 independent CLI checks and all eight seed-eval fields. Both diffs were acceptable. The rule recheck matched 29 of 30 excerpts. Validation reported 74 rules, 30 verified and 44 unverified. Lint, typecheck, build, 65 unit tests, 8 Playwright tests and the seed eval passed. After committing, log integrity passed against 106 commits with the documented `2fde12e` exception.
+- Commits: `a8e5537`, `1c32625`
+- Why this model/effort: P19 required the same task at Medium and High. Medium finished 14 seconds sooner and printed the complete usage syntax. Rule re-verification rationale UNKNOWN.
+- Retro: Both worktrees needed Vitest’s runner loader after a write restriction on shared dependencies. The public MyUPI FAQ lacked the earlier fake-seller instruction, so GH-13 retained its 4 December verification date pending confirmation.

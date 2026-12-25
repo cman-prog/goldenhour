@@ -416,3 +416,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `d9820cd`, `00a2ccc`, `78784cf`, `6b3ef98`, `4b15a74`
 - Why this model/effort: Evidence synthesis with explicit integrity gaps and computed counts, so Luna at High.
 - Retro: The pack's integrity check initially failed on a SHA from a scratch clone. A documented exception resolved the failure while preserving checks for other missing SHAs. Fresh-clone lint also caught missing Node imports, which were fixed before the passing run.
+
+### S-033 · 2026-12-25 · P28 · stage:ship
+
+- Branch: `stage/ship/readme-final`
+- Mode: standard
+- Model / effort: `gpt-6.2-sol / Medium` (user-provided META)
+- Skills: `$evidence-logger` for the log entry.
+- Outcome: Updated README.md with the live site, home screenshot, evidence links, Git history check, per-field extraction results and release limitations.
+- Verification: `npm run lint` and `git diff --check` passed. `npm test` passed 64 tests across 8 files. Git confirmed that the commit changed only README.md and the working tree was clean.
+- Commit: `af4e7a7`
+- Why this model/effort: UNKNOWN
+- Retro: I used “synthetic cases” because the evaluation includes chat evidence. I also clarified that the reserve scores came from the original run before the split.

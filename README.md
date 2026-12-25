@@ -1,6 +1,12 @@
 # GoldenHour
 
+[Open GoldenHour](https://cman-prog.github.io/goldenhour/)
+
+See the [Evidence Pack](docs/evidence/EVIDENCE_PACK.md) for the build history, test results and limitations.
+
 GoldenHour is a local-first web app for people in India dealing with suspected online financial fraud. It helps them reach an official reporting channel, organise payment evidence, and review what the app extracted.
+
+![GoldenHour home screen with the call action, case progress and evidence options](docs/evidence/screenshots/ux-home-after-1280.png)
 
 ## Why it exists
 
@@ -13,13 +19,17 @@ India's National Cyber Crime Reporting Portal lists **1930** as the financial cy
 - **Evidence pack.** Select saved evidence and download a tamper-evident ZIP with the original bytes, review states, timeline and SHA-256 checksums. Use the [format guide](docs/evidence-pack-format.md) to verify an archive.
 - **Sample receipt.** Choose **Try with a sample receipt** to load fictional text into intake. You choose whether to save it to the case.
 
-GoldenHour does not submit complaints, contact banks on your behalf, or track the result of a report. Prevention mode, complaint drafts and follow-up tracking are outside the current release.
+GoldenHour does not submit complaints, contact banks on your behalf, or track the result of a report.
 
 ## Privacy and offline use
 
 Open the app online once and wait for **Ready to use offline**. Once installed, the app shell and screenshot reading use cached public assets. Case evidence and confirmations stay in IndexedDB in the current browser profile. The app has no account, analytics or evidence-upload endpoint. Call preparation details entered separately stay in session memory and are excluded from export.
 
 People with access to the browser profile or another trusted page on the same origin can access local storage. Clearing site data can remove the app's copy. A downloaded ZIP is readable by anyone who has a copy. The host can see ordinary requests for app assets. Calls and links to official services are explicit handoffs.
+
+## How it was built
+
+[AGENTS.md](AGENTS.md) defines the project rules. Every Codex session is logged in the [session log](docs/evidence/LOG.md). The [integrity script](scripts/check-log-integrity.mjs) checked the log’s commit references against Git history and accepted one [documented exception](docs/evidence/integrity-exceptions.md). The [Evidence Pack](docs/evidence/EVIDENCE_PACK.md) connects the sessions to their commits and verification results.
 
 ## Run and test locally
 
@@ -41,7 +51,24 @@ CI uses `npx playwright install --with-deps chromium` on Linux. Set `GOLDENHOUR_
 
 ## Limitations
 
-- OCR accuracy has not been measured on real screenshots. The seed eval measures exact matches on synthetic text, including simulated OCR. The held-out cases were used to tune the parser and are no longer an independent measure of generalisation.
+The extraction evaluation used 20 synthetic cases. Codex reported writing them without reading the parser (S-029). The seed and held-out sets were used to tune the parser. OCR accuracy on real screenshots remains unmeasured.
+
+| Field | Tuning half (10 cases) | Reserve half (10 cases) |
+| --- | ---: | ---: |
+| UTR | 4/10 | 4/10 |
+| Amount | 9/10 | 1/10 |
+| Timestamp | 4/10 | 3/10 |
+| Recipient UPI | 6/10 | 7/10 |
+| Account | 9/10 | 8/10 |
+| IFSC | 9/10 | 8/10 |
+| Phones | 9/10 | 10/10 |
+| URLs | 10/10 | 10/10 |
+
+These are exact matches. The reserve scores come from the original run of all 20 cases before the split. Their labels use mixed notation, so format-only differences count as failures. Cases expecting null or empty values inflate the account, IFSC, phone and URL scores.
+
+Every critical field needs your confirmation. If the parser misses a field, you need to enter it manually.
+
+- Prevention mode, complaint drafts and the follow-up tracker were scoped out of this release.
 - Hindi and Kannada machine drafts have not been reviewed by a human. Safety-critical strings awaiting fluent review use their English fallback.
 - 44 bundled rules are unverified. The app withholds unverified values. Some bank-specific steps and reporting details are therefore unavailable.
 - ZIP verification checks consistency with the supplied checksums. A person who replaces the content and checksums together can create another consistent archive.

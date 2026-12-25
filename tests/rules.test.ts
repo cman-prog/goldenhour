@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRuleLoader, resolveRule } from '../src/rules';
 import { parseRuleFiles } from '../src/rules/schema';
+import reporting from '../data/rules/reporting.json';
 
 const today = { asOf: '2026-12-08' };
 const fixture = {
@@ -46,11 +47,12 @@ describe('rule schema', () => {
 
 describe('rule loader', () => {
   it('returns typed values and provenance from bundled rules', () => {
+    const helpline = reporting.find((rule) => rule.id === 'GH-01')!;
     expect(resolveRule('GH-01', today)).toMatchObject({
       kind: 'verified',
       value: { kind: 'phone', number: expect.stringMatching(/^\d+$/) },
       sourceUrl: expect.stringMatching(/^https:/),
-      verifiedOn: '2026-12-04',
+      verifiedOn: helpline.verified_on,
     });
     expect(resolveRule('GH-04', today)).toMatchObject({ kind: 'verified', value: { kind: 'url' } });
     expect(resolveRule('GH-17', today)).toMatchObject({

@@ -500,3 +500,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commit: `12bee51`
 - Why this model/effort: UNKNOWN
 - Retro: PDF text extraction split a phrase across lines. I normalized whitespace and verified the text against the rendered pages.
+
+### S-040 · 2026-12-26 · Evidence Pack and chat records · stage:ship
+
+- Branch: `main`
+- Mode: standard
+- Model / effort: `gpt-6.2-sol / High` (thread settings at capture)
+- Skills: `$evidence-logger`
+- Outcome: Appended and synced S-039. Updated the Evidence Pack through S-039, exported the PDF and prepared a private local chat record.
+- Verification: Integrity passed across 116 commits with the documented exception. The pack and statistics matched all 39 entries through S-039. Verified every PDF session link and counted 181 chat turns.
+- Commits: `41fe508` for S-039 and `35fda8d` for the Evidence Pack.
+- Why this model/effort: UNKNOWN
+- Retro: The first PDF wrapped an UNKNOWN label across two lines. I widened the mode column and checked the session links again.

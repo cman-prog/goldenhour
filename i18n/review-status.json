@@ -140,6 +140,46 @@
       "needs_native_review": true,
       "safety_critical": true
     },
+    "case.delete": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteScope": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteSummary": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteExternal": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deletePermanent": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteConfirm": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteFailed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteChanged": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleted": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
     "case.savedEvidence": {
       "needs_native_review": true,
       "safety_critical": true
@@ -741,6 +781,46 @@
       "safety_critical": true
     },
     "call.backToReady": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.delete": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteTitle": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteScope": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteSummary": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteExternal": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deletePermanent": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteConfirm": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteFailed": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleteChanged": {
+      "needs_native_review": true,
+      "safety_critical": true
+    },
+    "case.deleted": {
       "needs_native_review": true,
       "safety_critical": true
     },

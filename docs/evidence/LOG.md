@@ -512,3 +512,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `41fe508` for S-039 and `35fda8d` for the Evidence Pack.
 - Why this model/effort: UNKNOWN
 - Retro: The first PDF wrapped an UNKNOWN label across two lines. I widened the mode column and checked the session links again.
+
+### S-041 · 2026-12-26 · Final Evidence Pack PDF · stage:ship
+
+- Branch: `main`
+- Mode: standard
+- Model / effort: `UNKNOWN / UNKNOWN`
+- Skills: `$evidence-logger`, PDF
+- Outcome: Updated `docs/evidence/EVIDENCE_PACK.md` through S-040 and exported the five-page PDF. Kept the private chat record local.
+- Verification: All 40 session rows and aggregate counts matched LOG.md and pack-stats. All 40 PDF links pointed to the correct log headings. Integrity passed across 117 commits with the documented exception.
+- Commit: `ca78e36` for the Evidence Pack through S-040.
+- Why this model/effort: UNKNOWN
+- Retro: The first verification command failed on quoting. I corrected it and reran every check successfully.

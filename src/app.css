@@ -684,3 +684,20 @@ html {
     }
   }
 }
+
+.case-removal {
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: var(--space-4);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.case-removal::backdrop {
+  background: rgb(22 39 32 / 55%);
+}
+.case-removal h2 {
+  margin-top: 0;
+}

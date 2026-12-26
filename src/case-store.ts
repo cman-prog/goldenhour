@@ -1,4 +1,4 @@
-import Dexie, { type Table } from 'dexie';
+import Dexie, { liveQuery, type Table } from 'dexie';
 import type { Extraction } from './extract/types';
 
 export interface CaseRecord {
@@ -80,12 +80,31 @@ async function snapshot(record: CaseRecord | undefined): Promise<Snapshot> {
 export const loadCase = () =>
   db.transaction('r', tables, async () => snapshot(await newest()));
 
+// Observe only the current case header. Dexie propagates committed changes between tabs.
+export function observeCase(onChange: (record?: CaseRecord) => void, onError: () => void) {
+  const subscription = liveQuery(newest).subscribe({ next: onChange, error: onError });
+  return () => subscription.unsubscribe();
+}
+
 async function checked(expected?: CaseRecord) {
   const actual = await newest();
   if (expected?.id !== actual?.id || expected?.revision !== actual?.revision) {
     throw new CaseConflict();
   }
   return actual;
+}
+
+export async function deleteCase(expected: CaseRecord) {
+  return db.transaction('rw', tables, async () => {
+    // A repeated request for a removed case must never select its successor.
+    if (!(await db.cases.get(expected.id))) return snapshot(await newest());
+    await checked(expected);
+    await db.cases.delete(expected.id);
+    for (const table of [db.originals, db.readings, db.decisions]) {
+      await table.where('caseId').equals(expected.id).delete();
+    }
+    return snapshot(await newest());
+  });
 }
 
 async function advance(record: CaseRecord) {

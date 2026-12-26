@@ -99,6 +99,14 @@ test.each(['hi', 'kn'] as const)(
   },
 );
 
+test.each(['hi', 'kn'] as const)('PS-01 uses labelled English fallback for pending %s deletion copy', (locale) => {
+  const keys = (Object.keys(en) as (keyof typeof en)[]).filter((key) => key.startsWith('case.delete'));
+  expect(keys).toContain('case.deleteConfirm');
+  for (const key of keys) {
+    expect(message(locale, key), key).toMatchObject({ lang: 'en', fallback: true });
+  }
+});
+
 test('all translations preserve the canonical catalogue keys and placeholders', () => {
   const placeholders = (value: string) =>
     (value.match(/\{\w+\}/g) ?? []).sort();

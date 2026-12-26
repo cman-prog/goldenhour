@@ -1,7 +1,9 @@
 import {
   createContext,
   useContext,
+  useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -10,6 +12,9 @@ import {
   addOriginal,
   assertCaseRevision,
   CaseConflict,
+  deleteCase,
+  observeCase,
+  type CaseRecord,
   emptyCase,
   latestDecision,
   loadCase,
@@ -277,6 +282,13 @@ export function App({
   const [offline, setOffline] = useState<'preparing' | 'ready' | 'unavailable' | null>(null);
   const [languageDraft, setLanguageDraft] = useState<Locale>(initialLocale);
   const [stored, setStored] = useState<Snapshot>(emptyCase);
+  const currentCase = useRef<CaseRecord | undefined>(undefined);
+  const generation = useRef(0);
+  const [removal, setRemoval] = useState<CaseRecord>();
+  const [deleting, setDeleting] = useState(false);
+  const removing = useRef(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const deleteTrigger = useRef<HTMLButtonElement>(null);
   const [storage, setStorage] = useState<'loading' | 'ready' | 'unavailable'>(
     'loading',
   );
@@ -305,19 +317,78 @@ export function App({
   const picker = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
+  const applySnapshot = useCallback((value: Snapshot) => {
+    currentCase.current = value.record;
+    setStored(value);
+  }, []);
+
+  const clearCaseState = useCallback(() => {
+    // Discard in-flight results even if a worker or IndexedDB request has already resolved.
+    generation.current++;
+    job.current?.abort();
+    packJob.current?.abort();
+    job.current = null;
+    packJob.current = null;
+    busy.current = false;
+    setReading(false);
+    setWriting(false);
+    setExporting(false);
+    setDrafts({});
+    setPaste('');
+    setPending(undefined);
+    setActiveOriginal('');
+    setPackSelection([]);
+    setContacts({});
+    setContactDraft('');
+    setRemoval(undefined);
+    setNotice(undefined);
+    setScreen('call');
+  }, []);
+
   useEffect(() => {
     let live = true;
-    void loadCase().then(
-      (value) => {
-        if (live) {
-          setStored(value);
-          setStorage('ready');
+    const unavailable = () => {
+      if (!live) return;
+      clearCaseState();
+      applySnapshot(emptyCase());
+      setStorage('unavailable');
+    };
+    const refresh = async () => {
+      const previous = currentCase.current;
+      const atStart = generation.current;
+      try {
+        const next = await loadCase();
+        if (!live || atStart !== generation.current || removing.current) return;
+        // A local write can finish while a refresh is reading the previous revision.
+        // Read again so a concurrent deletion cannot be missed.
+        if (currentCase.current !== previous) {
+          void refresh();
+          return;
         }
-      },
-      () => {
-        if (live) setStorage('unavailable');
-      },
-    );
+        if (previous && previous.id !== next.record?.id) {
+          clearCaseState();
+        } else if (previous && previous.revision !== next.record?.revision) {
+          // Never silently apply an edit made against a previous revision.
+          setDrafts({});
+        }
+        applySnapshot(next);
+        setStorage('ready');
+      } catch {
+        unavailable();
+      }
+    };
+    const stop = observeCase((record) => {
+      const previous = currentCase.current;
+      if (removing.current || (!previous && busy.current)) return;
+      if (previous?.id !== record?.id || previous?.revision !== record?.revision)
+        void refresh();
+    }, unavailable);
+    const resume = () => {
+      if (!document.hidden && !removing.current) void refresh();
+    };
+    void refresh();
+    document.addEventListener('visibilitychange', resume);
+    window.addEventListener('pageshow', resume);
     try {
       const preference = localStorage.getItem('goldenhour-language');
       if (preference === 'en' || preference === 'hi' || preference === 'kn')
@@ -330,12 +401,29 @@ export function App({
     window.addEventListener('offline', sync);
     return () => {
       live = false;
+      stop();
+      document.removeEventListener('visibilitychange', resume);
+      window.removeEventListener('pageshow', resume);
       job.current?.abort();
       packJob.current?.abort();
       window.removeEventListener('online', sync);
       window.removeEventListener('offline', sync);
     };
-  }, []);
+  }, [applySnapshot, clearCaseState]);
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    if (!element || !removal) return;
+    if (stored.record?.id !== removal.id || stored.record.revision !== removal.revision) {
+      setRemoval(undefined);
+      setNotice({ key: 'case.deleteChanged' });
+      return;
+    }
+    element.showModal();
+    return () => {
+      element.close();
+      deleteTrigger.current?.focus();
+    };
+  }, [removal, stored.record?.id, stored.record?.revision]);
   useEffect(() => {
     if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
     let current = true;
@@ -483,19 +571,30 @@ export function App({
       go('call');
     });
   const clipboard = async (key: MessageKey, value: string) => {
+    const atStart = generation.current;
     try {
       await navigator.clipboard.writeText(value);
+      if (atStart !== generation.current) return;
       setNotice({ key: 'prep.copiedField', values: { field: msg(key).text } });
     } catch {
-      setNotice({ key: 'prep.copyFailed' });
+      if (atStart === generation.current) setNotice({ key: 'prep.copyFailed' });
     }
   };
 
   async function handleConflict(error: unknown, key: MessageKey) {
+    const atStart = generation.current;
     if (error instanceof CaseConflict) {
       try {
-        setStored(await loadCase());
+        const next = await loadCase();
+        if (atStart !== generation.current) return;
+        if (currentCase.current && currentCase.current.id !== next.record?.id) {
+          clearCaseState();
+        }
+        applySnapshot(next);
       } catch {
+        if (atStart !== generation.current) return;
+        clearCaseState();
+        applySnapshot(emptyCase());
         setStorage('unavailable');
       }
       setNotice({ key: 'review.conflict' });
@@ -509,6 +608,7 @@ export function App({
     const controller = new AbortController();
     job.current = controller;
     setNotice(undefined);
+    const atStart = generation.current;
     let snapshot = stored;
     let failure: MessageKey = 'intake.saveFailed';
     try {
@@ -520,7 +620,8 @@ export function App({
           input.kind,
           input.blob,
         );
-        setStored(snapshot);
+        if (atStart !== generation.current) return;
+        applySnapshot(snapshot);
         setPending(undefined);
         setPaste('');
       }
@@ -545,7 +646,9 @@ export function App({
       if (controller.signal.aborted) return;
       setWriting(true);
       failure = 'common.notSaved';
-      setStored(await saveReading(record, input.id, extraction));
+      const result = await saveReading(record, input.id, extraction);
+      if (atStart !== generation.current) return;
+      applySnapshot(result);
       if (!controller.signal.aborted) {
         setDrafts({});
         setScreen('review');
@@ -559,10 +662,12 @@ export function App({
         await handleConflict(error, failure);
       }
     } finally {
-      setReading(false);
-      setWriting(false);
-      busy.current = false;
-      if (job.current === controller) job.current = null;
+      if (job.current === controller) {
+        setReading(false);
+        setWriting(false);
+        busy.current = false;
+        job.current = null;
+      }
     }
   }
 
@@ -587,15 +692,22 @@ export function App({
     setWriting(true);
     setNotice(undefined);
     const id = rowId(originalId, field);
+    const atStart = generation.current;
     try {
-      setStored(await saveDecision(stored.record, originalId, field, value));
+      const result = await saveDecision(stored.record, originalId, field, value);
+      if (atStart !== generation.current) return;
+      applySnapshot(result);
       closeDraft(id);
     } catch (error) {
-      await handleConflict(error, 'common.notSaved');
+      if (atStart === generation.current) {
+        await handleConflict(error, 'common.notSaved');
+      }
     } finally {
-      busy.current = false;
-      setWriting(false);
-      document.getElementById(id)?.focus();
+      if (atStart === generation.current) {
+        busy.current = false;
+        setWriting(false);
+        document.getElementById(id)?.focus();
+      }
     }
   }
 
@@ -915,8 +1027,14 @@ export function App({
       if (!controller.signal.aborted) {
         if (error instanceof CaseConflict) {
           try {
-            setStored(await loadCase());
+            const next = await loadCase();
+            if (controller.signal.aborted) return;
+            if (currentCase.current?.id !== next.record?.id) clearCaseState();
+            applySnapshot(next);
           } catch {
+            if (controller.signal.aborted) return;
+            clearCaseState();
+            applySnapshot(emptyCase());
             setStorage('unavailable');
           }
           if (controller.signal.aborted) return;
@@ -927,8 +1045,34 @@ export function App({
         }
       }
     } finally {
-      packJob.current = null;
-      setExporting(false);
+      if (packJob.current === controller) {
+        packJob.current = null;
+        setExporting(false);
+      }
+    }
+  }
+
+  async function removeSavedCase() {
+    if (!removal || removing.current) return;
+    removing.current = true;
+    setDeleting(true);
+    setNotice(undefined);
+    try {
+      const next = await deleteCase(removal);
+      clearCaseState();
+      applySnapshot(next);
+      setNotice({ key: 'case.deleted' });
+    } catch (error) {
+      if (error instanceof CaseConflict) {
+        setRemoval(undefined);
+        await handleConflict(error, 'case.deleteFailed');
+        setNotice({ key: 'case.deleteChanged' });
+      } else {
+        setNotice({ key: 'case.deleteFailed' });
+      }
+    } finally {
+      removing.current = false;
+      setDeleting(false);
     }
   }
 
@@ -1079,7 +1223,7 @@ export function App({
           {fallback(titles[screen])}
         </>
       )}
-      {notice && (
+      {notice && !removal && (
         <p className="notice" role="status">
           {copy(notice.key, notice.values)}
         </p>
@@ -1466,12 +1610,64 @@ export function App({
                   <div className="case-list">
                     {stored.originals.map(caseItem)}
                   </div>
+                  {stored.record && (
+                    <div className="control">
+                      <button
+                        type="button"
+                        className="action quiet"
+                        lang={msg('case.delete').lang}
+                        ref={deleteTrigger}
+                        disabled={writing || reading}
+                        onClick={() => {
+                          setNotice(undefined);
+                          setRemoval(stored.record);
+                        }}
+                      >
+                        {text('case.delete')}
+                      </button>
+                      {fallback('case.delete')}
+                    </div>
+                  )}
                 </>
               )}
               {backToCall()}
             </>
           )}
         </>
+      )}
+
+      {removal && (
+        <dialog
+          ref={dialog}
+          className="case-removal"
+          aria-labelledby="removal-title"
+          aria-describedby="removal-details"
+          onCancel={(event) => {
+            event.preventDefault();
+            if (!deleting) setRemoval(undefined);
+          }}
+        >
+          <h2 id="removal-title">{copy('case.deleteTitle')}</h2>
+          <div id="removal-details">
+            <p>{copy('case.deleteSummary', {
+              date: new Date(removal.createdAt).toLocaleString(locale),
+              count: String(stored.originals.length),
+            })}</p>
+            <p>{copy('case.deleteScope')}</p>
+            <p>{copy('case.deleteExternal')}</p>
+            <p><strong>{copy('case.deletePermanent')}</strong></p>
+          </div>
+          {notice && <p className="notice" role="alert">{copy(notice.key)}</p>}
+          {button('common.cancel', () => setRemoval(undefined), true, undefined, deleting)}
+          {button(
+            'case.deleteConfirm',
+            () => void removeSavedCase(),
+            false,
+            undefined,
+            deleting,
+          )}
+          {dial && dialAction(false)}
+        </dialog>
       )}
 
       {screen === 'export' && (

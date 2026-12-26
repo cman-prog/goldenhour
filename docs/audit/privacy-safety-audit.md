@@ -6,11 +6,11 @@
 
 ## Findings and proposed verification
 
-The evidence in sections 1–10 describes the original audit build. P29-fix closed the PS-02 age warning. Nine findings remain open. One day means an estimate for implementation and a focused regression test by one developer. Severity reflects potential harm in this flow. No critical finding was observed.
+The evidence in sections 1–10 describes the original audit build. P29-fix closed the PS-02 age warning. The case deletion follow-up closed PS-01. Eight findings remain open. One day means an estimate for implementation and a focused regression test by one developer. Severity reflects potential harm in this flow. No critical finding was observed.
 
 | ID | Severity | Finding and evidence | Proposed fix and verification | One day? | Status |
 | --- | --- | --- | --- | --- | --- |
-| PS-01 | high | A later user of the browser profile can reopen evidence. No case deletion control exists. Two originals survived reload in §2. ADR 002 line 11 requires scoped removal. | Offer explicit, confirmed removal of the app’s copy. Invalidate pending writes, OCR and exports, clear transient state, delete all four stores’ case rows atomically and refresh other tabs. Test reload, a second tab and in-flight jobs. Preserve device originals and explain separate downloads. | No, cross-tab and race tests need longer. | Open |
+| PS-01 | high | A later user of the browser profile can reopen evidence. No case deletion control exists. Two originals survived reload in §2. ADR 002 line 11 requires scoped removal. | Offer explicit, confirmed removal of the app’s copy. Invalidate pending writes, OCR and exports, clear transient state, delete all four stores’ case rows atomically and refresh other tabs. Test reload, a second tab and in-flight jobs. Preserve device originals and explain separate downloads. | No, cross-tab and race tests need longer. | Closed. See [PS-01 verification](#ps-01-verification). |
 | PS-02 | high | A cached helpline remains actionable without an age warning. See the 2030 offline replay in §7. | Set a reviewed freshness policy. Show the last check and a distinct stale warning with official alternatives when overdue. Test fresh, stale, expired and withdrawn bundles offline and after update. | Yes for a warning once policy is agreed. Full release rollover needs longer. | Closed for age warning. Both regressions failed before and passed after. See [PS-02 verification](#ps-02-verification). |
 | PS-03 | medium | The OCR failure message leaves the save outcome unclear. A failed import left one original and zero readings (§2). | Say when the original was saved even though reading failed. Offer access to the saved item. Exercise bad input, cancellation and failed storage separately. | Yes | Open |
 | PS-04 | low | A screenshot’s source filename persists with the image (§2). Names can reveal personal details. | Store an equivalent plain Blob for new imports. Verify unchanged bytes and MIME type, absent filename and working export. Assess old records separately. | Yes for new imports | Open |
@@ -20,6 +20,17 @@ The evidence in sections 1–10 describes the original audit build. P29-fix clos
 | PS-08 | medium | The deployment lacks framing protection and shares browser storage with the origin’s other paths (§10). | Use a dedicated origin with header control, deny framing and restrict browser permissions. Verify response headers, independent storage and offline startup. Plan access to existing cases before moving. | No | Open |
 | PS-09 | low | The preparation notice omits clipboard exposure and implies details survive until close. A reload cleared them (§6). | Explain that reloading clears these fields and that copied values may remain on the clipboard. Test the copy notice and both language fallbacks. | Yes | Open |
 | PS-10 | medium | Initial setup sends public requests after the browser load event. The current smoke test starts measuring later (§1). | Define setup explicitly in HR-3, check all startup destinations and payloads, and assert silence after readiness with workers included. If the browser event is mandatory, redesign installation. | Yes for phase-aware tests. No for redesign. | Open |
+
+## PS-01 verification
+
+On 26 December 2026, I ran `npm run test:e2e -- tests/case-deletion.spec.ts` against the production build at `f0089c5`. All seven initial tests failed because Playwright could not find **Delete saved case**. After the fix at `82cfd5f`, all seven passed. An eighth test checked that an open preview URL became unreadable and unsaved edits disappeared in a second tab. The resulting suite passed 8/8 at 360 × 640 with synthetic evidence. See [the browser tests](../../tests/case-deletion.spec.ts).
+
+- **Scope and consent.** Saved evidence shows a secondary deletion action. The dialog identifies the case by creation date and item count. Cancel receives focus first and restores focus to the action. A newer revision dismisses the confirmation and asks for review.
+- **Atomic removal.** [The case store](../../src/case-store.ts) checks the ID and revision inside one IndexedDB transaction. The offline test observed one case, two originals, two readings and one decision before removal. All four stores stayed empty after reload. A forced abort restored the records and original bytes. A repeated confirmation preserved a separate older case.
+- **Open tabs.** [The app](../../src/App.tsx) observes committed changes and rechecks storage on return. The tests paused OCR and ZIP workers, deleted the case in another tab, observed worker termination and checked for late writes and downloads. The offline flow kept the dial control available and recorded zero HTTP requests during case handling. The original screenshot and previously downloaded ZIP retained their bytes.
+- **Limits.** Shared profiles can still expose evidence while it is saved. Clipboard copies and prior exports remain outside app storage. The tests used current Chromium tabs. A suspended mobile tab and a mixed-version service worker rollout were not tested.
+
+Fresh-clone CI passed on macOS with Node 26.14.0, including 68 unit tests and 16 browser tests. The two new language tests confirmed English fallback for Hindi and Kannada deletion copy pending native review. The original audit observations below describe the earlier build.
 
 ## PS-02 verification
 
@@ -38,11 +49,10 @@ The component test uses synthetic rule snapshots to exercise updates. The browse
 
 ## Known limitations
 
-These audit findings remain open. The one-day review targeted critical and high findings that fit that time limit. The medium and low items below remain follow-up work.
+Eight audit findings remain open. The table lists the medium and low severity follow-up work.
 
 | ID | Severity | Limitation and reason for deferral |
 | --- | --- | --- |
-| PS-01 | High | A shared browser profile can retain readable originals. Safe case deletion needs more than a day to coordinate all tabs, cancel pending work and prevent deleted records from returning. |
 | PS-03 | Medium | A failed screenshot reading can still leave a saved original. The error message needs separate handling for failed saving and failed reading. |
 | PS-04 | Low | The browser retains the screenshot filename. Removing metadata requires preserving the original bytes and considering existing records. |
 | PS-05 | Medium | Bank and portal cards omit verification dates and pending-review labels. Each card needs checks for the different rule states. |
@@ -90,7 +100,7 @@ After export I enumerated `indexedDB.databases()`, every store with `getAll()`, 
 | Cache Storage | 12 Workbox shell entries (the seven shell paths and five repeats above) and 5 OCR resources in `goldenhour-public-ocr-tessdata-fast-4.1.0`. Workbox revision parameters are cache keys. All 17 local cached response hashes matched the public build byte for byte. |
 | Other | Empty localStorage and sessionStorage, empty document cookie string, no origin-private files. Changing language can store `goldenhour-language` in localStorage (`src/App.tsx:322,1288`). Downloads are separate files. |
 
-The storage schema and writes are in `src/case-store.ts:4–39,49–77,98–160`. The app reopens the newest case. There is no case-level delete action or corresponding database removal in the UI or store. A fresh local import and reload returned `[ 'Blob', undefined, 113 ]` and `[ 'File', 'SyntheticPrivateLabel.png', 48428 ]` for constructor, name and size. The file picker passes the File through unchanged (`src/App.tsx:1544–1559`). Case deletion and post-deletion verification were **not run** because the control is absent. Clearing origin data would affect other data on that origin. It would leave separate ZIP downloads and the device’s own files outside the operation.
+The storage schema and writes are in `src/case-store.ts:4–39,49–77,98–160`. The original build reopened the newest case and offered no case deletion action. See [PS-01 verification](#ps-01-verification) for the follow-up. A fresh local import and reload returned `[ 'Blob', undefined, 113 ]` and `[ 'File', 'SyntheticPrivateLabel.png', 48428 ]` for constructor, name and size. The file picker passes the File through unchanged (`src/App.tsx:1544–1559`). The original audit could not test deletion because the control was absent. Clearing origin data would affect other data on that origin. It would leave separate ZIP downloads and the device’s own files outside the operation.
 
 A deliberately unreadable synthetic PNG produced “Could not read this screenshot.” After reload the counts were `cases 1, decisions 0, originals 1, readings 0`. The original is committed before OCR (`src/App.tsx:466–521`). The worker printed three decoder diagnostics including `Image file /input cannot be read!` without the synthetic name or content. No production `.map` files were found with `find /tmp/gha.c8RJ3H/goldenhour -name '*.map'`.
 

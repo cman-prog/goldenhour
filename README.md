@@ -25,7 +25,11 @@ GoldenHour does not submit complaints, contact banks on your behalf, or track th
 
 Open the app online once and wait for **Ready to use offline**. Once installed, the app shell and screenshot reading use cached public assets. Case evidence and confirmations stay in IndexedDB in the current browser profile. The app has no account, analytics or evidence-upload endpoint. Call preparation details entered separately stay in session memory and are excluded from export.
 
-People with access to the browser profile or another trusted page on the same origin can access local storage. Clearing site data can remove the app's copy. A downloaded ZIP is readable by anyone who has a copy. The host can see ordinary requests for app assets. Calls and links to official services are explicit handoffs.
+People with access to the browser profile or another trusted page on the same origin can access saved evidence until you delete it.
+
+To remove the current case, choose **Saved evidence → Delete saved case**. Check the case creation date and item count, then choose **Delete this case**. This permanently removes GoldenHour’s saved copies, readings and decisions for that case. The app clears its previews and call preparation details in open tabs. Device originals, clipboard contents and downloaded ZIPs remain separate.
+
+A downloaded ZIP is readable by anyone who has a copy. The host can see ordinary requests for app assets. Calls and links to official services are explicit handoffs.
 
 ## How it was built
 
@@ -75,11 +79,10 @@ Every critical field needs your confirmation. If the parser misses a field, you 
 
 ## Known limitations
 
-These audit findings remain open. The one-day review targeted critical and high findings that fit that time limit. The medium and low items below remain follow-up work.
+Eight audit findings remain open. The table lists the medium and low severity follow-up work.
 
 | ID | Severity | Limitation and reason for deferral |
 | --- | --- | --- |
-| PS-01 | High | A shared browser profile can retain readable originals. Safe case deletion needs more than a day to coordinate all tabs, cancel pending work and prevent deleted records from returning. |
 | PS-03 | Medium | A failed screenshot reading can still leave a saved original. The error message needs separate handling for failed saving and failed reading. |
 | PS-04 | Low | The browser retains the screenshot filename. Removing metadata requires preserving the original bytes and considering existing records. |
 | PS-05 | Medium | Bank and portal cards omit verification dates and pending-review labels. Each card needs checks for the different rule states. |

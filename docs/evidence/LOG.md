@@ -476,3 +476,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `a8e5537`, `1c32625`
 - Why this model/effort: P19 required the same task at Medium and High. Medium finished 14 seconds sooner and printed the complete usage syntax. Rule re-verification rationale UNKNOWN.
 - Retro: Both worktrees needed Vitest’s runner loader after a write restriction on shared dependencies. The public MyUPI FAQ lacked the earlier fake-seller instruction, so GH-13 retained its 4 December verification date pending confirmation.
+
+### S-038 · 2026-12-26 · PS-01 · stage:review
+
+- Branch: `stage/review/ps-01-case-deletion`
+- Mode: standard
+- Model / effort: `gpt-6.2-sol / UNKNOWN`
+- Skills: `$evidence-logger`
+- Outcome: Implemented confirmed case deletion, cross-tab cleanup and stale-job cancellation. Updated the audit and README. Merged PR #28 and pulled `main`.
+- Verification: Seven tests failed on the baseline at the missing deletion action. All eight PS-01 tests passed after implementation. Fresh-clone CI passed with 68 unit tests and 16 browser tests. GitHub CI and Pages passed. Live offline reload showed an empty case with the dial link available.
+- Commits: `82cfd5f`, `5b54061`, merge `9b09ebe`
+- Why this model/effort: UNKNOWN
+- Retro: The first implementation missed focus restoration and the explanation for a stale confirmation. I fixed both and corrected a test that counted originals across two cases.

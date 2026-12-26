@@ -488,3 +488,15 @@ Never edit or backfill earlier entries. A correction is a new entry that referen
 - Commits: `82cfd5f`, `5b54061`, merge `9b09ebe`
 - Why this model/effort: UNKNOWN
 - Retro: The first implementation missed focus restoration and the explanation for a stale confirmation. I fixed both and corrected a test that counted originals across two cases.
+
+### S-039 · 2026-12-26 · Evidence Pack refresh · stage:ship
+
+- Branch: `main`
+- Mode: standard
+- Model / effort: `gpt-6.2-sol / UNKNOWN`
+- Skills: `$evidence-logger`
+- Outcome: Updated the Evidence Pack through S-038 and exported the four-page PDF.
+- Verification: All 38 sessions matched the log and statistics script. Integrity passed across 114 commits with the documented exception. GitHub matched the local file.
+- Commit: `12bee51`
+- Why this model/effort: UNKNOWN
+- Retro: PDF text extraction split a phrase across lines. I normalized whitespace and verified the text against the rendered pages.
